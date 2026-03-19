@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Erl-Bräu & Geiselhöringer Hof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #026b30;
+  --green-dark: #014d22;
+  --green-light: #038040;
+  --cream: #f5f0e8;
+  --cream-dark: #e8e0d0;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --white: #ffffff;
+  --text-dark: #1a1208;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+/* ── HEADER ── */
+.ds-header {
+  background: var(--green-dark);
+  border-bottom: 3px solid var(--gold);
+  padding: 3rem 4rem;
+  color: var(--cream);
+}
+.ds-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.ds-header h1 span { color: var(--gold); }
+.ds-header p {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ── SECTION ── */
+.ds-section {
+  padding: 3rem 4rem;
+  border-bottom: 1px solid var(--cream-dark);
+}
+.ds-section:last-child { border-bottom: none; }
+.ds-section-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.ds-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--green);
+  opacity: 0.2;
+}
+.ds-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--green-dark);
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+/* ── COLOR SWATCHES ── */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.color-card {
+  border: 1px solid rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.color-swatch {
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.6rem 0.8rem;
+}
+.color-swatch span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-family: 'Lato', sans-serif;
+}
+.color-info {
+  padding: 0.8rem;
+  background: var(--white);
+}
+.color-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+.color-hex {
+  font-size: 0.7rem;
+  color: #888;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+}
+.color-usage {
+  font-size: 0.65rem;
+  color: #aaa;
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+
+/* ── TYPOGRAPHY ── */
+.type-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2rem;
+  align-items: baseline;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+}
+.type-row:last-child { border-bottom: none; }
+.type-meta {
+  font-size: 0.68rem;
+  color: #888;
+  line-height: 1.8;
+}
+.type-meta strong {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--green-dark);
+  margin-bottom: 0.3rem;
+}
+.type-meta code {
+  background: var(--cream);
+  padding: 0.1rem 0.4rem;
+  font-size: 0.65rem;
+  color: var(--green);
+}
+
+/* ── SPACING ── */
+.spacing-grid {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.spacing-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.spacing-box {
+  background: var(--green);
+  opacity: 0.2;
+}
+.spacing-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+}
+.spacing-value {
+  font-size: 0.6rem;
+  color: #888;
+  font-family: monospace;
+}
+
+/* ── BUTTONS ── */
+.btn-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.8rem;
+  background: var(--gold);
+  color: var(--text-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+}
+.btn-green {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2rem;
+  background: var(--green);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.8rem;
+  background: transparent;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 2px solid var(--green);
+  cursor: pointer;
+}
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.8rem;
+  background: transparent;
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 2px solid rgba(255,255,255,0.5);
+  cursor: pointer;
+}
+.btn-label {
+  font-size: 0.6rem;
+  color: #aaa;
+  font-family: monospace;
+}
+
+/* ── COMPONENTS ── */
+.component-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.component-card {
+  border: 1px solid var(--cream-dark);
+  overflow: hidden;
+}
+.component-preview {
+  padding: 2rem;
+  background: var(--cream);
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.component-label {
+  padding: 0.8rem 1rem;
+  background: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  border-top: 1px solid var(--cream-dark);
+}
+
+/* ── DARK SECTION ── */
+.ds-section.dark {
+  background: var(--green-dark);
+  color: var(--cream);
+}
+.ds-section.dark .ds-section-label {
+  color: var(--gold-light);
+}
+.ds-section.dark .ds-section-label::after {
+  background: var(--gold);
+  opacity: 0.3;
+}
+.ds-section.dark h2 {
+  color: var(--white);
+}
+
+/* ── ICON GRID ── */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+.icon-item {
+  text-align: center;
+  padding: 1.2rem 0.5rem;
+  background: var(--cream);
+  border: 1px solid var(--cream-dark);
+}
+.icon-item span:first-child {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.icon-item span:last-child {
+  font-size: 0.6rem;
+  color: #888;
+  letter-spacing: 0.08em;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .color-grid { grid-template-columns: 1fr 1fr; }
+  .component-grid { grid-template-columns: 1fr; }
+  .type-row { grid-template-columns: 1fr; }
+  .ds-section { padding: 2rem 1.5rem; }
+  .ds-header { padding: 2rem 1.5rem; }
+  .icon-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="ds-header">
+  <h1>Design System <span>Erl-Bräu</span></h1>
+  <p>Brauereigasthof Erl-Bräu & Geiselhöringer Hof — visuelle Richtlinien, Farben, Typografie & Komponenten</p>
+</div>
+
+<!-- ══════ COLORS: PRIMARY ══════ -->
+<div class="ds-section">
+  <div class="ds-section-label">01 Farbpalette</div>
+  <h2>Primärfarben</h2>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#014d22;"><span style="color:#e8c97a;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Green Dark</div>
+        <div class="color-hex">#014d22</div>
+        <div class="color-usage">Navigation, Header, Dark Panels, Öffnungszeiten</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#026b30;"><span style="color:#fff;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Green</div>
+        <div class="color-hex">#026b30</div>
+        <div class="color-usage">Primäre Buttons, Labels, Intro-Band, Hover-States</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#038040;"><span style="color:#fff;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Green Light</div>
+        <div class="color-hex">#038040</div>
+        <div class="color-usage">Button-Hover, Highlight-Hover</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#c9a84c;"><span style="color:#1a1208;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Gold</div>
+        <div class="color-hex">#c9a84c</div>
+        <div class="color-usage">CTA-Buttons, Zahlen, Akzente, Divider, Badge-Border</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem;">Sekundärfarben & Hintergründe</h2>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#e8c97a;"><span style="color:#1a1208;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Gold Light</div>
+        <div class="color-hex">#e8c97a</div>
+        <div class="color-usage">Tags, Hover-Gold, Labels auf Dunkel</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#f5f0e8;"><span style="color:#1a1208;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Cream</div>
+        <div class="color-hex">#f5f0e8</div>
+        <div class="color-usage">Body-Background, linke Panels</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#e8e0d0;"><span style="color:#1a1208;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Cream Dark</div>
+        <div class="color-hex">#e8e0d0</div>
+        <div class="color-usage">Rechte Panels, Kontaktbereich, Trennlinien</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#1a1208;"><span style="color:#c9a84c;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Text Dark</div>
+        <div class="color-hex">#1a1208</div>
+        <div class="color-usage">Fließtext, Footer-Background, Geiselhöringer Hof Akzent</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem;">Textfarben</h2>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#ffffff;border:1px solid #e8e0d0;"><span style="color:#1a1208;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">White</div>
+        <div class="color-hex">#ffffff</div>
+        <div class="color-usage">Hero-Titel, Nav-Text, Button-Text auf Dunkel</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#3a2e1e;"><span style="color:#f5f0e8;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Body Text</div>
+        <div class="color-hex">#3a2e1e</div>
+        <div class="color-usage">Fließtext (EB Garamond), Beschreibungen</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#5a4e3e;"><span style="color:#f5f0e8;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">Muted Text</div>
+        <div class="color-hex">#5a4e3e</div>
+        <div class="color-usage">Karten-Text, Timeline-Text, Sekundärtext</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:rgba(255,255,255,0.6);border:1px solid #e8e0d0;"><span style="color:#014d22;">Aa</span></div>
+      <div class="color-info">
+        <div class="color-name">White 60%</div>
+        <div class="color-hex">rgba(255,255,255,0.6)</div>
+        <div class="color-usage">Highlight-Labels, Badge-Sub, Nav-Opacity</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ TYPOGRAPHY ══════ -->
+<div class="ds-section" style="background:var(--cream);">
+  <div class="ds-section-label">02 Typografie</div>
+  <h2>Schriftfamilien & Hierarchie</h2>
+
+  <div class="type-row">
+    <div class="type-meta">
+      <strong>Playfair Display</strong>
+      Headline / Display<br>
+      <code>serif</code><br>
+      Weights: 400, 700, 900<br>
+      Auch: italic 400, 700
+    </div>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;line-height:1.05;color:var(--green-dark);">Erl-Bräu Brauereigasthof</div>
+      <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1.15;color:var(--green-dark);margin-top:0.8rem;">Bayerische Schmankerl & hausgebrautes Bier</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;line-height:1.2;color:var(--green);margin-top:0.8rem;">Komfort-Doppelzimmer</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;font-style:italic;color:var(--cream-dark);background:var(--green);padding:0.8rem 1.2rem;margin-top:0.8rem;display:inline-block;">„Neues kommt – Gutes bleibt"</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div class="type-meta">
+      <strong>EB Garamond</strong>
+      Body / Fließtext<br>
+      <code>serif</code><br>
+      Weights: 400, 600<br>
+      Auch: italic 400
+    </div>
+    <div>
+      <div style="font-family:'EB Garamond',serif;font-size:1.08rem;line-height:1.75;color:#3a2e1e;">Seit mehr als 80 Jahren ist der Brauereigasthof im Besitz unserer Familie. Die Pflege der niederbayerischen Gasthaus-Tradition ist uns seit Generationen ein Anliegen — zusammen mit respektvoller Modernisierung unter dem Leitsatz „Neues kommt – Gutes bleibt".</div>
+      <div style="font-family:'EB Garamond',serif;font-size:1.05rem;font-style:italic;color:rgba(100,80,60,0.7);margin-top:0.8rem;">Niederbayerische Gasthaustradition, hausgebrautes Erlkönig-Bier und herzliche Gastlichkeit am Stadtplatz Geiselhöring.</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div class="type-meta">
+      <strong>Lato</strong>
+      UI / Labels / Nav<br>
+      <code>sans-serif</code><br>
+      Weights: 300, 400, 700
+    </div>
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);margin-bottom:0.6rem;">Brauereigasthof Erl-Bräu <span style="display:inline-block;width:40px;height:1px;background:var(--green);opacity:0.3;vertical-align:middle;margin-left:0.5rem;"></span></div>
+      <div style="font-family:'Lato',sans-serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-dark);font-weight:700;margin-bottom:0.6rem;">BRAUEREIGASTHOF &nbsp; GEISELHÖRINGER HOF &nbsp; RESERVIERUNG &nbsp; KONTAKT</div>
+      <div style="font-family:'Lato',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.05em;color:var(--text-dark);">Restaurant & Speisen →</div>
+      <div style="font-family:'Lato',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dark);background:var(--gold);display:inline-block;padding:0.5rem 1.2rem;margin-top:0.6rem;">ZUR GASTHOF-SEITE →</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ BUTTONS ══════ -->
+<div class="ds-section">
+  <div class="ds-section-label">03 Buttons</div>
+  <h2>Button-Varianten</h2>
+
+  <div class="btn-row">
+    <div>
+      <button class="btn-gold">Zum Gasthof →</button>
+      <div class="btn-label" style="margin-top:0.4rem;">btn-gold — CTA Hero</div>
+    </div>
+    <div>
+      <button class="btn-green">Tisch reservieren</button>
+      <div class="btn-label" style="margin-top:0.4rem;">btn-green — Primär</div>
+    </div>
+    <div>
+      <button class="btn-outline">Slow Food Deutschland</button>
+      <div class="btn-label" style="margin-top:0.4rem;">btn-outline — Sekundär</div>
+    </div>
+  </div>
+
+  <div style="background:var(--green-dark);padding:1.5rem 2rem;display:inline-flex;gap:1.5rem;align-items:center;margin-top:1rem;">
+    <div>
+      <button class="btn-gold">Anfrage stellen</button>
+      <div class="btn-label" style="color:rgba(255,255,255,0.4);margin-top:0.4rem;">btn-gold auf Dunkel</div>
+    </div>
+    <div>
+      <button class="btn-outline-white">Mehr erfahren</button>
+      <div class="btn-label" style="color:rgba(255,255,255,0.4);margin-top:0.4rem;">btn-outline-white</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem;">Button-Spezifikationen</h2>
+  <div style="font-family:'Lato',sans-serif;font-size:0.82rem;line-height:2.2;color:#5a4e3e;">
+    <strong>Font:</strong> Lato 700, 0.78rem, letter-spacing 0.15em, uppercase<br>
+    <strong>Padding:</strong> 0.75rem 1.8rem (Gold/Outline) | 0.85rem 2rem (Green)<br>
+    <strong>Border:</strong> none (filled) | 2px solid (outline)<br>
+    <strong>Hover Gold:</strong> background #e8c97a, translateX(3px)<br>
+    <strong>Hover Green:</strong> background #038040<br>
+    <strong>Transition:</strong> background 0.2s, transform 0.2s
+  </div>
+</div>
+
+<!-- ══════ COMPONENTS ══════ -->
+<div class="ds-section" style="background:var(--cream);">
+  <div class="ds-section-label">04 Komponenten</div>
+  <h2>UI-Bausteine</h2>
+
+  <div class="component-grid">
+    <!-- Section Label -->
+    <div class="component-card">
+      <div class="component-preview" style="flex-direction:column;align-items:flex-start;padding:2rem;">
+        <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:0.8rem;width:100%;">
+          Brauereigasthof Erl-Bräu
+          <span style="flex:1;height:1px;background:var(--green);opacity:0.3;max-width:60px;"></span>
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-dark);font-weight:700;margin-top:1rem;line-height:1.15;">Bayerische Schmankerl &<br>hausgebrautes Bier</div>
+      </div>
+      <div class="component-label">Section Header</div>
+    </div>
+
+    <!-- Highlight Item -->
+    <div class="component-card">
+      <div class="component-preview" style="background:var(--green-dark);flex-direction:column;">
+        <span style="font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--gold);line-height:1;">1871</span>
+        <span style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:0.4rem;">Gegründet</span>
+      </div>
+      <div class="component-label">Highlight / Statistik</div>
+    </div>
+
+    <!-- Nav Menu Item -->
+    <div class="component-card">
+      <div class="component-preview" style="flex-direction:column;align-items:stretch;padding:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1rem;border-bottom:1px solid rgba(2,107,48,0.12);font-size:0.85rem;font-weight:700;letter-spacing:0.05em;color:var(--text-dark);font-family:'Lato',sans-serif;">Restaurant & Speisen <span style="font-size:0.7rem;opacity:0.4;">→</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1rem;border-bottom:1px solid rgba(2,107,48,0.12);font-size:0.85rem;font-weight:700;letter-spacing:0.05em;color:var(--white);background:var(--green);font-family:'Lato',sans-serif;">Hotel & Zimmer <span style="font-size:0.7rem;color:var(--gold-light);">→</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1rem;border-bottom:1px solid rgba(2,107,48,0.12);font-size:0.85rem;font-weight:700;letter-spacing:0.05em;color:var(--text-dark);font-family:'Lato',sans-serif;">Tagungen <span style="font-size:0.7rem;opacity:0.4;">→</span></div>
+      </div>
+      <div class="component-label">Menu List (Normal + Hover)</div>
+    </div>
+
+    <!-- Öffnungszeiten -->
+    <div class="component-card">
+      <div class="component-preview" style="background:var(--green-dark);flex-direction:column;align-items:stretch;padding:0;">
+        <div style="display:flex;justify-content:space-between;padding:0.7rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.88rem;color:var(--cream);font-family:'Lato',sans-serif;"><span style="font-weight:700;color:var(--gold-light);">Di – Fr</span><span>17:00 – 23:00</span></div>
+        <div style="display:flex;justify-content:space-between;padding:0.7rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.88rem;color:var(--cream);font-family:'Lato',sans-serif;"><span style="font-weight:700;color:var(--gold-light);">So & Feiertage</span><span>11:00 – 14:00</span></div>
+        <div style="padding:0.7rem 1.2rem;font-size:0.72rem;color:rgba(255,255,255,0.5);font-style:italic;font-family:'EB Garamond',serif;border-top:1px solid rgba(255,255,255,0.15);">Geschlossene Veranstaltungen jederzeit auf Anfrage</div>
+      </div>
+      <div class="component-label">Öffnungszeiten-Tabelle</div>
+    </div>
+
+    <!-- Hero Badge -->
+    <div class="component-card">
+      <div class="component-preview" style="background:linear-gradient(135deg, rgba(1,45,20,0.8), rgba(1,77,34,0.6));">
+        <div style="background:var(--green-dark);border:2px solid var(--gold);padding:0.6rem 1.4rem;text-align:center;">
+          <span style="font-family:'Playfair Display',serif;font-size:0.9rem;color:var(--gold);letter-spacing:0.08em;display:block;">Geiselhöring</span>
+          <span style="font-size:0.6rem;color:rgba(255,255,255,0.6);letter-spacing:0.15em;text-transform:uppercase;display:block;margin-top:2px;">Niederbayern · Stadtplatz</span>
+        </div>
+      </div>
+      <div class="component-label">Hero Badge</div>
+    </div>
+
+    <!-- Gallery Cell -->
+    <div class="component-card">
+      <div class="component-preview" style="padding:0;position:relative;overflow:hidden;">
+        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=400%2C280&ssl=1" style="width:100%;height:140px;object-fit:cover;display:block;filter:saturate(0.8);" alt="Gallery">
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(1,45,20,0.85));color:var(--gold-light);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:1.5rem 0.8rem 0.7rem;font-weight:700;font-family:'Lato',sans-serif;">Brauereigasthof</div>
+      </div>
+      <div class="component-label">Gallery Cell (Hover-State)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ ICONS ══════ -->
+<div class="ds-section">
+  <div class="ds-section-label">05 Icons & Symbole</div>
+  <h2>Verwendete Emojis als Platzhalter-Icons</h2>
+  <div class="icon-grid">
+    <div class="icon-item"><span>🍽</span><span>Restaurant</span></div>
+    <div class="icon-item"><span>🛏</span><span>Hotel</span></div>
+    <div class="icon-item"><span>📋</span><span>Tagungen</span></div>
+    <div class="icon-item"><span>🎉</span><span>Feiern</span></div>
+    <div class="icon-item"><span>🛒</span><span>Shop</span></div>
+    <div class="icon-item"><span>💍</span><span>Hochzeiten</span></div>
+    <div class="icon-item"><span>🎂</span><span>Geburtstage</span></div>
+    <div class="icon-item"><span>🎵</span><span>Konzerte</span></div>
+    <div class="icon-item"><span>🖼</span><span>Galerie</span></div>
+    <div class="icon-item"><span>✉️</span><span>Anfrage</span></div>
+    <div class="icon-item"><span>◆</span><span>Dekoration</span></div>
+    <div class="icon-item"><span>→</span><span>Arrow / CTA</span></div>
+  </div>
+</div>
+
+<!-- ══════ LAYOUT ══════ -->
+<div class="ds-section dark">
+  <div class="ds-section-label">06 Layout-Prinzipien</div>
+  <h2>Grid & Struktur</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;">
+    <div>
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;">Split-Layout</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.95rem;line-height:1.8;color:rgba(255,255,255,0.7);">
+        Die Seite nutzt durchgehend ein <strong style="color:var(--cream);">symmetrisches 2-Spalten-Grid</strong> als Grundstruktur. Hero, Content-Bereiche und Panels teilen sich immer in zwei gleichbreite Hälften — links Cream (#f5f0e8), rechts Cream Dark (#e8e0d0).
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;">Vollbreite Bänder</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.95rem;line-height:1.8;color:rgba(255,255,255,0.7);">
+        Zwischen den Split-Sektionen liegen <strong style="color:var(--cream);">vollbreite Bänder</strong>: Intro-Band (Green), Highlights (Green Dark), Gallery (5-Spalten Bilder), SEO-Block (Green Dark), Footer (Text Dark).
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;">
+    <div>
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;">Paddings</div>
+      <div style="font-family:monospace;font-size:0.82rem;line-height:2.2;color:rgba(255,255,255,0.65);">
+        Section Panels: 5rem 4rem<br>
+        Content Sections: 4rem 3rem<br>
+        Inner Hero: 3rem 4rem<br>
+        Nav: 0 3rem, height 60px<br>
+        Highlights: 2.8rem 2rem<br>
+        Footer: 3rem 4rem
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;">Breakpoints</div>
+      <div style="font-family:monospace;font-size:0.82rem;line-height:2.2;color:rgba(255,255,255,0.65);">
+        Desktop: > 900px (2-col grid)<br>
+        Mobile: <= 900px (1-col stack)<br>
+        Gallery: 5-col → 3-col<br>
+        Highlights: 4-col → 2-col<br>
+        Bier-Grid: 4-col → 2-col
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ DESIGN PRINCIPLES ══════ -->
+<div class="ds-section" style="background:var(--cream);">
+  <div class="ds-section-label">07 Gestaltungsprinzipien</div>
+  <h2>Markenidentität</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:1rem;">
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">Tradition & Eleganz</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.95rem;line-height:1.7;color:#5a4e3e;">Playfair Display als Headline-Font vermittelt historische Wertigkeit. Gold-Akzente und die Cream-Palette schaffen ein warmes, einladendes Gefühl.</div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">Natur & Braukunst</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.95rem;line-height:1.7;color:#5a4e3e;">Die Grün-Palette (#014d22 bis #038040) steht für Natur, Hopfen und bayerische Landschaft. Keine grellen Farben — alles natürlich und geerdet.</div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">Dualität</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.95rem;line-height:1.7;color:#5a4e3e;">Das Split-Layout spiegelt die zwei Marken wider: Brauereigasthof (links, grün) und Geiselhöringer Hof (rechts, dunkel). Verbunden durch Gold-Divider und gemeinsame Typografie.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Design System — Erl-Bräu & Geiselhöringer Hof — Stand 2025
+</div>
+
+</body>
+</html>

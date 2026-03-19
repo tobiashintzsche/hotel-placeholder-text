@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Footer-Varianten — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.comp { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.comp-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem; }
+.comp-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.comp-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 0.3rem; font-weight: 700; }
+.comp-info { font-family: 'EB Garamond', serif; font-size: 0.88rem; color: #999; margin-bottom: 2rem; }
+
+/* ══════════════════════════════════════════════════ */
+/* FOOTER A — Klassisch 4-Spalten                    */
+/* ══════════════════════════════════════════════════ */
+.footer-a { background: var(--text-dark); color: rgba(255,255,255,0.55); }
+.footer-a-top { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 3rem 4rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-a-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); font-weight: 700; }
+.footer-a-logo span { color: rgba(255,255,255,0.4); font-weight: 400; font-size: 0.85rem; }
+.footer-a-social { display: flex; gap: 1rem; }
+.footer-a-social a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+.footer-a-social a:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+.footer-a-social a i { font-size: 1rem; color: rgba(255,255,255,0.5); }
+.footer-a-social a:hover i { color: var(--gold); }
+
+.footer-a-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 3rem; padding: 3rem 4rem; }
+.footer-a-col h4 {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem;
+}
+.footer-a-col p { font-size: 0.8rem; line-height: 1.9; }
+.footer-a-col a { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+.footer-a-col a:hover { color: var(--gold-light); }
+.footer-a-contact { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+.footer-a-contact i { font-size: 1rem; color: var(--gold); opacity: 0.7; }
+.footer-a-contact span { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+
+.footer-a-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06); padding: 1.5rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.65rem; letter-spacing: 0.08em; opacity: 0.4;
+}
+.footer-a-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+/* ══════════════════════════════════════════════════ */
+/* FOOTER B — Kompakt mit CTA-Band                   */
+/* ══════════════════════════════════════════════════ */
+.footer-b-cta {
+  background: var(--green); padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-b-cta-text h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.3rem; }
+.footer-b-cta-text p { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+.footer-b-cta-actions { display: flex; gap: 1rem; align-items: center; }
+.footer-b-cta-actions a {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.8rem; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; border: none;
+}
+.footer-b-cta-actions .btn-gold { background: var(--gold); color: var(--text-dark); }
+.footer-b-cta-actions .btn-w { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4); }
+
+.footer-b {
+  background: var(--text-dark); color: rgba(255,255,255,0.5);
+  padding: 2.5rem 4rem;
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: 3rem; align-items: center;
+}
+.footer-b-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+.footer-b-address { font-size: 0.78rem; line-height: 1.7; margin-top: 0.3rem; }
+.footer-b-links { display: flex; flex-direction: column; gap: 0.4rem; }
+.footer-b-links a { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-b-links a:hover { color: var(--gold-light); }
+.footer-b-social { display: flex; gap: 0.8rem; }
+.footer-b-social a { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.footer-b-social a i { font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+.footer-b-social a:hover { border-color: var(--gold); }
+.footer-b-social a:hover i { color: var(--gold); }
+
+.footer-b-bottom {
+  background: var(--text-dark); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 1.2rem 4rem; text-align: center;
+  font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.25);
+}
+
+/* ══════════════════════════════════════════════════ */
+/* FOOTER C — Premium Split (Gasthof | Hof)          */
+/* ══════════════════════════════════════════════════ */
+.footer-c-newsletter {
+  background: var(--cream); padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  border-bottom: 1px solid var(--cream-dark);
+}
+.footer-c-newsletter h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-dark); }
+.footer-c-newsletter p { font-family: 'EB Garamond', serif; font-size: 0.9rem; color: #5a4e3e; }
+.footer-c-newsletter-form { display: flex; gap: 0; }
+.footer-c-newsletter-form input {
+  padding: 0.7rem 1rem; border: 1px solid var(--cream-dark); border-right: none;
+  background: var(--white); font-family: 'Lato', sans-serif; font-size: 0.82rem;
+  width: 260px; color: var(--text-dark);
+}
+.footer-c-newsletter-form button {
+  padding: 0.7rem 1.5rem; background: var(--green); color: var(--white);
+  border: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; cursor: pointer;
+}
+
+.footer-c { background: var(--text-dark); color: rgba(255,255,255,0.5); }
+.footer-c-main { display: grid; grid-template-columns: 1.5fr 1px 1fr 1px 1fr 1px 1fr; gap: 0; padding: 3rem 4rem; }
+.footer-c-divider { background: rgba(255,255,255,0.08); }
+
+.footer-c-brand { padding-right: 2.5rem; }
+.footer-c-brand .logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); margin-bottom: 0.8rem; }
+.footer-c-brand .motto { font-family: 'EB Garamond', serif; font-style: italic; font-size: 0.9rem; color: rgba(255,255,255,0.4); margin-bottom: 1.2rem; line-height: 1.6; }
+.footer-c-brand .contact-line { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 0.78rem; }
+.footer-c-brand .contact-line i { font-size: 0.9rem; color: var(--gold); opacity: 0.6; }
+.footer-c-brand .social { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+.footer-c-brand .social a {
+  width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.footer-c-brand .social a i { font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+.footer-c-brand .social a:hover { border-color: var(--gold); }
+.footer-c-brand .social a:hover i { color: var(--gold); }
+
+.footer-c-col { padding: 0 2rem; }
+.footer-c-col h4 { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.footer-c-col a { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+.footer-c-col a:hover { color: var(--gold-light); }
+
+.footer-c-hours { padding: 0 0 0 2rem; }
+.footer-c-hours h4 { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.footer-c-hours table { width: 100%; border-collapse: collapse; }
+.footer-c-hours td { padding: 0.35rem 0; font-size: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.footer-c-hours td:first-child { color: var(--gold-light); font-weight: 700; opacity: 0.7; width: 35%; }
+
+.footer-c-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06); padding: 1.5rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.25);
+}
+.footer-c-bottom a { color: rgba(255,255,255,0.25); text-decoration: none; margin-left: 1.5rem; }
+.footer-c-bottom a:hover { color: var(--gold-light); }
+
+@media (max-width: 900px) {
+  .footer-a-grid { grid-template-columns: 1fr 1fr; }
+  .footer-b { grid-template-columns: 1fr; text-align: center; }
+  .footer-c-main { grid-template-columns: 1fr; }
+  .footer-c-divider { display: none; }
+  .footer-c-col, .footer-c-hours { padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-b-cta { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .footer-c-newsletter { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Footer-Varianten <span>Erl-Bräu</span></h1>
+  <p>3 Footer-Optionen für Brauereigasthof & Geiselhöringer Hof</p>
+</div>
+
+<!-- ══════ FOOTER A ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante A</div>
+  <div class="comp-name">Klassisch 4-Spalten</div>
+  <div class="comp-info">Vollständig mit Logo-Leiste, 4 Spalten (Kontakt, Gasthof, Hof, Rechtliches) und Copyright-Zeile. Ideal als Standard-Footer für alle Seiten.</div>
+</div>
+
+<footer class="footer-a">
+  <div class="footer-a-top">
+    <div class="footer-a-logo">Erl-Bräu & Geiselhöringer Hof <span>· Seit 1871</span></div>
+    <div class="footer-a-social">
+      <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+      <a href="#"><i class="ph-thin ph-facebook-logo"></i></a>
+    </div>
+  </div>
+  <div class="footer-a-grid">
+    <div class="footer-a-col">
+      <h4>Kontakt</h4>
+      <div class="footer-a-contact"><i class="ph-thin ph-map-pin"></i><span>Stadtplatz 17, 94333 Geiselhöring</span></div>
+      <div class="footer-a-contact"><i class="ph-thin ph-phone"></i><span>09423-902087</span></div>
+      <div class="footer-a-contact"><i class="ph-thin ph-envelope-simple"></i><span>brauereigasthof-erl@t-online.de</span></div>
+      <div class="footer-a-contact"><i class="ph-thin ph-car"></i><span>A92 Ausfahrt Dingolfing · Parkplätze hinter dem Haus</span></div>
+    </div>
+    <div class="footer-a-col">
+      <h4>Brauereigasthof</h4>
+      <a href="#">Restaurant & Speisen</a>
+      <a href="#">Hotel & Zimmer</a>
+      <a href="#">Tagungen</a>
+      <a href="#">Veranstaltungen</a>
+      <a href="#">Onlineshop</a>
+      <a href="#">Geschichte</a>
+      <a href="#">360° Tour</a>
+    </div>
+    <div class="footer-a-col">
+      <h4>Geiselhöringer Hof</h4>
+      <a href="#">Hochzeiten</a>
+      <a href="#">Geburtstage</a>
+      <a href="#">Konzerte</a>
+      <a href="#">Galerie</a>
+      <a href="#">Anfrage stellen</a>
+    </div>
+    <div class="footer-a-col">
+      <h4>Öffnungszeiten</h4>
+      <p>
+        <span style="color:var(--gold-light);font-weight:700;">Di – Fr</span> 17:00 – 23:00 Uhr<br>
+        <span style="color:var(--gold-light);font-weight:700;">So & Feiertage</span> 11:00 – 14:00 Uhr<br>
+        <span style="color:var(--gold-light);font-weight:700;">Mo & Sa</span> Ruhetag / auf Anfrage
+      </p>
+      <p style="margin-top:0.8rem;font-size:0.72rem;font-style:italic;opacity:0.6;">Geschlossene Veranstaltungen jederzeit auf Anfrage</p>
+    </div>
+  </div>
+  <div class="footer-a-bottom">
+    <span>© 2025 Brauereigasthof Erl-Bräu & Geiselhöringer Hof · Geiselhöring</span>
+    <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a></span>
+  </div>
+</footer>
+
+<!-- ══════ FOOTER B ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante B</div>
+  <div class="comp-name">Kompakt mit CTA-Band</div>
+  <div class="comp-info">Grünes Reservierungs-Band oben, darunter kompakter einzeiliger Footer. Weniger Informationsdichte, dafür stärkerer Call-to-Action. Ideal für Unterseiten mit Fokus auf Conversion.</div>
+</div>
+
+<div class="footer-b-cta">
+  <div class="footer-b-cta-text">
+    <h3>Tisch reservieren oder Anfrage stellen?</h3>
+    <p>Wir freuen uns auf Ihren Besuch — Familie Erl berät Sie persönlich.</p>
+  </div>
+  <div class="footer-b-cta-actions">
+    <a href="#" class="btn-w"><i class="ph-thin ph-phone" style="font-size:1rem;"></i> 09423-902087</a>
+    <a href="#" class="btn-gold">Online anfragen →</a>
+  </div>
+</div>
+<div class="footer-b">
+  <div>
+    <div class="footer-b-brand">Erl-Bräu & Geiselhöringer Hof</div>
+    <div class="footer-b-address">Stadtplatz 17 · 94333 Geiselhöring · Tel. 09423-902087</div>
+  </div>
+  <div class="footer-b-links">
+    <a href="#">Restaurant</a>
+    <a href="#">Hotel</a>
+    <a href="#">Veranstaltungen</a>
+  </div>
+  <div class="footer-b-links">
+    <a href="#">Hochzeiten</a>
+    <a href="#">Geiselhöringer Hof</a>
+    <a href="#">Kontakt</a>
+  </div>
+  <div class="footer-b-social">
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+    <a href="#"><i class="ph-thin ph-facebook-logo"></i></a>
+  </div>
+</div>
+<div class="footer-b-bottom">© 2025 Erl-Bräu Geiselhöring · Impressum · Datenschutz</div>
+
+<!-- ══════ FOOTER C ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante C</div>
+  <div class="comp-name">Premium Split mit Newsletter</div>
+  <div class="comp-info">Newsletter-Anmeldung auf Cream, darunter 4-Spalten-Footer mit Markenbereich (Logo, Motto, Kontakt, Social), zwei Navigations-Spalten und Öffnungszeiten-Tabelle. Am umfangreichsten.</div>
+</div>
+
+<div class="footer-c-newsletter">
+  <div>
+    <h3>Neuigkeiten & Veranstaltungen</h3>
+    <p>Erfahren Sie als Erste/r von Bockbierfesten, saisonalen Gerichten und besonderen Anlässen.</p>
+  </div>
+  <div class="footer-c-newsletter-form">
+    <input type="email" placeholder="Ihre E-Mail-Adresse">
+    <button>Anmelden</button>
+  </div>
+</div>
+<footer class="footer-c">
+  <div class="footer-c-main">
+    <div class="footer-c-brand">
+      <div class="logo">Erl-Bräu & Geiselhöringer Hof</div>
+      <div class="motto">„Neues kommt – Gutes bleibt"<br>— Familie Erl, seit 1871</div>
+      <div class="contact-line"><i class="ph-thin ph-map-pin"></i> Stadtplatz 17, 94333 Geiselhöring</div>
+      <div class="contact-line"><i class="ph-thin ph-phone"></i> 09423-902087</div>
+      <div class="contact-line"><i class="ph-thin ph-envelope-simple"></i> brauereigasthof-erl@t-online.de</div>
+      <div class="social">
+        <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+        <a href="#"><i class="ph-thin ph-facebook-logo"></i></a>
+      </div>
+    </div>
+    <div class="footer-c-divider"></div>
+    <div class="footer-c-col">
+      <h4>Brauereigasthof</h4>
+      <a href="#">Restaurant & Speisen</a>
+      <a href="#">Hotel & Zimmer</a>
+      <a href="#">Tagungen</a>
+      <a href="#">Veranstaltungen</a>
+      <a href="#">Onlineshop</a>
+      <a href="#">Geschichte</a>
+      <a href="#">360° Tour</a>
+    </div>
+    <div class="footer-c-divider"></div>
+    <div class="footer-c-col">
+      <h4>Geiselhöringer Hof</h4>
+      <a href="#">Hochzeiten</a>
+      <a href="#">Geburtstage</a>
+      <a href="#">Konzerte</a>
+      <a href="#">Galerie</a>
+      <a href="#">Anfrage stellen</a>
+    </div>
+    <div class="footer-c-divider"></div>
+    <div class="footer-c-hours">
+      <h4>Öffnungszeiten</h4>
+      <table>
+        <tr><td>Mo</td><td>Ruhetag</td></tr>
+        <tr><td>Di – Fr</td><td>17:00 – 23:00</td></tr>
+        <tr><td>Sa</td><td>Auf Anfrage</td></tr>
+        <tr><td>So</td><td>11:00 – 14:00</td></tr>
+      </table>
+      <p style="font-size:0.68rem;font-style:italic;color:rgba(255,255,255,0.3);margin-top:0.8rem;">Feiertage: 11:00 – 14:00 Uhr<br>Veranstaltungen jederzeit auf Anfrage</p>
+    </div>
+  </div>
+  <div class="footer-c-bottom">
+    <span>© 2025 Brauereigasthof Erl-Bräu & Geiselhöringer Hof · Geiselhöring</span>
+    <span><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Sitemap</a></span>
+  </div>
+</footer>
+
+<!-- ══════ EMPFEHLUNG ══════ -->
+<div class="comp" style="background:var(--cream);">
+  <div class="comp-tag">Empfehlung</div>
+  <div class="comp-name">Welcher Footer für welchen Einsatz?</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:1.5rem;">
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.6rem;font-weight:700;">A — Klassisch</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;">Standard-Footer für die meisten Seiten. Alle Infos auf einen Blick: Navigation, Kontakt, Öffnungszeiten, Social Media. Vollständig und vertrauenswürdig.</div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:2px solid var(--gold);position:relative;">
+      <div style="position:absolute;top:-0.6rem;left:1rem;background:var(--gold);color:var(--text-dark);font-size:0.55rem;font-weight:700;letter-spacing:0.12em;padding:0.15rem 0.6rem;">EMPFEHLUNG</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.6rem;font-weight:700;">B — Kompakt + CTA</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;">Stärkster Conversion-Fokus durch das grüne CTA-Band. Ideal für Restaurant, Hotel, Hochzeiten — überall wo eine Anfrage das Ziel ist.</div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.6rem;font-weight:700;">C — Premium + Newsletter</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;">Am umfangreichsten — mit Newsletter-Anmeldung, Motto-Zitat und Öffnungszeiten-Tabelle. Ideal für die Startseite und Landingpages.</div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Footer-Varianten — Erl-Bräu Design System — Stand 2025
+</div>
+
+</body>
+</html>

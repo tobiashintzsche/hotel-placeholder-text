@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero-Varianten v2 — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.comp { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.comp-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem; }
+.comp-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.comp-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 0.3rem; font-weight: 700; }
+.comp-info { font-family: 'EB Garamond', serif; font-size: 0.88rem; color: #999; margin-bottom: 2rem; }
+
+.btn-green { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.8rem; background: var(--green); color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+.btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: var(--gold); color: var(--text-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+.btn-outline-w { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: transparent; color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; text-decoration: none; }
+
+/* ══════════════════════════════════════════════════════ */
+/* A v2 — CINEMATIC MIT TEXT-PANEL                       */
+/* Dunkleres Gradient + halbtransparenter Textkasten     */
+/* ══════════════════════════════════════════════════════ */
+.hero-a2 {
+  position: relative; min-height: 540px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: end;
+}
+.hero-a2-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-a2-bg img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.hero-a2-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(1,45,20,0.92) 0%, rgba(1,45,20,0.75) 45%, rgba(0,0,0,0.2) 100%);
+}
+.hero-a2-text {
+  position: relative; z-index: 2;
+  padding: 4rem;
+}
+.hero-a2-text .breadcrumb {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-a2-text .breadcrumb span { opacity: 0.5; }
+.hero-a2-text h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 900; line-height: 1.08; color: var(--white); margin-bottom: 1.2rem;
+}
+.hero-a2-text p {
+  font-family: 'EB Garamond', serif; font-size: 1.08rem;
+  color: rgba(255,255,255,0.85); max-width: 440px; line-height: 1.75; margin-bottom: 2rem;
+}
+.hero-a2-text .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-a2-meta {
+  position: relative; z-index: 2;
+  align-self: end; padding: 0 4rem 4rem 0;
+  display: flex; gap: 0; justify-self: end;
+}
+.hero-a2-meta-item {
+  text-align: center; padding: 1.2rem 2rem;
+  background: rgba(1,77,34,0.6); backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hero-a2-meta-item:last-child { border-right: none; }
+.hero-a2-meta-item .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); display: block; line-height: 1; }
+.hero-a2-meta-item .label { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.3rem; display: block; }
+
+/* ══════════════════════════════════════════════════════ */
+/* B v2 — SPLIT MIT FESTEM TEXT-HINTERGRUND              */
+/* Text auf solidem Green-Dark, Bild rechts              */
+/* ══════════════════════════════════════════════════════ */
+.hero-b2 { display: grid; grid-template-columns: 1fr 1.15fr; min-height: 500px; }
+.hero-b2-text {
+  padding: 4rem; background: var(--green-dark); color: var(--cream);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.hero-b2-text::after {
+  content: ''; position: absolute; right: -30px; top: 0; bottom: 0; width: 60px;
+  background: linear-gradient(90deg, var(--green-dark), transparent);
+  z-index: 3;
+}
+.hero-b2-text .breadcrumb {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-b2-text .breadcrumb span { opacity: 0.4; }
+.hero-b2-text h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900; line-height: 1.1; color: var(--white); margin-bottom: 1.2rem;
+}
+.hero-b2-text p {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.8;
+  color: rgba(255,255,255,0.75); max-width: 420px; margin-bottom: 2rem;
+}
+.hero-b2-text .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-b2-img { position: relative; overflow: hidden; }
+.hero-b2-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-b2-infobox {
+  position: absolute; bottom: 0; right: 0;
+  background: rgba(26,18,8,0.9); backdrop-filter: blur(6px);
+  padding: 1.5rem 1.8rem; max-width: 280px;
+  border-top: 2px solid var(--gold);
+}
+.hero-b2-infobox .label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.hero-b2-infobox table { width: 100%; border-collapse: collapse; }
+.hero-b2-infobox td { padding: 0.4rem 0; font-size: 0.8rem; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.hero-b2-infobox td:first-child { color: var(--gold-light); font-weight: 700; width: 45%; }
+
+/* Gold accent line left */
+.hero-b2-accent {
+  position: absolute; left: 0; top: 3rem; bottom: 3rem; width: 3px;
+  background: var(--gold); opacity: 0.4;
+}
+
+/* ══════════════════════════════════════════════════════ */
+/* C v2 — KOMPAKT MIT SCRIM + ZENTRIERTER TEXT           */
+/* Dunkler Scrim statt weiße Karte, Text direkt lesbar   */
+/* ══════════════════════════════════════════════════════ */
+.hero-c2 {
+  position: relative; height: 460px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-c2-bg {
+  position: absolute; inset: 0;
+}
+.hero-c2-bg img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.hero-c2-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(1,45,20,0.78);
+}
+/* Decorative borders */
+.hero-c2 .frame {
+  position: absolute; z-index: 2;
+  inset: 2rem; border: 1px solid rgba(201,168,76,0.3);
+  pointer-events: none;
+}
+.hero-c2 .frame::before, .hero-c2 .frame::after {
+  content: '◆'; position: absolute; color: var(--gold); font-size: 0.5rem;
+}
+.hero-c2 .frame::before { top: -0.35rem; left: 50%; transform: translateX(-50%); background: rgba(1,45,20,0.78); padding: 0 0.4rem; }
+.hero-c2 .frame::after { bottom: -0.35rem; left: 50%; transform: translateX(-50%); background: rgba(1,45,20,0.78); padding: 0 0.4rem; }
+
+.hero-c2-content {
+  position: relative; z-index: 3; text-align: center;
+  max-width: 580px; padding: 2rem;
+}
+.hero-c2-content .breadcrumb {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.hero-c2-content .divider-line { width: 50px; height: 2px; background: var(--gold); margin: 0 auto 1.2rem; }
+.hero-c2-content h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900; line-height: 1.1; color: var(--white); margin-bottom: 1rem;
+}
+.hero-c2-content p {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.7;
+  color: rgba(255,255,255,0.8); margin-bottom: 2rem;
+  max-width: 440px; margin-left: auto; margin-right: auto;
+}
+.hero-c2-content .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-a2 { grid-template-columns: 1fr; min-height: auto; }
+  .hero-a2-meta { display: none; }
+  .hero-b2 { grid-template-columns: 1fr; }
+  .hero-b2-text::after { display: none; }
+  .hero-a2-text, .hero-b2-text { padding: 2.5rem 2rem; }
+  .hero-c2 { height: 380px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Hero-Varianten <span>v2</span></h1>
+  <p>Verbesserte Lesbarkeit — stärkere Overlays, solidere Hintergründe, klarere Kontraste</p>
+</div>
+
+<!-- ══════ A v2 — CINEMATIC ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante A v2 — Cinematic</div>
+  <div class="comp-name">Seitlicher Gradient + Kennzahlen-Chips</div>
+  <div class="comp-info">Gradient geht jetzt von links (92% Deckung) nach rechts (20%). Text steht immer auf dunklem Grund. Kennzahlen in halbtransparenten Chips mit Blur-Effekt statt freistehendem Text.</div>
+</div>
+
+<!-- A v2: Restaurant -->
+<div class="hero-a2">
+  <div class="hero-a2-bg">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1400%2C800&ssl=1" alt="Gasthof">
+  </div>
+  <div class="hero-a2-text">
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Restaurant</div>
+    <h1>Bayerische Schmankerl<br>& Slow Food</h1>
+    <p>Ehrliche Küche ohne Zusatzstoffe — frische, saisonale Grundprodukte aus der Region, orientiert an Slow Food Deutschland.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Speisekarte ansehen →</a>
+      <a href="#" class="btn-outline-w">Tisch reservieren</a>
+    </div>
+  </div>
+  <div class="hero-a2-meta">
+    <div class="hero-a2-meta-item"><span class="num">Slow</span><span class="label">Food Mitglied</span></div>
+    <div class="hero-a2-meta-item"><span class="num">3</span><span class="label">Gasträume</span></div>
+    <div class="hero-a2-meta-item"><span class="num">1871</span><span class="label">Brautradition</span></div>
+  </div>
+</div>
+
+<div style="height:2.5rem;"></div>
+
+<!-- A v2: Hochzeiten -->
+<div class="hero-a2">
+  <div class="hero-a2-bg">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C700&ssl=1" alt="Geiselhöringer Hof">
+  </div>
+  <div class="hero-a2-text">
+    <div class="breadcrumb">Geiselhöringer Hof <span>›</span> Hochzeiten</div>
+    <h1>Hochzeiten im<br>Geiselhöringer Hof</h1>
+    <p>Unvergessliche Momente in historischem Ambiente — für bis zu 450 Gäste mit professioneller Bewirtung durch Familie Erl.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Hochzeit anfragen →</a>
+      <a href="#" class="btn-outline-w">Galerie ansehen</a>
+    </div>
+  </div>
+  <div class="hero-a2-meta">
+    <div class="hero-a2-meta-item"><span class="num">450</span><span class="label">Personen max.</span></div>
+    <div class="hero-a2-meta-item"><span class="num">280</span><span class="label">Mit Tanzfläche</span></div>
+    <div class="hero-a2-meta-item"><span class="num">1925</span><span class="label">Erbaut</span></div>
+  </div>
+</div>
+
+<!-- ══════ B v2 — SPLIT ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante B v2 — Split Solid</div>
+  <div class="comp-name">Text auf Green Dark + Bild mit Infobox</div>
+  <div class="comp-info">Text steht jetzt auf solidem Green-Dark statt auf Cream — garantiert perfekte Lesbarkeit. Gold-Akzentlinie links. Infobox hat dunkleren Hintergrund mit Blur und Gold-Border oben.</div>
+</div>
+
+<!-- B v2: Hotel -->
+<div class="hero-b2">
+  <div class="hero-b2-text">
+    <div class="hero-b2-accent"></div>
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Hotel</div>
+    <h1>Hotel &<br>Zimmer</h1>
+    <p>Übernachten im historischen Brauereigasthof — warme Farben, Holz und Charakter. Seit über 80 Jahren in Familienbesitz.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Zimmer anfragen →</a>
+      <a href="#" class="btn-outline-w">Preise & Ausstattung</a>
+    </div>
+  </div>
+  <div class="hero-b2-img">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=900%2C600&ssl=1" alt="Hotel">
+    <div class="hero-b2-infobox">
+      <div class="label">Zimmerpreise ab</div>
+      <table>
+        <tr><td>Einzelzimmer</td><td>ab 59 €</td></tr>
+        <tr><td>Doppelzimmer</td><td>ab 89 €</td></tr>
+        <tr><td>Erlkönig-Suite</td><td>ab 119 €</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div style="height:2.5rem;"></div>
+
+<!-- B v2: Tagungen -->
+<div class="hero-b2">
+  <div class="hero-b2-text">
+    <div class="hero-b2-accent"></div>
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Tagungen</div>
+    <h1>Tagungen &<br>Seminare</h1>
+    <p>Zwei Tagungsräume mit historischem Ambiente und moderner Präsentationstechnik — Catering mit bayerischen Schmankerln.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Tagung anfragen →</a>
+    </div>
+  </div>
+  <div class="hero-b2-img">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=900%2C600&ssl=1" alt="Tagungen">
+    <div class="hero-b2-infobox">
+      <div class="label">Tagungsräume</div>
+      <table>
+        <tr><td>Raum I</td><td>bis 14 Pers.</td></tr>
+        <tr><td>Raum II</td><td>bis 25 Pers.</td></tr>
+        <tr><td>Technik</td><td>Beamer, WLAN</td></tr>
+        <tr><td>Catering</td><td>inkl. möglich</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ C v2 — KOMPAKT ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante C v2 — Zentriert auf Scrim</div>
+  <div class="comp-name">Text direkt auf dunklem Overlay mit Rahmen</div>
+  <div class="comp-info">Statt weißer Karte jetzt Text direkt auf dem dunklen Scrim (78% Green). Dekorativer Gold-Rahmen mit Rauten-Ornamenten. Klarere Typografie-Hierarchie, alles sofort lesbar.</div>
+</div>
+
+<!-- C v2: Geschichte -->
+<div class="hero-c2">
+  <div class="hero-c2-bg">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Brauerei_1904.jpg?fit=1400%2C700&ssl=1" alt="Brauerei 1904">
+  </div>
+  <div class="frame"></div>
+  <div class="hero-c2-content">
+    <div class="breadcrumb">Brauereigasthof › Geschichte</div>
+    <div class="divider-line"></div>
+    <h1>Seit 1583 in<br>Geiselhöring</h1>
+    <p>Die Geschichte der Familie Erl — vom Hufschmied Valentin über die Brauereigründung 1871 bis zur 6. Generation heute.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Zur Familienchronik →</a>
+    </div>
+  </div>
+</div>
+
+<div style="height:2.5rem;"></div>
+
+<!-- C v2: Kontakt -->
+<div class="hero-c2">
+  <div class="hero-c2-bg">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1400%2C700&ssl=1" alt="Gasthof">
+  </div>
+  <div class="frame"></div>
+  <div class="hero-c2-content">
+    <div class="breadcrumb">Kontakt & Reservierung</div>
+    <div class="divider-line"></div>
+    <h1>Wir freuen uns<br>auf Sie</h1>
+    <p>Reservieren Sie Ihren Tisch, fragen Sie ein Zimmer an oder planen Sie Ihre Veranstaltung — Familie Erl berät Sie persönlich.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Anfrage senden →</a>
+      <a href="#" class="btn-outline-w">09423-902087</a>
+    </div>
+  </div>
+</div>
+
+<div style="height:2.5rem;"></div>
+
+<!-- C v2: Onlineshop -->
+<div class="hero-c2" style="height:420px;">
+  <div class="hero-c2-bg">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/7_Doppelsieg.jpg?fit=1400%2C700&ssl=1" alt="Biere">
+  </div>
+  <div class="frame"></div>
+  <div class="hero-c2-content">
+    <div class="breadcrumb">Onlineshop</div>
+    <div class="divider-line"></div>
+    <h1>Erlkönig-Biere,<br>Soßen & Gutscheine</h1>
+    <p>Preisgekrönte Biere, hausgemachte Soßen und Restaurantgutscheine — direkt zu Ihnen nach Hause.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Zum Shop →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ CHANGES OVERVIEW ══════ -->
+<div class="comp" style="background:var(--cream);">
+  <div class="comp-tag">Was hat sich geändert?</div>
+  <div class="comp-name">v1 → v2 Verbesserungen</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:1.5rem;">
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">A: Cinematic</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.8;color:#5a4e3e;">
+        <strong style="color:#c00;">v1:</strong> Bottom-Gradient, Text teils über hellem Bild<br>
+        <strong style="color:var(--green);">v2:</strong> Seitlicher Gradient (92% → 20%), Text immer auf dunkel. Kennzahlen in Blur-Chips statt freistehend.
+      </div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">B: Split</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.8;color:#5a4e3e;">
+        <strong style="color:#c00;">v1:</strong> Text auf Cream, niedriger Kontrast bei Breadcrumbs<br>
+        <strong style="color:var(--green);">v2:</strong> Text auf solidem Green Dark, weißer Text, Gold-Akzentlinie. Infobox mit dunklem Blur + Gold-Border.
+      </div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">C: Kompakt</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.8;color:#5a4e3e;">
+        <strong style="color:#c00;">v1:</strong> Weiße Karte, Kontrast zum Bild variabel<br>
+        <strong style="color:var(--green);">v2:</strong> Kein Kartenelement mehr — Text direkt auf 78% Green-Scrim. Gold-Rahmen mit Rauten als Deko. Immer lesbar.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Hero-Varianten v2 — Erl-Bräu Design System — Stand 2025
+</div>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icon-Vergleich — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<!-- Icon Libraries -->
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.header {
+  background: var(--green-dark); border-bottom: 3px solid var(--gold);
+  padding: 2.5rem 4rem; color: var(--cream);
+}
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.4rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.65); }
+
+.section { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.section:last-child { border-bottom: none; }
+.section-label {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.section h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green-dark); margin-bottom: 0.5rem; font-weight: 700; }
+.section .desc { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: #5a4e3e; margin-bottom: 2rem; line-height: 1.6; }
+.section .desc a { color: var(--green); }
+
+/* Icon Grid */
+.icon-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+}
+.icon-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.8rem 0.5rem; border: 1px solid var(--cream-dark);
+  text-align: center; gap: 0.7rem; transition: background 0.2s;
+}
+.icon-cell:hover { background: var(--cream); }
+.icon-cell svg, .icon-cell i { font-size: 1.6rem; color: var(--green-dark); }
+.icon-cell .ph { font-size: 1.6rem; color: var(--green-dark); }
+.icon-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dark); }
+
+/* Dark Grid */
+.icon-grid-dark {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+  background: var(--green-dark);
+}
+.icon-cell-dark {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.8rem 0.5rem; border: 1px solid rgba(255,255,255,0.08);
+  text-align: center; gap: 0.7rem; transition: background 0.2s;
+}
+.icon-cell-dark:hover { background: var(--green); }
+.icon-cell-dark svg, .icon-cell-dark i { font-size: 1.6rem; color: var(--gold); }
+.icon-cell-dark .ph { font-size: 1.6rem; color: var(--gold); }
+.icon-cell-dark .icon-label { color: rgba(255,255,255,0.6); }
+
+/* Nav Context Preview */
+.nav-preview {
+  display: flex; border: 1px solid var(--cream-dark); background: var(--white);
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 1.4rem 0.5rem; gap: 0.5rem;
+  border-right: 1px solid var(--cream-dark); transition: background 0.2s;
+}
+.nav-item:last-child { border-right: none; }
+.nav-item:hover { background: var(--green); }
+.nav-item:hover svg, .nav-item:hover i, .nav-item:hover .ph { color: var(--white) !important; }
+.nav-item:hover .nav-item-label { color: var(--white) !important; }
+.nav-item svg, .nav-item i, .nav-item .ph { font-size: 1.4rem; color: var(--green-dark); }
+.nav-item-label {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dark);
+}
+
+/* Dark Nav */
+.nav-preview-dark {
+  display: flex; background: var(--green-dark);
+}
+.nav-item-dark {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 1.4rem 0.5rem; gap: 0.5rem;
+  border-right: 1px solid rgba(255,255,255,0.08); transition: background 0.2s;
+}
+.nav-item-dark:last-child { border-right: none; }
+.nav-item-dark:hover { background: var(--green); }
+.nav-item-dark svg, .nav-item-dark i, .nav-item-dark .ph { font-size: 1.4rem; color: var(--gold); }
+.nav-item-dark .nav-item-label { color: rgba(255,255,255,0.6); }
+.nav-item-dark:hover .nav-item-label { color: var(--white); }
+
+/* Verdict */
+.verdict {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem;
+}
+.verdict-card {
+  padding: 1.5rem; border: 2px solid var(--cream-dark); position: relative;
+}
+.verdict-card.recommended { border-color: var(--gold); }
+.verdict-card.recommended::before {
+  content: 'EMPFEHLUNG'; position: absolute; top: -0.6rem; left: 1rem;
+  background: var(--gold); color: var(--text-dark); font-size: 0.58rem;
+  font-weight: 700; letter-spacing: 0.15em; padding: 0.15rem 0.6rem;
+}
+.verdict-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+.verdict-text { font-family: 'EB Garamond', serif; font-size: 0.92rem; line-height: 1.7; color: #5a4e3e; }
+.verdict-pros { margin-top: 0.8rem; font-size: 0.78rem; line-height: 1.8; color: var(--green); }
+.verdict-cons { font-size: 0.78rem; line-height: 1.8; color: #999; }
+
+@media (max-width: 900px) {
+  .icon-grid, .icon-grid-dark { grid-template-columns: repeat(3, 1fr); }
+  .nav-preview, .nav-preview-dark { flex-wrap: wrap; }
+  .nav-item, .nav-item-dark { min-width: 20%; }
+  .verdict { grid-template-columns: 1fr; }
+  .section { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Icon-Vergleich <span>Erl-Bräu</span></h1>
+  <p>Phosphor Icons (Thin) vs. Lucide vs. Bootstrap Icons — im Kontext des Design Systems</p>
+</div>
+
+<!-- ══════ 1. PHOSPHOR THIN ══════ -->
+<div class="section">
+  <div class="section-label">Option 1</div>
+  <h2>Phosphor Icons — Thin</h2>
+  <p class="desc">Feine, fast kalligrafische Linien (1px Strichstärke). Die Thin-Variante wirkt handgezeichnet und passt hervorragend zu Playfair Display und EB Garamond. 1.200+ Icons, 6 Gewichtsstufen. <a href="https://phosphoricons.com" target="_blank">phosphoricons.com</a></p>
+
+  <div class="icon-grid">
+    <div class="icon-cell"><i class="ph-thin ph-fork-knife" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Restaurant</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-bed" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Hotel</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-presentation-chart" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Tagungen</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-champagne" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Feiern</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-storefront" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Shop</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-heart" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Hochzeiten</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-cake" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Geburtstage</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-music-notes" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Konzerte</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-images" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Galerie</span></div>
+    <div class="icon-cell"><i class="ph-thin ph-envelope-simple" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Anfrage</span></div>
+  </div>
+
+  <div style="margin-top:1.5rem;font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:0.8rem;">Navigation Kontext — Cream</div>
+  <div class="nav-preview">
+    <div class="nav-item"><i class="ph-thin ph-fork-knife" style="font-size:1.4rem;color:var(--green-dark);"></i><span class="nav-item-label">Restaurant</span></div>
+    <div class="nav-item"><i class="ph-thin ph-bed" style="font-size:1.4rem;color:var(--green-dark);"></i><span class="nav-item-label">Hotel</span></div>
+    <div class="nav-item"><i class="ph-thin ph-presentation-chart" style="font-size:1.4rem;color:var(--green-dark);"></i><span class="nav-item-label">Tagungen</span></div>
+    <div class="nav-item"><i class="ph-thin ph-champagne" style="font-size:1.4rem;color:var(--green-dark);"></i><span class="nav-item-label">Feiern</span></div>
+    <div class="nav-item"><i class="ph-thin ph-storefront" style="font-size:1.4rem;color:var(--green-dark);"></i><span class="nav-item-label">Shop</span></div>
+  </div>
+
+  <div style="margin-top:1.5rem;font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:0.8rem;">Navigation Kontext — Dunkel (Geiselhöringer Hof)</div>
+  <div class="nav-preview-dark">
+    <div class="nav-item-dark"><i class="ph-thin ph-heart" style="font-size:1.4rem;color:var(--gold);"></i><span class="nav-item-label">Hochzeiten</span></div>
+    <div class="nav-item-dark"><i class="ph-thin ph-cake" style="font-size:1.4rem;color:var(--gold);"></i><span class="nav-item-label">Geburtstage</span></div>
+    <div class="nav-item-dark"><i class="ph-thin ph-music-notes" style="font-size:1.4rem;color:var(--gold);"></i><span class="nav-item-label">Konzerte</span></div>
+    <div class="nav-item-dark"><i class="ph-thin ph-images" style="font-size:1.4rem;color:var(--gold);"></i><span class="nav-item-label">Galerie</span></div>
+    <div class="nav-item-dark"><i class="ph-thin ph-envelope-simple" style="font-size:1.4rem;color:var(--gold);"></i><span class="nav-item-label">Anfrage</span></div>
+  </div>
+</div>
+
+<!-- ══════ 2. LUCIDE ══════ -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-label">Option 2</div>
+  <h2>Lucide Icons</h2>
+  <p class="desc">Klar, konsistent, 1.5px Strichstärke. Etwas kräftiger als Phosphor Thin, aber immer noch elegant und zurückhaltend. 1.500+ Icons. Fork von Feather Icons mit deutlich mehr Auswahl. <a href="https://lucide.dev" target="_blank">lucide.dev</a></p>
+
+  <div class="icon-grid">
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span class="icon-label">Restaurant</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg><span class="icon-label">Hotel</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="icon-label">Tagungen</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg><span class="icon-label">Feiern</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="icon-label">Shop</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="icon-label">Hochzeiten</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg><span class="icon-label">Geburtstage</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="icon-label">Konzerte</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span class="icon-label">Galerie</span></div>
+    <div class="icon-cell"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="icon-label">Anfrage</span></div>
+  </div>
+
+  <div style="margin-top:1.5rem;font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:0.8rem;">Navigation Kontext — Cream</div>
+  <div class="nav-preview">
+    <div class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span class="nav-item-label">Restaurant</span></div>
+    <div class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg><span class="nav-item-label">Hotel</span></div>
+    <div class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="nav-item-label">Tagungen</span></div>
+    <div class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg><span class="nav-item-label">Feiern</span></div>
+    <div class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#014d22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="nav-item-label">Shop</span></div>
+  </div>
+
+  <div style="margin-top:1.5rem;font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:0.8rem;">Navigation Kontext — Dunkel (Geiselhöringer Hof)</div>
+  <div class="nav-preview-dark">
+    <div class="nav-item-dark"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="nav-item-label">Hochzeiten</span></div>
+    <div class="nav-item-dark"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg><span class="nav-item-label">Geburtstage</span></div>
+    <div class="nav-item-dark"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="nav-item-label">Konzerte</span></div>
+    <div class="nav-item-dark"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span class="nav-item-label">Galerie</span></div>
+    <div class="nav-item-dark"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="nav-item-label">Anfrage</span></div>
+  </div>
+</div>
+
+<!-- ══════ 3. BOOTSTRAP ICONS ══════ -->
+<div class="section">
+  <div class="section-label">Option 3</div>
+  <h2>Bootstrap Icons</h2>
+  <p class="desc">2.000+ Icons, solide und ausgereift. Etwas kräftiger als Lucide, aber mit einer einzigartigen Stärke: viele thematisch passende Icons für Gastronomie, Events und Hospitality die bei anderen fehlen (z.B. Bierglas, Briefumschlag-Herz, Kalender-Event). <a href="https://icons.getbootstrap.com" target="_blank">icons.getbootstrap.com</a></p>
+
+  <div class="icon-grid">
+    <div class="icon-cell"><i class="bi bi-cup-hot" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Restaurant</span></div>
+    <div class="icon-cell"><i class="bi bi-house-door" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Hotel</span></div>
+    <div class="icon-cell"><i class="bi bi-easel" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Tagungen</span></div>
+    <div class="icon-cell"><i class="bi bi-balloon" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Feiern</span></div>
+    <div class="icon-cell"><i class="bi bi-bag" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Shop</span></div>
+    <div class="icon-cell"><i class="bi bi-heart" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Hochzeiten</span></div>
+    <div class="icon-cell"><i class="bi bi-gift" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Geburtstage</span></div>
+    <div class="icon-cell"><i class="bi bi-music-note-beamed" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Konzerte</span></div>
+    <div class="icon-cell"><i class="bi bi-image" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Galerie</span></div>
+    <div class="icon-cell"><i class="bi bi-envelope" style="font-size:1.6rem;color:var(--green-dark);"></i><span class="icon-label">Anfrage</span></div>
+  </div>
+
+  <div style="margin-top:1.5rem;font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:0.8rem;">Navigation Kontext — Cream</div>
+  <div class="nav-preview">
+    <div class="nav-item"><i class="bi bi-cup-hot" style="font-size:1.3rem;color:var(--green-dark);"></i><span class="nav-item-label">Restaurant</span></div>
+    <div class="nav-item"><i class="bi bi-house-door" style="font-size:1.3rem;color:var(--green-dark);"></i><span class="nav-item-label">Hotel</span></div>
+    <div class="nav-item"><i class="bi bi-easel" style="font-size:1.3rem;color:var(--green-dark);"></i><span class="nav-item-label">Tagungen</span></div>
+    <div class="nav-item"><i class="bi bi-balloon" style="font-size:1.3rem;color:var(--green-dark);"></i><span class="nav-item-label">Feiern</span></div>
+    <div class="nav-item"><i class="bi bi-bag" style="font-size:1.3rem;color:var(--green-dark);"></i><span class="nav-item-label">Shop</span></div>
+  </div>
+
+  <div style="margin-top:1.5rem;font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:0.8rem;">Navigation Kontext — Dunkel (Geiselhöringer Hof)</div>
+  <div class="nav-preview-dark">
+    <div class="nav-item-dark"><i class="bi bi-heart" style="font-size:1.3rem;color:var(--gold);"></i><span class="nav-item-label">Hochzeiten</span></div>
+    <div class="nav-item-dark"><i class="bi bi-gift" style="font-size:1.3rem;color:var(--gold);"></i><span class="nav-item-label">Geburtstage</span></div>
+    <div class="nav-item-dark"><i class="bi bi-music-note-beamed" style="font-size:1.3rem;color:var(--gold);"></i><span class="nav-item-label">Konzerte</span></div>
+    <div class="nav-item-dark"><i class="bi bi-image" style="font-size:1.3rem;color:var(--gold);"></i><span class="nav-item-label">Galerie</span></div>
+    <div class="nav-item-dark"><i class="bi bi-envelope" style="font-size:1.3rem;color:var(--gold);"></i><span class="nav-item-label">Anfrage</span></div>
+  </div>
+</div>
+
+<!-- ══════ VERDICT ══════ -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-label">Bewertung</div>
+  <h2>Welches Set passt am besten?</h2>
+
+  <div class="verdict">
+    <div class="verdict-card recommended">
+      <div class="verdict-name">Phosphor Thin</div>
+      <div class="verdict-text">Die feinen 1px-Linien harmonieren perfekt mit Playfair Display und EB Garamond. Wirkt wie von Hand gezeichnet — passt zur Slow-Food-Philosophie und zum historischen Charakter.</div>
+      <div class="verdict-pros">+ Eleganteste Option<br>+ 6 Gewichtsstufen (Thin bis Bold)<br>+ Perfekt für Serif-Pairing<br>+ 1.200+ Icons</div>
+      <div class="verdict-cons">- Thin kann bei kleinen Größen (<16px) schwer lesbar sein</div>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-name">Lucide</div>
+      <div class="verdict-text">Sauber und professionell. Die 1.5px Strichstärke ist ein guter Kompromiss zwischen Eleganz und Lesbarkeit. Modernere Ausstrahlung, aber trotzdem zurückhaltend.</div>
+      <div class="verdict-pros">+ Beste Lesbarkeit<br>+ Größte Auswahl (1.500+)<br>+ Aktiv gepflegt<br>+ Tree-shakeable</div>
+      <div class="verdict-cons">- Etwas moderner/technischer Charakter<br>- Weniger "handwerklich"</div>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-name">Bootstrap Icons</div>
+      <div class="verdict-text">Robuste, bewährte Icons mit der größten thematischen Breite. Viele hospitality-spezifische Icons. Etwas kräftiger im Strich, aber universell einsetzbar.</div>
+      <div class="verdict-pros">+ 2.000+ Icons<br>+ Hospitality-Icons (Tasse, Ballon, Geschenk)<br>+ Bewährt und stabil<br>+ Leicht integrierbar</div>
+      <div class="verdict-cons">- Kräftigster Strich, am wenigsten elegant<br>- Kann "generisch" wirken</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Icon-Vergleich — Erl-Bräu Design System — Stand 2025
+</div>
+
+</body>
+</html>

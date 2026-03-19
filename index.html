@@ -3,1264 +3,514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Erl-Bräu Brauereigasthof & Geiselhöringer Hof</title>
-<meta name="description" content="Brauereigasthof Erl-Bräu Geiselhöring – Bayerische Schmankerl, hausgebrautes Erlkönig-Bier, Hotel & der historische Geiselhöringer Hof für Hochzeiten und Großveranstaltungen.">
+<title>Erl-Bräu & Geiselhöringer Hof</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
-  --cream: #f5f0e8; --cream-dark: #e8e0d0;
-  --gold: #c9a84c; --gold-light: #e8c97a;
-  --white: #ffffff; --text-dark: #1a1208;
-}
-html { scroll-behavior: smooth; }
-body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  display: flex; align-items: center;
-  justify-content: space-between; padding: 0 2.5rem; height: 62px;
-  background: var(--green-dark);
-  border-bottom: 2px solid var(--gold);
-  transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
-}
-nav.nav-transparent {
-  background: transparent;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
-  backdrop-filter: none;
-}
-.nav-logo { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); letter-spacing: 0.05em; cursor: pointer; }
-.nav-logo span { color: var(--gold-light); }
-.nav-main { display: flex; gap: 0; list-style: none; }
+  :root {
+    --green: #026b30;
+    --green-dark: #014d22;
+    --green-light: #038040;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --white: #ffffff;
+    --text-dark: #1a1208;
+  }
 
-/* ── PAGES ── */
-.page { display: none; min-height: 100vh; padding-top: 62px; }
-.page.active { display: block; }
+  html { scroll-behavior: smooth; }
 
-/* ── HERO SPLIT (Landing) ── */
-.hero { display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - 62px); position: relative; }
-.hero-side {
-  position: relative; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem 3.5rem;
-  cursor: pointer; transition: flex 0.6s cubic-bezier(0.4,0,0.2,1);
-}
-.hero:hover .hero-side:not(:hover) { flex: 0.85; }
-.hero:hover .hero-side:hover { flex: 1.15; }
-.hero-left {
-  background: linear-gradient(160deg, rgba(1,45,20,0.65) 0%, rgba(1,77,34,0.45) 40%, rgba(0,0,0,0.2) 100%),
-    url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1024%2C681&ssl=1') center/cover no-repeat;
-}
-.hero-right {
-  background: linear-gradient(160deg, rgba(30,15,2,0.72) 0%, rgba(60,30,5,0.55) 40%, rgba(0,0,0,0.25) 100%),
-    url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1200%2C630&ssl=1') center/cover no-repeat;
-}
-.hero-divider { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: var(--gold); z-index: 10; transform: translateX(-50%); }
-.hero-badge {
-  position: absolute; top: 2.5rem; left: 50%; transform: translateX(-50%);
-  z-index: 20; background: var(--green-dark); border: 2px solid var(--gold);
-  padding: 0.6rem 1.4rem; text-align: center; white-space: nowrap;
-}
-.hero-badge-main { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--gold); letter-spacing: 0.08em; display: block; }
-.hero-badge-sub { font-size: 0.6rem; color: rgba(255,255,255,0.6); letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-top: 2px; }
-.hero-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.75rem; }
-.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,3.5vw,3.4rem); font-weight: 900; line-height: 1.05; color: var(--white); margin-bottom: 1.2rem; text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
-.hero-subtitle { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem; max-width: 340px; line-height: 1.6; }
-.btn-gold {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  padding: 0.75rem 1.8rem; background: var(--gold);
-  color: var(--text-dark); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-  border: none; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.2s;
-}
-.btn-gold:hover { background: var(--gold-light); transform: translateX(3px); }
-.btn-outline {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  padding: 0.75rem 1.8rem; background: transparent;
-  color: var(--white); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-  border: 2px solid rgba(255,255,255,0.5); cursor: pointer; text-decoration: none; transition: all 0.2s;
-}
-.btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
-.btn-green {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  padding: 0.85rem 2rem; background: var(--green);
-  color: var(--white); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  border: none; cursor: pointer; text-decoration: none; transition: background 0.2s;
-}
-.btn-green:hover { background: var(--green-light); }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
 
-/* ── INTRO BAND ── */
-.intro-band {
-  background: var(--green); color: var(--cream);
-  text-align: center; padding: 2.8rem 2rem; position: relative;
-}
-.intro-band h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 400; font-style: italic; color: var(--cream); margin-bottom: 0.5rem; }
-.intro-band p { font-size: 0.85rem; opacity: 0.75; letter-spacing: 0.05em; }
+  /* ——— TOP NAV ——— */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--green-dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 60px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    opacity: 0.85; transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold-light); }
 
-/* ── HIGHLIGHTS ── */
-.highlights { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--green-dark); }
-.highlight-item { padding: 2.5rem 2rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); transition: background 0.3s; }
-.highlight-item:last-child { border-right: none; }
-.highlight-item:hover { background: var(--green); }
-.highlight-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--gold); display: block; line-height: 1; margin-bottom: 0.4rem; }
-.highlight-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  /* ——— SPLIT HERO ——— */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    height: 100vh; margin-top: 60px;
+    position: relative;
+  }
 
-/* ── GALLERY ROW ── */
-.gallery-row { display: grid; grid-template-columns: repeat(5, 1fr); height: 260px; overflow: hidden; }
-.gallery-cell { overflow: hidden; position: relative; cursor: pointer; }
-.gallery-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.5s ease; filter: saturate(0.85); }
-.gallery-cell:hover img { transform: scale(1.08); filter: saturate(1.1); }
-.gallery-cell::after {
-  content: attr(data-label); position: absolute; bottom: 0; left: 0; right: 0;
-  background: linear-gradient(transparent, rgba(1,45,20,0.85));
-  color: var(--gold-light); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
-  padding: 1.5rem 0.8rem 0.7rem; opacity: 0; transition: opacity 0.3s; font-weight: 700;
-}
-.gallery-cell:hover::after { opacity: 1; }
+  .hero-side {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 4rem 3.5rem;
+    cursor: pointer; transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
-/* ── TWO COLUMN OVERVIEW ── */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; }
-.col-panel { padding: 4.5rem 4rem; }
-.col-panel.bg-cream { background: var(--cream); }
-.col-panel.bg-cream-dark { background: var(--cream-dark); border-left: 1px solid rgba(2,107,48,0.12); }
-.section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin-bottom: 1.8rem; display: flex; align-items: center; gap: 0.8rem; }
-.section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.3; max-width: 60px; }
-.section-heading { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1.15; color: var(--green-dark); margin-bottom: 1.4rem; font-weight: 700; }
-.section-text { font-family: 'EB Garamond', serif; font-size: 1.08rem; line-height: 1.75; color: #3a2e1e; margin-bottom: 1.6rem; }
-.menu-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; }
-.menu-list li { border-bottom: 1px solid rgba(2,107,48,0.12); }
-.menu-list a {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0.85rem 0.9rem; text-decoration: none; color: var(--text-dark);
-  font-size: 0.83rem; font-weight: 700; letter-spacing: 0.04em; transition: background 0.2s, color 0.2s;
-}
-.menu-list a:hover { background: var(--green); color: var(--white); }
-.menu-arrow { font-size: 0.7rem; opacity: 0.35; }
+  .hero:hover .hero-side:not(:hover) { flex: 0.85; }
+  .hero:hover .hero-side:hover { flex: 1.15; }
 
-/* ── INNER PAGE HERO ── */
-.inner-hero {
-  height: 420px; position: relative; display: flex; align-items: flex-end;
-  padding: 3rem 4rem; overflow: hidden;
-}
-.inner-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.55); }
-.inner-hero-content { position: relative; z-index: 2; }
-.inner-hero .breadcrumb { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.8rem; }
-.inner-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,4vw,3.8rem); color: var(--white); font-weight: 900; line-height: 1.05; margin-bottom: 1rem; }
-.inner-hero p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.15rem; color: rgba(255,255,255,0.85); max-width: 560px; }
+  /* Brauereigasthof side */
+  .hero-left {
+    background:
+      linear-gradient(160deg, rgba(1,45,20,0.65) 0%, rgba(1,77,34,0.45) 40%, rgba(0,0,0,0.25) 100%),
+      url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1024%2C681&ssl=1') center/cover no-repeat;
+  }
 
-/* ── CONTENT SECTION ── */
-.content-section { max-width: 1100px; margin: 0 auto; padding: 4rem 3rem; }
-.content-section.wide { max-width: 100%; padding: 0; }
-.content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-.content-grid.reverse { direction: rtl; }
-.content-grid.reverse > * { direction: ltr; }
-.content-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-.content-text h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--green-dark); margin-bottom: 1rem; line-height: 1.2; }
-.content-text h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green); margin-bottom: 0.7rem; margin-top: 1.8rem; }
-.content-text p { font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 1rem; }
-.content-text ul { margin: 0.8rem 0 1rem 1.2rem; }
-.content-text li { font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.7; color: #3a2e1e; margin-bottom: 0.3rem; }
+  /* Geiselhöringer Hof side */
+  .hero-right {
+    background:
+      linear-gradient(160deg, rgba(60,30,5,0.65) 0%, rgba(100,50,10,0.5) 40%, rgba(0,0,0,0.3) 100%),
+      url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1200%2C630&ssl=1') center/cover no-repeat;
+  }
 
-/* ── ÖFFNUNGSZEITEN TABLE ── */
-.oeffnungszeiten { background: var(--green-dark); color: var(--cream); border-radius: 0; }
-.oeffnungszeiten table { width: 100%; border-collapse: collapse; }
-.oeffnungszeiten td { padding: 0.85rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.92rem; }
-.oeffnungszeiten td:first-child { font-weight: 700; width: 45%; color: var(--gold-light); }
-.oeffnungszeiten .note { font-size: 0.78rem; opacity: 0.65; padding: 1rem 1.2rem; font-style: italic; border-top: 1px solid rgba(255,255,255,0.15); }
+  .hero-divider {
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 3px; background: var(--gold);
+    z-index: 10;
+    transform: translateX(-50%);
+  }
 
-/* ── CARDS GRID ── */
-.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
-.card { background: var(--white); border: 1px solid rgba(2,107,48,0.1); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
-.card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(2,107,48,0.15); }
-.card-img { width: 100%; height: 220px; object-fit: cover; display: block; }
-.card-body { padding: 1.8rem; }
-.card-tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); margin-bottom: 0.6rem; }
-.card-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text-dark); margin-bottom: 0.8rem; line-height: 1.2; }
-.card-text { font-family: 'EB Garamond', serif; font-size: 0.98rem; line-height: 1.7; color: #5a4e3e; margin-bottom: 1.2rem; }
+  .hero-tag {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
 
-/* ── CONTACT FORM ── */
-.contact-section { background: var(--cream-dark); padding: 4rem; }
-.contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; max-width: 1100px; margin: 0 auto; }
-.form-group { margin-bottom: 1.2rem; }
-.form-group label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 0.4rem; }
-.form-group input, .form-group textarea, .form-group select {
-  width: 100%; padding: 0.75rem 1rem; background: var(--white);
-  border: 1px solid rgba(2,107,48,0.2); font-family: 'Lato', sans-serif; font-size: 0.9rem;
-  color: var(--text-dark); transition: border-color 0.2s; appearance: none;
-}
-.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--green); }
-.form-group textarea { height: 130px; resize: vertical; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
 
-/* ── TIMELINE ── */
-.timeline { position: relative; padding: 0 0 0 2.5rem; }
-.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold), var(--green)); }
-.timeline-item { position: relative; margin-bottom: 2.5rem; }
-.timeline-item::before { content: ''; position: absolute; left: -2.8rem; top: 0.4rem; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; border: 2px solid var(--cream); }
-.timeline-year { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 0.3rem; }
-.timeline-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 0.5rem; }
-.timeline-text { font-family: 'EB Garamond', serif; font-size: 0.98rem; line-height: 1.7; color: #5a4e3e; }
+  .hero-subtitle {
+    font-family: 'EB Garamond', serif;
+    font-style: italic; font-size: 1.05rem;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 2rem;
+    max-width: 340px;
+    line-height: 1.6;
+  }
 
-/* ── ZIMMER ── */
-.zimmer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
-.zimmer-card { background: var(--cream); overflow: hidden; border: 1px solid rgba(2,107,48,0.1); }
-.zimmer-card img { width: 100%; height: 240px; object-fit: cover; display: block; filter: saturate(0.9); transition: filter 0.3s; }
-.zimmer-card:hover img { filter: saturate(1.1); }
-.zimmer-body { padding: 2rem; }
-.zimmer-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 0.6rem; }
-.zimmer-text { font-family: 'EB Garamond', serif; font-size: 0.98rem; line-height: 1.7; color: #5a4e3e; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.75rem 1.8rem;
+    background: var(--gold);
+    color: var(--text-dark); font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateX(3px); }
+  .hero-cta svg { width: 14px; height: 14px; }
 
-/* ── BIER CARDS ── */
-.bier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 3rem; background: var(--cream); }
-.bier-card { text-align: center; padding: 1.5rem; background: var(--white); border: 1px solid rgba(2,107,48,0.1); transition: transform 0.2s; }
-.bier-card:hover { transform: translateY(-4px); }
-.bier-card img { height: 180px; object-fit: contain; display: block; margin: 0 auto 1rem; }
-.bier-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-dark); margin-bottom: 0.4rem; }
-.bier-abv { font-size: 0.72rem; color: var(--gold); font-weight: 700; letter-spacing: 0.1em; }
+  .hero-badge {
+    position: absolute; top: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: var(--green-dark);
+    border: 2px solid var(--gold);
+    padding: 0.6rem 1.4rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-badge-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; color: var(--gold);
+    letter-spacing: 0.08em;
+    display: block;
+  }
+  .hero-badge-sub {
+    font-size: 0.6rem; color: rgba(255,255,255,0.6);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    display: block; margin-top: 2px;
+  }
 
-/* ── SECTION DIVIDER ── */
-.divider { display: flex; align-items: center; gap: 1rem; padding: 0 4rem; margin: 2rem 0; }
-.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(2,107,48,0.2); }
-.divider span { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
+  /* ——— INTRO BAND ——— */
+  .intro-band {
+    background: var(--green);
+    color: var(--cream);
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+  }
+  .intro-band::before, .intro-band::after {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.7rem;
+    position: absolute; top: 50%; transform: translateY(-50%);
+  }
+  .intro-band::before { left: 2rem; }
+  .intro-band::after { right: 2rem; }
+  .intro-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 400;
+    font-style: italic; color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .intro-band p {
+    font-size: 0.88rem; opacity: 0.75;
+    letter-spacing: 0.05em; max-width: 600px; margin: 0 auto;
+  }
 
-/* ── SEO TEXT BLOCK ── */
-.seo-block { background: var(--green-dark); color: rgba(255,255,255,0.7); padding: 3rem 4rem; }
-.seo-block h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold-light); margin-bottom: 0.8rem; }
-.seo-block p { font-size: 0.85rem; line-height: 1.8; max-width: 900px; }
+  /* ——— TWO-COLUMN SECTIONS ——— */
+  .sections-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
 
-/* ── FOOTER ── */
-footer {
-  background: var(--text-dark); color: rgba(255,255,255,0.5);
-  padding: 3rem 4rem; display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; gap: 2.5rem; align-items: start;
-}
-.footer-divider { background: rgba(255,255,255,0.12); height: 100%; min-height: 100px; }
-.footer-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); margin-bottom: 0.8rem; }
-.footer-text { font-size: 0.8rem; line-height: 1.9; }
-.footer-col h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
-.footer-col a { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.4rem; transition: color 0.2s; }
-.footer-col a:hover { color: var(--gold-light); }
-.footer-bottom { grid-column: span 5; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; text-align: center; font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.4; }
+  .section-panel {
+    padding: 5rem 4rem;
+    position: relative;
+  }
 
-/* ── INSTAGRAM BUTTON ── */
-.insta-btn {
-  display: inline-flex; align-items: center; gap: 0.7rem;
-  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  color: var(--white); padding: 0.75rem 1.5rem; text-decoration: none;
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-  transition: opacity 0.2s;
-}
-.insta-btn:hover { opacity: 0.85; }
+  .section-panel.left { background: var(--cream); }
+  .section-panel.right {
+    background: var(--cream-dark);
+    border-left: 1px solid rgba(2,107,48,0.15);
+  }
 
-/* ── ANIMATIONS ── */
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-.hero-side > * { animation: fadeInUp 0.8s ease both; }
-.hero-left .hero-tag  { animation-delay: 0.2s; }
-.hero-left .hero-title { animation-delay: 0.35s; }
-.hero-left .hero-subtitle { animation-delay: 0.5s; }
-.hero-left .btn-gold  { animation-delay: 0.65s; }
-.hero-right .hero-tag  { animation-delay: 0.4s; }
-.hero-right .hero-title { animation-delay: 0.55s; }
-.hero-right .hero-subtitle { animation-delay: 0.7s; }
-.hero-right .btn-gold  { animation-delay: 0.85s; }
+  .section-label {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--green);
+    opacity: 0.3; max-width: 60px;
+  }
 
-/* ── PADDING UTILS ── */
-.p4 { padding: 4rem; }
-.p3 { padding: 3rem 4rem; }
-.bg-cream { background: var(--cream); }
-.bg-cream-dark { background: var(--cream-dark); }
-.bg-green { background: var(--green); }
-.bg-green-dark { background: var(--green-dark); }
-.mt2 { margin-top: 2rem; }
-.mb2 { margin-bottom: 2rem; }
-.text-center { text-align: center; }
-.max-w { max-width: 780px; margin-left: auto; margin-right: auto; }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; line-height: 1.15;
+    color: var(--green-dark); margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
 
-/* ── RESPONSIVE (basic) ── */
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: auto; }
-  .hero-side { min-height: 55vh; }
-  .hero-divider, .hero-badge { display: none; }
-  .two-col, .content-grid, .contact-grid, .cards-grid, .zimmer-grid, .bier-grid { grid-template-columns: 1fr; }
-  .highlights { grid-template-columns: 1fr 1fr; }
-  .gallery-row { grid-template-columns: repeat(3,1fr); }
-  .gallery-cell:nth-child(n+4) { display: none; }
-  .col-panel { padding: 2.5rem 1.5rem; }
-  footer { grid-template-columns: 1fr; }
-  .footer-divider, .footer-bottom { grid-column: span 1; }
-  .inner-hero { padding: 2rem 1.5rem; height: 280px; }
-  nav { padding: 0 1rem; }
-  .nav-main > li > a, .nav-main > li > button { padding: 0 0.7rem; font-size: 0.68rem; }
-  .p4, .p3 { padding: 2rem 1.5rem; }
-  .bier-grid { grid-template-columns: 1fr 1fr; }
-}
+  .section-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.08rem; line-height: 1.75;
+    color: #3a2e1e; margin-bottom: 2rem;
+  }
+
+  .nav-menu-list {
+    list-style: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  }
+  .nav-menu-list li {
+    border-bottom: 1px solid rgba(2,107,48,0.12);
+    border-right: 1px solid rgba(2,107,48,0.12);
+  }
+  .nav-menu-list li:nth-child(odd):last-child {
+    grid-column: span 2;
+  }
+  .nav-menu-list a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 1rem;
+    text-decoration: none; color: var(--text-dark);
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-menu-list a:hover {
+    background: var(--green); color: var(--white);
+  }
+  .nav-menu-list a:hover .menu-arrow { color: var(--gold-light); }
+  .menu-arrow { font-size: 0.7rem; opacity: 0.4; }
+
+  /* ——— HIGHLIGHTS STRIP ——— */
+  .highlights {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--green-dark);
+  }
+  .highlight-item {
+    padding: 2.8rem 2rem; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.3s;
+  }
+  .highlight-item:last-child { border-right: none; }
+  .highlight-item:hover { background: var(--green); }
+  .highlight-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; color: var(--gold);
+    display: block; line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .highlight-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ——— IMAGE GALLERY ROW ——— */
+  .gallery-row {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    height: 260px; overflow: hidden;
+  }
+  .gallery-cell {
+    overflow: hidden; position: relative;
+    cursor: pointer;
+  }
+  .gallery-cell img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    filter: saturate(0.8);
+  }
+  .gallery-cell:hover img { transform: scale(1.08); filter: saturate(1.1); }
+  .gallery-cell::after {
+    content: attr(data-label);
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(1,45,20,0.85));
+    color: var(--gold-light);
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1.5rem 0.8rem 0.7rem;
+    opacity: 0; transition: opacity 0.3s;
+    font-weight: 700;
+  }
+  .gallery-cell:hover::after { opacity: 1; }
+
+  /* ——— FOOTER ——— */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 4rem;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 2rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .footer-address { font-size: 0.78rem; line-height: 1.7; }
+  .footer-divider {
+    width: 1px; height: 80px;
+    background: rgba(255,255,255,0.15);
+    justify-self: center;
+  }
+  .footer-links {
+    text-align: right; font-size: 0.75rem; line-height: 2.2;
+  }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy {
+    grid-column: span 3; text-align: center;
+    font-size: 0.68rem; letter-spacing: 0.1em;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem; margin-top: 1rem;
+    opacity: 0.4;
+  }
+
+  /* ——— ANIMATIONS ——— */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-side > * {
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero-left .hero-tag  { animation-delay: 0.2s; }
+  .hero-left .hero-title { animation-delay: 0.35s; }
+  .hero-left .hero-subtitle { animation-delay: 0.5s; }
+  .hero-left .hero-cta  { animation-delay: 0.65s; }
+  .hero-right .hero-tag  { animation-delay: 0.4s; }
+  .hero-right .hero-title { animation-delay: 0.55s; }
+  .hero-right .hero-subtitle { animation-delay: 0.7s; }
+  .hero-right .hero-cta  { animation-delay: 0.85s; }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: auto; }
+    .hero-side { min-height: 55vh; }
+    .hero-divider { display: none; }
+    .hero-badge { display: none; }
+    .sections-grid { grid-template-columns: 1fr; }
+    .section-panel { padding: 3rem 2rem; }
+    .nav-menu-list { grid-template-columns: 1fr; }
+    .highlights { grid-template-columns: 1fr 1fr; }
+    .gallery-row { grid-template-columns: repeat(3, 1fr); height: 200px; }
+    .gallery-cell:nth-child(n+4) { display: none; }
+    footer { grid-template-columns: 1fr; text-align: center; }
+    .footer-links { text-align: center; }
+    .footer-divider { display: none; }
+    .footer-copy { grid-column: span 1; }
+  }
 </style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 </head>
 <body>
 
-<!-- ═══════════════ NAV ═══════════════ -->
+<!-- NAV -->
 <nav>
-  <div class="nav-logo" onclick="showPage('landing')">Erl-Bräu &amp; <span>Geiselhöringer Hof</span></div>
-  <ul class="nav-main">
-    <li>
-      <button onclick="showPage('gasthof-home')" class="active" id="nav-gasthof">Brauereigasthof</button>
-      <div class="nav-dropdown">
-        <a href="#" onclick="showPage('gasthof-home');return false">Willkommen</a>
-        <a href="#" onclick="showPage('restaurant');return false">Restaurant &amp; Speisen</a>
-        <a href="#" onclick="showPage('hotel');return false">Hotel &amp; Zimmer</a>
-        <a href="#" onclick="showPage('tagungen');return false">Tagungen</a>
-        <a href="#" onclick="showPage('veranstaltungen');return false">Veranstaltungen</a>
-        <a href="#" onclick="showPage('onlineshop');return false">Onlineshop</a>
-        <a href="#" onclick="showPage('geschichte');return false">Geschichte</a>
-        <a href="#" onclick="showPage('kontakt');return false">Kontakt</a>
-      </div>
-    </li>
-    <div class="nav-separator"></div>
-    <li>
-      <button onclick="showPage('hof-home')" id="nav-hof">Geiselhöringer Hof</button>
-      <div class="nav-dropdown">
-        <a href="#" onclick="showPage('hof-home');return false">Willkommen</a>
-        <a href="#" onclick="showPage('hochzeiten');return false">Hochzeiten</a>
-        <a href="#" onclick="showPage('geburtstage');return false">Geburtstage</a>
-        <a href="#" onclick="showPage('konzerte');return false">Konzerte</a>
-        <a href="#" onclick="showPage('hof-galerie');return false">Galerie</a>
-        <a href="#" onclick="showPage('hof-kontakt');return false">Kontakt &amp; Anfrage</a>
-      </div>
-    </li>
-    <div class="nav-separator"></div>
-    <li><a href="#" onclick="showPage('kontakt');return false">Reservierung</a></li>
+  <div class="nav-logo">Erl-Bräu &amp; <span>Geiselhöringer Hof</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Brauereigasthof</a></li>
+    <li><a href="#">Geiselhöringer Hof</a></li>
+    <li><a href="#">Reservierung</a></li>
+    <li><a href="#">Onlineshop</a></li>
+    <li><a href="#">Kontakt</a></li>
   </ul>
 </nav>
 
-<!-- ═══════════════ PAGE: LANDING ═══════════════ -->
-<div class="page active" id="page-landing">
-  <section class="hero">
-    <div class="hero-side hero-left" onclick="showPage('gasthof-home')">
-      <div class="hero-tag">Brauereigasthof · Seit 1871</div>
-      <h1 class="hero-title">Erl-Bräu<br>Brauerei&shy;gasthof</h1>
-      <p class="hero-subtitle">Niederbayerische Gasthaustradition, hausgebrautes Erlkönig-Bier und herzliche Gastlichkeit am Stadtplatz Geiselhöring.</p>
-      <button class="btn-gold" onclick="showPage('gasthof-home')">Zum Gasthof →</button>
-    </div>
-    <div class="hero-badge">
-      <span class="hero-badge-main">Geiselhöring</span>
-      <span class="hero-badge-sub">Niederbayern · Seit 1871</span>
-    </div>
-    <div class="hero-divider"></div>
-    <div class="hero-side hero-right" onclick="showPage('hof-home')">
-      <div class="hero-tag">Geiselhöringer Hof · Großveranstaltungen</div>
-      <h1 class="hero-title">Geiselhöringer<br>Hof</h1>
-      <p class="hero-subtitle">Der historische Festsaal für Hochzeiten, Konzerte und private Gesellschaften ab 100 Personen — unvergessliche Momente seit Generationen.</p>
-      <button class="btn-gold" onclick="showPage('hof-home')">Zum Geiselhöringer Hof →</button>
-    </div>
-  </section>
-  <div class="intro-band">
-    <h2>„Neues kommt – Gutes bleibt"</h2>
-    <p>Familie Erl · Stadtplatz 17, 94333 Geiselhöring · Tel. 09423-902087</p>
-  </div>
-  <!-- WHITE SPLIT NAV -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;background:var(--white);">
-    <!-- Left: Brauereigasthof -->
-    <div style="border-right:3px solid var(--cream-dark);">
-      <div style="padding:0.55rem 2rem;background:var(--green);">
-        <span style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-light);">Brauereigasthof Erl-Bräu</span>
-      </div>
-      <div style="display:flex;border-bottom:1px solid var(--cream-dark);">
-        <a href="#" onclick="showPage('restaurant');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s,color 0.2s;" onmouseover="this.style.background='#026b30';this.querySelector('span:last-child').style.color='#fff'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">🍽</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Restaurant</span>
-        </a>
-        <a href="#" onclick="showPage('hotel');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#026b30';this.querySelector('span:last-child').style.color='#fff'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">🛏</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Hotel</span>
-        </a>
-        <a href="#" onclick="showPage('tagungen');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#026b30';this.querySelector('span:last-child').style.color='#fff'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">📋</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Tagungen</span>
-        </a>
-        <a href="#" onclick="showPage('veranstaltungen');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#026b30';this.querySelector('span:last-child').style.color='#fff'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">🎉</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Feiern</span>
-        </a>
-        <a href="#" onclick="showPage('onlineshop');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#026b30';this.querySelector('span:last-child').style.color='#fff'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">🛒</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Shop</span>
-        </a>
-      </div>
-    </div>
-    <!-- Right: Geiselhöringer Hof -->
-    <div>
-      <div style="padding:0.55rem 2rem;background:var(--text-dark);">
-        <span style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-light);">Geiselhöringer Hof</span>
-      </div>
-      <div style="display:flex;border-bottom:1px solid var(--cream-dark);">
-        <a href="#" onclick="showPage('hochzeiten');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#1a1208';this.querySelector('span:last-child').style.color='#e8c97a'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">💍</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Hochzeiten</span>
-        </a>
-        <a href="#" onclick="showPage('geburtstage');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#1a1208';this.querySelector('span:last-child').style.color='#e8c97a'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">🎂</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Geburtstage</span>
-        </a>
-        <a href="#" onclick="showPage('konzerte');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#1a1208';this.querySelector('span:last-child').style.color='#e8c97a'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">🎵</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Konzerte</span>
-        </a>
-        <a href="#" onclick="showPage('hof-galerie');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;border-right:1px solid var(--cream-dark);background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#1a1208';this.querySelector('span:last-child').style.color='#e8c97a'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">🖼</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Galerie</span>
-        </a>
-        <a href="#" onclick="showPage('hof-kontakt');return false" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:1.3rem 0.5rem;text-decoration:none;background:var(--white);transition:background 0.2s;" onmouseover="this.style.background='#1a1208';this.querySelector('span:last-child').style.color='#e8c97a'" onmouseout="this.style.background='#fff';this.querySelector('span:last-child').style.color='#1a1208'">
-          <span style="font-size:1.5rem;margin-bottom:0.35rem;line-height:1;">✉️</span>
-          <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1a1208;transition:color 0.2s;">Anfrage</span>
-        </a>
-      </div>
-    </div>
+<!-- SPLIT HERO -->
+<section class="hero">
+  <!-- Brauereigasthof -->
+  <div class="hero-side hero-left">
+    <div class="hero-tag">Brauereigasthof · Seit 1871</div>
+    <h1 class="hero-title">Erl-Bräu<br>Brauerei&shy;gasthof</h1>
+    <p class="hero-subtitle">Niederbayerische Gasthaustradition, hausgebrautes Erlkönig-Bier und herzliche Gastlichkeit am Stadtplatz Geiselhöring.</p>
+    <a href="#gasthof" class="hero-cta">
+      Zur Gasthof-Seite
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/><path stroke="currentColor" stroke-width="1.5" fill="none" d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
   </div>
 
-  <div class="highlights">
-    <div class="highlight-item"><span class="highlight-num">1871</span><span class="highlight-label">Gegründet</span></div>
-    <div class="highlight-item"><span class="highlight-num">6.</span><span class="highlight-label">Generation</span></div>
-    <div class="highlight-item"><span class="highlight-num">5×</span><span class="highlight-label">European Beer Star</span></div>
-    <div class="highlight-item"><span class="highlight-num">450</span><span class="highlight-label">Plätze im Festsaal</span></div>
+  <!-- Center badge -->
+  <div class="hero-badge">
+    <span class="hero-badge-main">Geiselhöring</span>
+    <span class="hero-badge-sub">Niederbayern · Stadtplatz</span>
   </div>
-  <div class="gallery-row">
-    <div class="gallery-cell" data-label="Brauereigasthof"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=600%2C400&ssl=1" alt="Brauereigasthof" loading="lazy"></div>
-    <div class="gallery-cell" data-label="Brauhandwerk"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/2_Brauer.jpg?fit=800%2C394&ssl=1" alt="Brauer" loading="lazy"></div>
-    <div class="gallery-cell" data-label="Sudhaus"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/05/8_Sudhaus.jpg?fit=400%2C400&ssl=1" alt="Sudhaus" loading="lazy"></div>
-    <div class="gallery-cell" data-label="Geiselhöringer Hof"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=600%2C400&ssl=1" alt="Geiselhöringer Hof" loading="lazy"></div>
-    <div class="gallery-cell" data-label="ERLebnis"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=400%2C400&ssl=1" alt="ERLebnis" loading="lazy"></div>
+
+  <div class="hero-divider"></div>
+
+  <!-- Geiselhöringer Hof -->
+  <div class="hero-side hero-right">
+    <div class="hero-tag">Geiselhöringer Hof · Großveranstaltungen</div>
+    <h1 class="hero-title">Geiselhöringer<br>Hof</h1>
+    <p class="hero-subtitle">Der historische Festsaal für Hochzeiten, Konzerte und private Gesellschaften ab 100 Personen — unvergessliche Momente seit Generationen.</p>
+    <a href="#hof" class="hero-cta">
+      Zum Geiselhöringer Hof
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
   </div>
-  <!-- SEO Block -->
-  <div class="seo-block">
-    <h3>Brauereigasthof &amp; Eventlocation in Geiselhöring, Niederbayern</h3>
-    <p>Der Brauereigasthof Erl-Bräu am Stadtplatz Geiselhöring ist eine der traditionsreichsten Gaststätten Niederbayerns — seit über 80 Jahren in Familienbesitz. Genießen Sie bayerische Schmankerl nach Slow-Food-Philosophie, hausgebrautes Erlkönig-Bier und herzliche Gastlichkeit. Für Hochzeiten, Konzerte und Großveranstaltungen bietet der historische Geiselhöringer Hof Platz für bis zu 450 Personen.</p>
-  </div>
-  <!-- Footer -->
-  <footer>
-    <div><div class="footer-brand">Brauereigasthof Erl-Bräu</div><div class="footer-text">Stadtplatz 17<br>94333 Geiselhöring<br>Tel. 09423-902087<br>brauereigasthof-erl@t-online.de</div></div>
-    <div class="footer-divider"></div>
-    <div class="footer-col"><h4>Gasthof</h4><a href="#" onclick="showPage('restaurant');return false">Restaurant</a><a href="#" onclick="showPage('hotel');return false">Hotel &amp; Zimmer</a><a href="#" onclick="showPage('tagungen');return false">Tagungen</a><a href="#" onclick="showPage('veranstaltungen');return false">Veranstaltungen</a><a href="#" onclick="showPage('onlineshop');return false">Onlineshop</a></div>
-    <div class="footer-divider"></div>
-    <div class="footer-col"><h4>Geiselhöringer Hof</h4><a href="#" onclick="showPage('hochzeiten');return false">Hochzeiten</a><a href="#" onclick="showPage('geburtstage');return false">Geburtstage</a><a href="#" onclick="showPage('konzerte');return false">Konzerte</a><a href="#" onclick="showPage('hof-kontakt');return false">Anfrage stellen</a><br><a href="#" onclick="showPage('geschichte');return false">Geschichte</a><a href="#" onclick="showPage('kontakt');return false">Kontakt / Impressum</a></div>
-    <div class="footer-bottom">© 2025 Brauereigasthof Erl-Bräu &amp; Geiselhöringer Hof · Geiselhöring · Alle Rechte vorbehalten</div>
-  </footer>
+</section>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+  <h2>„Neues kommt – Gutes bleibt"</h2>
+  <p>Familie Erl · Stadtplatz 17, 94333 Geiselhöring · Tel. 09423-902087</p>
 </div>
 
-<!-- ═══════════════ PAGE: GASTHOF HOME ═══════════════ -->
-<div class="page" id="page-gasthof-home">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1400%2C800&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof Erl-Bräu · Geiselhöring</div>
-      <h1>Grüß Gott beim<br>Brauereigasthof</h1>
-      <p>Bayerische Gasthaustradition seit 1871 — persönlich geführt von Familie Erl</p>
-    </div>
+<!-- TWO COLUMN SECTIONS -->
+<div class="sections-grid" id="gasthof">
+  <!-- LEFT: Gasthof -->
+  <div class="section-panel left">
+    <div class="section-label">Brauereigasthof Erl-Bräu</div>
+    <h2 class="section-heading">Bayerische Schmankerl &amp; hausgebrautes Bier</h2>
+    <p class="section-text">Seit mehr als 80 Jahren in Familienbesitz — Küchenchef Christopher Erl und sein Team kochen echte bayerische Wirtshaus-Schmankerl ohne künstliche Zusatzstoffe. Dazu das preisgekrönte Erlkönig-Bier direkt vom Fass.</p>
+    <ul class="nav-menu-list">
+      <li><a href="#">Willkommen &amp; Über uns <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Restaurant &amp; Reservierung <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Hotel &amp; Zimmer <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Tagungen <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Veranstaltungen <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Onlineshop <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Geschichte <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">360° Rundgang <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Kontakt / Impressum <span class="menu-arrow">→</span></a></li>
+    </ul>
   </div>
-  <div class="two-col">
-    <div class="col-panel bg-cream">
-      <div class="section-label">Herzlich Willkommen</div>
-      <h2 class="section-heading">Echter Genuss,<br>echte Tradition</h2>
-      <p class="section-text">Seit mehr als 80 Jahren ist der Brauereigasthof im Besitz unserer Familie. Die Pflege der niederbayerischen Gasthaus-Tradition ist uns seit Generationen ein Anliegen — zusammen mit respektvoller Modernisierung unter dem Leitsatz „Neues kommt – Gutes bleibt".</p>
-      <p class="section-text">Küchenchef Christopher Erl und sein Team kochen echte bayerische Wirtshaus-Schmankerl — alles ohne künstliche Zusatzstoffe, auf traditionell natürliche Art. Orientiert an Slow Food Deutschland.</p>
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
-        <button class="btn-green" onclick="showPage('restaurant')">Speisekarte &amp; Restaurant</button>
-        <a href="https://www.instagram.com" target="_blank" class="insta-btn">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          Instagram
-        </a>
-      </div>
-    </div>
-    <div class="col-panel bg-cream-dark">
-      <div class="section-label">Öffnungszeiten</div>
-      <h2 class="section-heading">Wann dürfen<br>wir Sie begrüßen?</h2>
-      <div class="oeffnungszeiten">
-        <table>
-          <tr><td>Montag</td><td>Ruhetag</td></tr>
-          <tr><td>Di – Fr</td><td>17:00 – 23:00 Uhr</td></tr>
-          <tr><td>Samstag</td><td>Nur auf Anfrage</td></tr>
-          <tr><td>So &amp; Feiertage</td><td>11:00 – 14:00 Uhr</td></tr>
-        </table>
-        <div class="note">Geschlossene Veranstaltungen (Geburtstage, Hochzeiten, Feiern) sind jederzeit möglich — auch samstags und montags!</div>
-      </div>
-      <div style="margin-top:1.5rem;">
-        <button class="btn-green" onclick="showPage('kontakt')">Tisch reservieren</button>
-      </div>
-    </div>
-  </div>
-  <div class="highlights">
-    <div class="highlight-item"><span class="highlight-num">Slow</span><span class="highlight-label">Food Member</span></div>
-    <div class="highlight-item"><span class="highlight-num">100+</span><span class="highlight-label">Jahre Buchenparkett</span></div>
-    <div class="highlight-item"><span class="highlight-num">1871</span><span class="highlight-label">Brautradition</span></div>
-    <div class="highlight-item"><span class="highlight-num">3</span><span class="highlight-label">Gasträume + Biergarten</span></div>
-  </div>
-  <div class="two-col">
-    <div class="col-panel bg-cream">
-      <div class="section-label">Unsere Seiten</div>
-      <h2 class="section-heading">Was wir<br>für Sie bieten</h2>
-      <ul class="menu-list">
-        <li><a href="#" onclick="showPage('restaurant');return false">Restaurant &amp; Speisen <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('hotel');return false">Hotel &amp; Zimmer <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('tagungen');return false">Tagungen <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('veranstaltungen');return false">Veranstaltungen <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('onlineshop');return false">Onlineshop <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('geschichte');return false">Geschichte <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('kontakt');return false">Kontakt <span class="menu-arrow">→</span></a></li>
-        <li><a href="http://www.erl-braeu.de/gasthof/tour" target="_blank">360° Tour <span class="menu-arrow">→</span></a></li>
-      </ul>
-    </div>
-    <div class="col-panel bg-cream-dark">
-      <div class="section-label">Erlkönig-Biere</div>
-      <h2 class="section-heading">Direkt aus<br>unserer Brauerei</h2>
-      <p class="section-text">Unsere preisgekrönten Erlkönig-Biere werden seit 1871 handwerklich gebraut — mit Hallertauer Naturhopfen, bayerischem Malz und Wasser aus unserem eigenen Tiefbrunnen. 5-facher European Beer Star Preisträger.</p>
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_hell.png?w=400&ssl=1" alt="Erlkönig Hell" style="height:150px;object-fit:contain;margin:1rem 0;display:block;">
-      <a href="https://www.erl-braeu.de/brauerei/biergenuss/" target="_blank" class="btn-green">Alle Erlkönig-Biere →</a>
-    </div>
-  </div>
-  <footer>
-    <div><div class="footer-brand">Brauereigasthof Erl-Bräu</div><div class="footer-text">Stadtplatz 17 · 94333 Geiselhöring<br>Tel. 09423-902087<br>brauereigasthof-erl@t-online.de</div></div>
-    <div class="footer-divider"></div>
-    <div class="footer-col"><h4>Gasthof</h4><a href="#" onclick="showPage('restaurant');return false">Restaurant</a><a href="#" onclick="showPage('hotel');return false">Hotel</a><a href="#" onclick="showPage('tagungen');return false">Tagungen</a><a href="#" onclick="showPage('veranstaltungen');return false">Veranstaltungen</a></div>
-    <div class="footer-divider"></div>
-    <div class="footer-col"><h4>Info</h4><a href="#" onclick="showPage('geschichte');return false">Geschichte</a><a href="http://www.erl-braeu.de/gasthof/tour" target="_blank">360° Tour</a><a href="#" onclick="showPage('onlineshop');return false">Onlineshop</a><a href="#" onclick="showPage('kontakt');return false">Kontakt</a></div>
-    <div class="footer-bottom">© 2025 Brauereigasthof Erl-Bräu · Geiselhöring</div>
-  </footer>
-</div>
 
-<!-- ═══════════════ PAGE: RESTAURANT ═══════════════ -->
-<div class="page" id="page-restaurant">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=1200%2C800&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof · Restaurant</div>
-      <h1>Bayerische Schmankerl<br>&amp; Slow Food</h1>
-      <p>Ehrliche Küche ohne Zusatzstoffe — nach Slow-Food-Philosophie</p>
-    </div>
-  </div>
-  <div class="content-section">
-    <div class="content-grid">
-      <div><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Front_handwerk-1.png?fit=600%2C600&ssl=1" class="content-img" alt="Brauhandwerk" style="object-fit:contain;background:var(--cream-dark);padding:2rem;"></div>
-      <div class="content-text">
-        <div class="section-label">Unsere Küche</div>
-        <h2>Slow Food aus<br>Niederbayern</h2>
-        <p>Der Brauereigasthof Erl-Bräu orientiert sich an der Organisation Slow Food Deutschland. Küchenchef Christopher Erl und sein Team kochen echte bayerische Wirtshaus-Schmankerl — ohne künstliche Zusatzstoffe, auf traditionell natürliche Art.</p>
-        <h3>Unsere Grundsätze</h3>
-        <ul>
-          <li>Frische und saisonale Grundprodukte aus der Region</li>
-          <li>Handwerkliche Zubereitung ohne Aromastoffe und Geschmacksverstärker</li>
-          <li>Auch seltene und fast vergessene regionale Gerichte</li>
-          <li>Sinnlicher Genuss, der sich vom Massengeschmack abhebt</li>
-        </ul>
-        <p>Im Sommer lädt unser halbschattiger Biergarten mit altem Kastanienbestand, Terrasse zum Stadtplatz und Boccia-Bahn ein.</p>
-        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
-          <button class="btn-green" onclick="showPage('kontakt')">Tisch reservieren</button>
-          <a href="https://www.slowfood.de" target="_blank" class="btn-outline" style="border-color:var(--green);color:var(--green);">Slow Food Deutschland</a>
-        </div>
-      </div>
-    </div>
-    <div class="divider mt2"><span>Öffnungszeiten Restaurant</span></div>
-    <div class="two-col" style="margin-top:0;">
-      <div class="col-panel bg-cream">
-        <div class="oeffnungszeiten">
-          <table>
-            <tr><td>Montag</td><td>Ruhetag</td></tr>
-            <tr><td>Di – Fr</td><td>17:00 – 23:00 Uhr</td></tr>
-            <tr><td>Samstag</td><td>Nur auf Anfrage</td></tr>
-            <tr><td>So &amp; Feiertage</td><td>11:00 – 14:00 Uhr</td></tr>
-          </table>
-          <div class="note">Karfreitag und 1. Mai ist immer geschlossen. Anfragen für geschlossene Veranstaltungen jederzeit möglich.</div>
-        </div>
-      </div>
-      <div class="col-panel bg-cream-dark">
-        <div class="section-label">Anfahrt</div>
-        <h2 class="section-heading" style="font-size:1.4rem;">Stadtplatz 17<br>94333 Geiselhöring</h2>
-        <p class="section-text">Parkplätze befinden sich hinter dem Haus. Telefonisch erreichbar unter <strong>09423-902087</strong>.</p>
-        <p class="section-text">Autobahn A92 Ausfahrt Dingolfing, Richtung Geiselhöring bis zum Stadtplatz.</p>
-      </div>
-    </div>
-  </div>
-  <div class="seo-block">
-    <h3>Restaurant Geiselhöring — Bayerische Küche ohne Kompromisse</h3>
-    <p>Das Restaurant des Brauereigasthofs Erl-Bräu in Geiselhöring steht für echte niederbayerische Küche nach Slow-Food-Prinzipien. Frische, regionale Zutaten, keine Zusatzstoffe und handwerkliche Zubereitung — dazu hausgebrautes Erlkönig-Bier vom Fass. Das ideale Ziel für Ausflüge, Familienessen und Geschäftsessen im Landkreis Straubing-Bogen.</p>
+  <!-- RIGHT: Geiselhöringer Hof -->
+  <div class="section-panel right" id="hof">
+    <div class="section-label">Geiselhöringer Hof</div>
+    <h2 class="section-heading">Ihr historischer Festsaal für große Anlässe</h2>
+    <p class="section-text">Der Geiselhöringer Hof bietet Raum für Hochzeiten, Geburtstagsfeste und Konzerte mit Gruppen ab 100 Personen. Historisches Ambiente trifft auf professionellen Service und hausgebrautes Bier.</p>
+    <ul class="nav-menu-list">
+      <li><a href="#">Willkommen <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Hochzeiten <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Geburtstage <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Konzerte <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Geschichte <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Galerie <span class="menu-arrow">→</span></a></li>
+      <li><a href="#">Kontakt / Impressum <span class="menu-arrow">→</span></a></li>
+    </ul>
   </div>
 </div>
 
-<!-- ═══════════════ PAGE: HOTEL ═══════════════ -->
-<div class="page" id="page-hotel">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1400%2C600&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof · Hotel</div>
-      <h1>Hotel &amp; Zimmer</h1>
-      <p>Übernachten im historischen Brauereigasthof — warme Farben, Holz, Charakter</p>
-    </div>
+<!-- HIGHLIGHTS STRIP -->
+<div class="highlights">
+  <div class="highlight-item">
+    <span class="highlight-num">1871</span>
+    <span class="highlight-label">Gegründet</span>
   </div>
-  <div class="content-section">
-    <div class="section-label text-center" style="justify-content:center;margin-bottom:2rem;">Unsere Zimmer</div>
-    <div class="zimmer-grid">
-      <div class="zimmer-card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/1_Waechter.jpg?fit=600%2C800&ssl=1" alt="Einzelzimmer">
-        <div class="zimmer-body">
-          <div class="zimmer-name">Einzel- &amp; Doppelzimmer</div>
-          <p class="zimmer-text">Für Geschäftsreisende und preisbewusste Gäste. Modernes Bad, Fernseher, internationaler Standard.</p>
-          <button class="btn-green" style="margin-top:1rem;" onclick="showPage('kontakt')">Anfragen</button>
-        </div>
-      </div>
-      <div class="zimmer-card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/2_Brauer.jpg?fit=800%2C394&ssl=1" alt="Komfortzimmer">
-        <div class="zimmer-body">
-          <div class="zimmer-name">Komfort-Doppelzimmer</div>
-          <p class="zimmer-text">Geräumige, moderne Zimmer mit großzügigem Badezimmer — ideal für Paare und entspannungsuchende Gäste.</p>
-          <button class="btn-green" style="margin-top:1rem;" onclick="showPage('kontakt')">Anfragen</button>
-        </div>
-      </div>
-      <div class="zimmer-card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2024/05/Portraet_2024.jpg?fit=600%2C400&ssl=1" alt="Erlkönig Suite">
-        <div class="zimmer-body">
-          <div class="zimmer-name">Erlkönig-Suite</div>
-          <p class="zimmer-text">Für besondere Anlässe: Schlafzimmer, modernes Bad, separater Wohn- und Aufenthaltsraum sowie LCD-TV.</p>
-          <button class="btn-green" style="margin-top:1rem;" onclick="showPage('kontakt')">Anfragen</button>
-        </div>
-      </div>
-    </div>
-    <div class="content-section">
-      <div class="content-text max-w text-center">
-        <h2>Ihr Zuhause auf Zeit in Niederbayern</h2>
-        <p>Die warmen Farben und die Ausstattung aus Holz verleihen dem Haus einen ganz besonderen Charme. Das Hotel befindet sich seit mehr als 80 Jahren in Familienbesitz — Sie schlafen buchstäblich Geschichte. Kostenloses WLAN in allen Zimmern. Frühstück auf Anfrage.</p>
-        <button class="btn-green mt2" onclick="showPage('kontakt')">Zimmer anfragen</button>
-      </div>
-    </div>
+  <div class="highlight-item">
+    <span class="highlight-num">6.</span>
+    <span class="highlight-label">Generation</span>
   </div>
-  <div class="seo-block">
-    <h3>Hotel Geiselhöring — Übernachten im Brauereigasthof</h3>
-    <p>Das Hotel Erl-Bräu am Stadtplatz Geiselhöring bietet Einzel-, Doppelzimmer und die Erlkönig-Suite inmitten des historischen Brauereigasthofs. Ideal für Geschäftsreisende, Ausflügler und Brauereifans im Landkreis Straubing-Bogen, Niederbayern.</p>
+  <div class="highlight-item">
+    <span class="highlight-num">5×</span>
+    <span class="highlight-label">European Beer Star</span>
+  </div>
+  <div class="highlight-item">
+    <span class="highlight-num">100+</span>
+    <span class="highlight-label">Personen Festsaal</span>
   </div>
 </div>
 
-<!-- ═══════════════ PAGE: TAGUNGEN ═══════════════ -->
-<div class="page" id="page-tagungen">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Front_handwerk-1.png?fit=1200%2C800&ssl=1');background-color:var(--green-dark);"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof · Tagungen</div>
-      <h1>Tagungen &amp; Seminare</h1>
-      <p>Stilvolles Ambiente mit moderner Präsentationstechnik</p>
-    </div>
+<!-- GALLERY ROW -->
+<div class="gallery-row">
+  <div class="gallery-cell" data-label="Brauereigasthof">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=600%2C400&ssl=1" alt="Brauereigasthof" loading="lazy">
   </div>
-  <div class="content-section">
-    <div class="content-grid">
-      <div class="content-text">
-        <div class="section-label">Ihre Tagungsräume</div>
-        <h2>Konferenzen mit<br>Charakter</h2>
-        <p>Der Brauereigasthof verfügt über zwei Tagungsräume, die sich durch ihr einzigartiges historisches Ambiente auszeichnen — und trotzdem mit moderner Präsentationstechnik ausgestattet sind.</p>
-        <h3>Tagungsraum I</h3>
-        <p>Kapazität bis zu 14 Personen. Moderne Präsentationstechnik, stilvolles Ambiente, direkter Zugang zur Gastronomie.</p>
-        <h3>Tagungsraum II</h3>
-        <p>Kapazität bis zu 25 Personen. Ideal für größere Seminare, Workshops und Betriebsmeetings.</p>
-        <p>Catering mit bayerischen Schmankerln und hausgebrautem Bier auf Anfrage. Hotelzimmer für Übernachtungsgäste im Haus.</p>
-        <button class="btn-green mt2" onclick="showPage('kontakt')">Tagung anfragen</button>
-      </div>
-      <div>
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=800%2C600&ssl=1" class="content-img" alt="Tagungsraum">
-        <div style="background:var(--green-dark);padding:1.5rem;margin-top:0;">
-          <div style="color:var(--gold);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">Inkl. Catering</div>
-          <div style="color:var(--cream);font-family:'EB Garamond',serif;font-size:1rem;line-height:1.7;">Bayerische Schmankerl · Erlkönig-Biere · Kaffee &amp; Kuchen · Mittagessen auf Anfrage</div>
-        </div>
-      </div>
-    </div>
+  <div class="gallery-cell" data-label="Brauhandwerk">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/2_Brauer.jpg?fit=800%2C394&ssl=1" alt="Brauer" loading="lazy">
   </div>
-  <div class="contact-section">
-    <div class="max-w text-center" style="margin-bottom:2rem;">
-      <div class="section-label" style="justify-content:center;">Tagungsanfrage</div>
-      <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green-dark);">Stellen Sie jetzt Ihre Anfrage</h2>
-    </div>
-    <div class="contact-grid">
-      <div>
-        <div class="section-label">Kontakt</div>
-        <p style="font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.8;color:#3a2e1e;margin-bottom:1.5rem;">Wir freuen uns auf Ihre Tagungsanfrage. Gerne besprechen wir gemeinsam das passende Raumkonzept, Catering und Übernachtungsmöglichkeiten.</p>
-        <p style="font-weight:700;color:var(--green);">Tel. 09423-902087</p>
-        <p style="font-size:0.9rem;color:#5a4e3e;">brauereigasthof-erl@t-online.de</p>
-      </div>
-      <form onsubmit="return false;">
-        <div class="form-row">
-          <div class="form-group"><label>Name</label><input type="text" placeholder="Ihr Name"></div>
-          <div class="form-group"><label>Firma</label><input type="text" placeholder="Unternehmen"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>E-Mail</label><input type="email" placeholder="ihre@email.de"></div>
-          <div class="form-group"><label>Telefon</label><input type="tel" placeholder="Ihre Nummer"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Datum</label><input type="date"></div>
-          <div class="form-group"><label>Teilnehmer</label><select><option>bis 14 Personen</option><option>bis 25 Personen</option></select></div>
-        </div>
-        <div class="form-group"><label>Nachricht</label><textarea placeholder="Ihre Anfrage, Sonderwünsche..."></textarea></div>
-        <button class="btn-green" type="submit">Anfrage senden</button>
-      </form>
-    </div>
+  <div class="gallery-cell" data-label="Sudhaus">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/05/8_Sudhaus.jpg?fit=400%2C400&ssl=1" alt="Sudhaus" loading="lazy">
+  </div>
+  <div class="gallery-cell" data-label="Geiselhöringer Hof">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=600%2C400&ssl=1" alt="Geiselhöringer Hof" loading="lazy">
+  </div>
+  <div class="gallery-cell" data-label="ERLebnis">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=400%2C400&ssl=1" alt="ERLebnis" loading="lazy">
   </div>
 </div>
 
-<!-- ═══════════════ PAGE: VERANSTALTUNGEN ═══════════════ -->
-<div class="page" id="page-veranstaltungen">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C600&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof · Veranstaltungen</div>
-      <h1>Feiern Sie mit uns</h1>
-      <p>Familienfeiern, Geburtstage, Hochzeiten — bis 100 Personen im Gasthof</p>
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Erl-Bräu Geiselhöring</div>
+    <div class="footer-address">
+      Stadtplatz 17 · 94333 Geiselhöring<br>
+      Tel. 09423-902087<br>
+      <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="42203023372730272b252331362a2d246f27302e02366f2d2c2e2b2c276c2627">[email&#160;protected]</a>
     </div>
   </div>
-  <div class="content-section">
-    <div class="cards-grid">
-      <div class="card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=600%2C400&ssl=1" class="card-img" alt="Gasträume">
-        <div class="card-body">
-          <div class="card-tag">Gasträume</div>
-          <div class="card-title">Drei Gasträume mit Jahrhundertparkett</div>
-          <p class="card-text">In unseren drei Gasträumen — mit über 100 Jahre altem Buchenholzparkett — finden bis zu 100 Personen Platz. Ideal für Familienfeiern, Geburtstage, Betriebs- und Vereinsfeiern.</p>
-          <button class="btn-green" onclick="showPage('kontakt')">Anfragen</button>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/05/8_Sudhaus.jpg?fit=600%2C400&ssl=1" class="card-img" alt="Biergarten">
-        <div class="card-body">
-          <div class="card-tag">Biergarten &amp; Terrasse</div>
-          <div class="card-title">Kastaniengarten am Stadtplatz</div>
-          <p class="card-text">Im Sommer lädt unser halbschattiger Biergarten mit altem Kastanienbestand, Terrasse zum Stadtplatz und Boccia-Bahn zu gepflegter Mahlzeit und Bier-Genuss ein.</p>
-          <button class="btn-green" onclick="showPage('kontakt')">Anfragen</button>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=600%2C400&ssl=1" class="card-img" alt="Geiselhöringer Hof">
-        <div class="card-body">
-          <div class="card-tag">Geiselhöringer Hof</div>
-          <div class="card-title">Für private Gesellschaften ab 100 Personen</div>
-          <p class="card-text">Der historische Geiselhöringer Hof bietet Platz für bis zu 450 Personen — für Hochzeiten, Konzerte und Großveranstaltungen.</p>
-          <button class="btn-green" onclick="showPage('hof-home')">Zum Geiselhöringer Hof →</button>
-        </div>
-      </div>
-    </div>
+  <div class="footer-divider"></div>
+  <div class="footer-links">
+    <a href="#">Instagram</a><br>
+    <a href="#">Impressum</a><br>
+    <a href="#">Datenschutz</a><br>
+    <a href="#">Reservierung anfragen</a>
   </div>
-  <div class="seo-block">
-    <h3>Veranstaltungslokal Geiselhöring — Feiern im Brauereigasthof</h3>
-    <p>Der Brauereigasthof Erl-Bräu bietet ideale Räumlichkeiten für Familienfeiern, Geburtstage, Firmenevents und Hochzeiten in Geiselhöring und der Region Straubing-Bogen. Bis 100 Personen in den historischen Gasträumen, bis 450 Personen im Geiselhöringer Hof.</p>
-  </div>
-</div>
+  <div class="footer-copy">© 2025 Brauereigasthof Erl-Bräu &amp; Geiselhöringer Hof · Geiselhöring · Alle Rechte vorbehalten</div>
+</footer>
 
-<!-- ═══════════════ PAGE: ONLINESHOP ═══════════════ -->
-<div class="page" id="page-onlineshop">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/7_Doppelsieg.jpg?fit=1200%2C600&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof · Onlineshop</div>
-      <h1>Onlineshop</h1>
-      <p>Erlkönig-Biere, Soßen, Kochbuch &amp; Restaurantgutscheine</p>
-    </div>
-  </div>
-  <div class="content-section">
-    <div class="section-label text-center" style="justify-content:center;margin-bottom:2rem;">Unsere Produkte</div>
-    <div class="bier-grid">
-      <div class="bier-card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_hell.png?w=300&ssl=1" alt="Erlkönig Hell">
-        <div class="bier-name">Erlkönig Hell</div>
-        <div class="bier-abv">European Beer Star Gold 2018</div>
-      </div>
-      <div class="bier-card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_festbier.png?w=300&ssl=1" alt="Erlkönig Festbier">
-        <div class="bier-name">Erlkönig Festbier</div>
-        <div class="bier-abv">European Beer Star Gold 2016</div>
-      </div>
-      <div class="bier-card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_buegel-weisse.png?w=300&ssl=1" alt="Erlkönig Bügel Weisse">
-        <div class="bier-name">Erlkönig Bügel Weisse</div>
-        <div class="bier-abv">Naturtrüb · Handwerklich</div>
-      </div>
-      <div class="bier-card">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_impera" onerror="this.src='https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/7_Doppelsieg.jpg?fit=300%2C300&ssl=1'" alt="Erlkönig IMPERATOR">
-        <div class="bier-name">Erlkönig IMPERATOR</div>
-        <div class="bier-abv">Doppelbock · 8,5%</div>
-      </div>
-    </div>
-    <div class="two-col">
-      <div class="col-panel bg-cream">
-        <div class="section-label">Lebensmittel &amp; Spezialitäten</div>
-        <h2 class="section-heading">Soßen, Jus<br>&amp; Kochbuch</h2>
-        <p class="section-text">Direkt aus unserer Küche: hausgemachte Soßen und Jus nach Christopher Erls Rezepturen, sowie das Kochbuch mit den beliebtesten Schmankerln des Brauereigasthofs.</p>
-        <a href="https://www.erl-braeu.de/brauerei/bestellung/" target="_blank" class="btn-green">Zur Bestellseite →</a>
-      </div>
-      <div class="col-panel bg-cream-dark">
-        <div class="section-label">Geschenkideen</div>
-        <h2 class="section-heading">Restaurantgutscheine<br>&amp; Merchandise</h2>
-        <p class="section-text">Verschenken Sie ein ERLebnis: Restaurantgutscheine für unvergessliche Abende im Brauereigasthof. Oder die ERLichste Brauerei-Kollektion mit Reiter-Logo — zusammen mit Moda di Bavaria.</p>
-        <button class="btn-green" onclick="showPage('kontakt')">Gutschein anfragen</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ PAGE: GESCHICHTE ═══════════════ -->
-<div class="page" id="page-geschichte">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Brauerei_1904.jpg?fit=1200%2C574&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof · Geschichte</div>
-      <h1>Seit 1583 in<br>Geiselhöring</h1>
-      <p>Die Geschichte der Familie Erl und des Brauereigasthofs</p>
-    </div>
-  </div>
-  <div class="content-section">
-    <div class="content-grid">
-      <div>
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Stammhaus_1920.jpg?fit=800%2C488&ssl=1" class="content-img" alt="Stammhaus 1920" style="margin-bottom:1.5rem;">
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Brauerei_1904.jpg?fit=800%2C574&ssl=1" class="content-img" alt="Brauerei 1904">
-      </div>
-      <div>
-        <div class="section-label">Familiengeschichte</div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-year">1583</div>
-            <div class="timeline-title">Valentin Erl, Hufschmied von Holzhausen</div>
-            <p class="timeline-text">Erste urkundliche Erwähnung der Familie Erl. „Valentin Erl, junger, starker Hufschmied von Holzhausen, ausgerüstet mit Degen und Spieß."</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">1871</div>
-            <div class="timeline-title">Gründung der Brauerei durch Ulrich II. Erl</div>
-            <p class="timeline-text">Ulrich Erl erwirbt die Brauerei Mayer in Geiselhöring — Beginn der Brautradition der Familie Erl.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">1901</div>
-            <div class="timeline-title">Neubau in der Straubinger Straße</div>
-            <p class="timeline-text">Die Brauerei zieht vom Stadtplatz an den heutigen Standort in der Straubingerstraße 10.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">1929 / 1932</div>
-            <div class="timeline-title">Erwerb des Gasthofs</div>
-            <p class="timeline-text">Der Gasthof wird 1929 von Familie Erl erworben und 1932/34 zu einem modernen Gasthof umgebaut. Er wird zu einem der führenden Gasthöfe Niederbayerns.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">1998</div>
-            <div class="timeline-title">Ludwig III. Erl übernimmt</div>
-            <p class="timeline-text">Diplom-Braumeister Ludwig III. Erl führt die Brauerei — Wiedereinführung der traditionellen Bügelflasche, offene Gärbottiche, Verzicht auf Wärmebehandlung.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2016</div>
-            <div class="timeline-title">Bayerns beste Brauerei</div>
-            <p class="timeline-text">Doppel-Gold beim European Beer Star — bestes bayerisches und deutsches Ergebnis weltweit.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2021</div>
-            <div class="timeline-title">150 Jahre Jubiläum · 6. Generation</div>
-            <p class="timeline-text">Josef II. Erl übernimmt die Brauerei als Braumeister der 6. Generation. Christopher Erl führt den Brauereigasthof.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="two-col">
-    <div class="col-panel bg-cream">
-      <div class="section-label">Gasthof-Geschichte</div>
-      <h2 class="section-heading">2002: Denkmalgerechte<br>Renovierung</h2>
-      <p class="section-text">In enger Zusammenarbeit mit dem Landesamt für Denkmalpflege wurde der Gasthof renoviert — mit Erhaltung alter Substanzen und Freilegung längst verloren gegangener Elemente.</p>
-      <p class="section-text">Besonders hervorzuheben: die Eingangstüre aus dem 18. Jahrhundert, das Telefonhäuschen und das grüne Handwaschbecken im Wirtshausgang. Die Gasträume wurden mit einem über 100 Jahre alten Buchenholzparkett belegt.</p>
-    </div>
-    <div class="col-panel bg-cream-dark">
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2024/05/Portraet_2024.jpg?fit=800%2C533&ssl=1" style="width:100%;margin-bottom:1rem;display:block;" alt="Familie Erl 2024">
-      <div class="section-label">Heute</div>
-      <p class="section-text">Josef II. Erl als Braumeister und Christopher Erl als Küchenchef — die 6. Generation führt Brauerei und Gasthof mit Leidenschaft weiter.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ PAGE: KONTAKT ═══════════════ -->
-<div class="page" id="page-kontakt">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1400%2C600&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Brauereigasthof · Kontakt</div>
-      <h1>Kontakt &amp;<br>Reservierung</h1>
-      <p>Wir freuen uns auf Ihre Anfrage — Ihre Familie Erl</p>
-    </div>
-  </div>
-  <div class="contact-section">
-    <div class="contact-grid">
-      <div>
-        <div class="section-label">Direkt zu uns</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green-dark);margin-bottom:1.5rem;">Stadtplatz 17<br>94333 Geiselhöring</h2>
-        <div class="oeffnungszeiten" style="margin-bottom:1.5rem;">
-          <table>
-            <tr><td>Montag</td><td>Ruhetag</td></tr>
-            <tr><td>Di – Fr</td><td>17:00 – 23:00 Uhr</td></tr>
-            <tr><td>Samstag</td><td>Nur auf Anfrage</td></tr>
-            <tr><td>So &amp; Feiertage</td><td>11:00 – 14:00 Uhr</td></tr>
-          </table>
-          <div class="note">Veranstaltungen, Geburtstage, Hochzeiten: jederzeit auf Anfrage!</div>
-        </div>
-        <p style="font-weight:700;font-size:1.1rem;color:var(--green);">Tel. 09423-902087</p>
-        <p style="font-size:0.9rem;color:#5a4e3e;margin-top:0.3rem;">brauereigasthof-erl@t-online.de</p>
-        <p style="font-size:0.8rem;color:#888;margin-top:1rem;">Parkplätze hinter dem Haus · A92 Ausfahrt Dingolfing</p>
-      </div>
-      <form onsubmit="return false;">
-        <div class="section-label">Reservierungsanfrage</div>
-        <div class="form-row">
-          <div class="form-group"><label>Vorname</label><input type="text" placeholder="Max"></div>
-          <div class="form-group"><label>Nachname</label><input type="text" placeholder="Mustermann"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>E-Mail</label><input type="email" placeholder="ihre@email.de"></div>
-          <div class="form-group"><label>Telefon</label><input type="tel" placeholder="0000-000000"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Datum</label><input type="date"></div>
-          <div class="form-group"><label>Personen</label><select><option>2 Personen</option><option>3–4 Personen</option><option>5–8 Personen</option><option>Mehr als 8</option></select></div>
-        </div>
-        <div class="form-group"><label>Art der Anfrage</label><select><option>Tischreservierung Restaurant</option><option>Zimmerreservierung Hotel</option><option>Private Veranstaltung / Feier</option><option>Tagung / Seminar</option><option>Sonstiges</option></select></div>
-        <div class="form-group"><label>Ihre Nachricht</label><textarea placeholder="Besondere Wünsche, Anmerkungen..."></textarea></div>
-        <button class="btn-green" type="submit">Anfrage senden</button>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ PAGE: HOF HOME ═══════════════ -->
-<div class="page" id="page-hof-home">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C700&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Geiselhöringer Hof · Willkommen</div>
-      <h1>Der historische<br>Geiselhöringer Hof</h1>
-      <p>Ihr einzigartiger Veranstaltungsort für bis zu 450 Personen in Geiselhöring</p>
-    </div>
-  </div>
-  <div class="intro-band">
-    <h2>Historisches Ambiente trifft auf herzliche Gastlichkeit</h2>
-    <p>Erbaut 1925/1926 — Galerie, großzügige Bühne, Parkett · Bewirtung durch Familie Erl</p>
-  </div>
-  <div class="two-col">
-    <div class="col-panel bg-cream">
-      <div class="section-label">Der Geiselhöringer Hof</div>
-      <h2 class="section-heading">Ein Saal mit<br>Geschichte &amp; Seele</h2>
-      <p class="section-text">Der in den Jahren 1925 und 1926 erbaute Saalbau mit Galerie und großzügiger Bühne ist seit Generationen das Herzstück des gesellschaftlichen Lebens in Geiselhöring. Regelmäßiger Schauplatz der Faschingsbälle, Liedertafelkonzerte und Bockbierfeste.</p>
-      <p class="section-text">Der Saal bietet Platz für bis zu 450 Personen ohne Tanzfläche und bis zu 280 Personen mit Tanzfläche — ideale Voraussetzungen für Hochzeiten, Konzerte und Großveranstaltungen.</p>
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
-        <button class="btn-green" onclick="showPage('hof-kontakt')">Anfrage stellen</button>
-        <a href="https://www.instagram.com" target="_blank" class="insta-btn">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          Instagram
-        </a>
-      </div>
-    </div>
-    <div class="col-panel bg-cream-dark">
-      <div class="section-label">Kapazitäten auf einen Blick</div>
-      <h2 class="section-heading">Ihr Saal<br>für jeden Anlass</h2>
-      <div class="oeffnungszeiten">
-        <table>
-          <tr><td>Ohne Tanzfläche</td><td>bis 450 Personen</td></tr>
-          <tr><td>Mit Tanzfläche</td><td>bis 280 Personen</td></tr>
-          <tr><td>Bühne</td><td>großzügig, professionell</td></tr>
-          <tr><td>Galerie</td><td>vorhanden</td></tr>
-          <tr><td>Bewirtung</td><td>durch Familie Erl</td></tr>
-        </table>
-        <div class="note">Erbaut 1925/26 · Historisches Denkmal · Geiselhöring Stadtmitte</div>
-      </div>
-    </div>
-  </div>
-  <div class="highlights">
-    <div class="highlight-item"><span class="highlight-num">450</span><span class="highlight-label">Personen max.</span></div>
-    <div class="highlight-item"><span class="highlight-num">1925</span><span class="highlight-label">Erbaut</span></div>
-    <div class="highlight-item"><span class="highlight-num">280</span><span class="highlight-label">Mit Tanzfläche</span></div>
-    <div class="highlight-item"><span class="highlight-num">100%</span><span class="highlight-label">Familienbetrieb</span></div>
-  </div>
-  <div class="two-col">
-    <div class="col-panel bg-cream">
-      <div class="section-label">Veranstaltungsarten</div>
-      <h2 class="section-heading">Was der Hof<br>für Sie bietet</h2>
-      <ul class="menu-list">
-        <li><a href="#" onclick="showPage('hochzeiten');return false">Hochzeiten <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('geburtstage');return false">Geburtstage <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('konzerte');return false">Konzerte <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('hof-galerie');return false">Galerie <span class="menu-arrow">→</span></a></li>
-        <li><a href="#" onclick="showPage('hof-kontakt');return false">Kontakt &amp; Anfrage <span class="menu-arrow">→</span></a></li>
-      </ul>
-    </div>
-    <div class="col-panel bg-cream-dark">
-      <div class="section-label">Bewirtung</div>
-      <h2 class="section-heading">Alles aus<br>einer Hand</h2>
-      <p class="section-text">Die Bewirtung im Geiselhöringer Hof erfolgt durch Christopher Erl und sein Team vom Brauereigasthof — hausgebrautes Erlkönig-Bier, bayerische Schmankerl und professionellen Service.</p>
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_hell.png?w=300&ssl=1" alt="Erlkönig Hell" style="height:120px;object-fit:contain;display:block;margin:1rem 0;">
-      <button class="btn-green" onclick="showPage('hof-kontakt')">Jetzt anfragen</button>
-    </div>
-  </div>
-  <div class="seo-block">
-    <h3>Eventlocation Geiselhöring — Geiselhöringer Hof für Hochzeiten &amp; Großveranstaltungen</h3>
-    <p>Der Geiselhöringer Hof ist die führende Eventlocation in Geiselhöring und der Region Straubing-Bogen für Hochzeiten, Firmenfeiern, Konzerte und Vereinsveranstaltungen. Mit Platz für bis zu 450 Personen, historischem Ambiente und professioneller Bewirtung durch Familie Erl.</p>
-  </div>
-  <footer>
-    <div><div class="footer-brand">Geiselhöringer Hof</div><div class="footer-text">Stadtplatz 17 · 94333 Geiselhöring<br>Tel. 09423-902087<br>brauereigasthof-erl@t-online.de</div></div>
-    <div class="footer-divider"></div>
-    <div class="footer-col"><h4>Veranstaltungen</h4><a href="#" onclick="showPage('hochzeiten');return false">Hochzeiten</a><a href="#" onclick="showPage('geburtstage');return false">Geburtstage</a><a href="#" onclick="showPage('konzerte');return false">Konzerte</a><a href="#" onclick="showPage('hof-galerie');return false">Galerie</a></div>
-    <div class="footer-divider"></div>
-    <div class="footer-col"><h4>Info</h4><a href="#" onclick="showPage('hof-kontakt');return false">Anfrage stellen</a><a href="#" onclick="showPage('landing');return false">Zum Brauereigasthof</a><a href="#" onclick="showPage('kontakt');return false">Impressum</a></div>
-    <div class="footer-bottom">© 2025 Geiselhöringer Hof · Erl-Bräu Geiselhöring · Alle Rechte vorbehalten</div>
-  </footer>
-</div>
-
-<!-- ═══════════════ PAGE: HOCHZEITEN ═══════════════ -->
-<div class="page" id="page-hochzeiten">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C700&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Geiselhöringer Hof · Hochzeiten</div>
-      <h1>Hochzeiten im<br>Geiselhöringer Hof</h1>
-      <p>Unvergessliche Momente in historischem Ambiente — für bis zu 450 Gäste</p>
-    </div>
-  </div>
-  <div class="content-section">
-    <div class="content-grid">
-      <div class="content-text">
-        <div class="section-label">Ihre Traumhochzeit</div>
-        <h2>Der perfekte Rahmen für den schönsten Tag</h2>
-        <p>Der historische Geiselhöringer Hof bietet mit seiner einzigartigen Atmosphäre, der großzügigen Bühne und der Galerie den idealen Rahmen für Ihre Hochzeitsfeier. Mit Platz für bis zu 450 Personen ohne Tanzfläche und 280 Personen mit Tanzfläche.</p>
-        <h3>Was wir bieten</h3>
-        <ul>
-          <li>Saal mit Galerie und professioneller Bühne</li>
-          <li>Bis 450 Personen ohne / 280 mit Tanzfläche</li>
-          <li>Bewirtung durch Familie Erl persönlich</li>
-          <li>Hausgebrautes Erlkönig-Bier vom Fass</li>
-          <li>Bayerische Schmankerl und individuelle Menügestaltung</li>
-          <li>Hotelzimmer im nahegelegenen Brauereigasthof</li>
-        </ul>
-        <button class="btn-green mt2" onclick="showPage('hof-kontakt')">Hochzeit anfragen</button>
-      </div>
-      <div>
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=800%2C600&ssl=1" class="content-img" alt="Festsaal Hochzeit">
-      </div>
-    </div>
-  </div>
-  <div class="contact-section">
-    <div class="contact-grid">
-      <div>
-        <div class="section-label">Hochzeitsanfrage</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-dark);margin-bottom:1rem;">Wir planen Ihren großen Tag gemeinsam</h2>
-        <p style="font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.8;color:#3a2e1e;">Kontaktieren Sie uns für eine persönliche Beratung. Wir besprechen Termin, Kapazität, Menü und alle Besonderheiten Ihrer Traumhochzeit.</p>
-        <p style="font-weight:700;color:var(--green);margin-top:1.5rem;">Tel. 09423-902087</p>
-      </div>
-      <form onsubmit="return false;">
-        <div class="form-row">
-          <div class="form-group"><label>Braut</label><input type="text" placeholder="Vorname Nachname"></div>
-          <div class="form-group"><label>Bräutigam</label><input type="text" placeholder="Vorname Nachname"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>E-Mail</label><input type="email" placeholder="ihre@email.de"></div>
-          <div class="form-group"><label>Telefon</label><input type="tel" placeholder="Ihre Nummer"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Wunschdatum</label><input type="date"></div>
-          <div class="form-group"><label>Gästeanzahl</label><select><option>bis 100 Personen</option><option>100–200 Personen</option><option>200–300 Personen</option><option>über 300 Personen</option></select></div>
-        </div>
-        <div class="form-group"><label>Ihre Nachricht</label><textarea placeholder="Besondere Wünsche, Vorstellungen..."></textarea></div>
-        <button class="btn-green" type="submit">Anfrage senden</button>
-      </form>
-    </div>
-  </div>
-  <div class="seo-block">
-    <h3>Hochzeitslocation Geiselhöring — Heiraten im Geiselhöringer Hof</h3>
-    <p>Sie suchen eine besondere Hochzeitslocation in Geiselhöring, Straubing oder Niederbayern? Der Geiselhöringer Hof bietet historisches Ambiente, bis zu 450 Gäste, individuelle Bewirtung mit Erlkönig-Bier und bayerischen Spezialitäten — und Hotelzimmer im angeschlossenen Brauereigasthof.</p>
-  </div>
-</div>
-
-<!-- ═══════════════ PAGE: GEBURTSTAGE ═══════════════ -->
-<div class="page" id="page-geburtstage">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=1200%2C600&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Geiselhöringer Hof · Geburtstage</div>
-      <h1>Geburtstage &amp;<br>runde Feste</h1>
-      <p>Feiern Sie Ihren besonderen Tag im historischen Geiselhöringer Hof</p>
-    </div>
-  </div>
-  <div class="content-section">
-    <div class="content-grid">
-      <div>
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=800%2C600&ssl=1" class="content-img" alt="Geburtstagsfeier">
-      </div>
-      <div class="content-text">
-        <div class="section-label">Ihr Fest im Geiselhöringer Hof</div>
-        <h2>Runde Geburtstage verdienen einen besonderen Rahmen</h2>
-        <p>Vom 50. bis zum 100. Geburtstag — der Geiselhöringer Hof bietet den idealen Raum für Ihre Geburtstagsfeier. Mit Platz für bis zu 450 Personen und professioneller Bewirtung durch Familie Erl.</p>
-        <h3>Unser Angebot</h3>
-        <ul>
-          <li>Flexibler Saal für 100 bis 450 Personen</li>
-          <li>Individuelle Menügestaltung mit bayerischen Schmankerln</li>
-          <li>Hausgebrautes Erlkönig-Bier und weitere Getränke</li>
-          <li>Bühne für Live-Musik und Unterhaltung</li>
-          <li>Persönliche Betreuung durch Familie Erl</li>
-        </ul>
-        <button class="btn-green mt2" onclick="showPage('hof-kontakt')">Jetzt anfragen</button>
-      </div>
-    </div>
-  </div>
-  <div class="contact-section">
-    <div class="contact-grid">
-      <div>
-        <div class="section-label">Ihre Geburtstagsanfrage</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-dark);margin-bottom:1rem;">Wir feiern mit Ihnen</h2>
-        <p style="font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.8;color:#3a2e1e;">Teilen Sie uns Ihre Vorstellungen mit — Datum, Gästeanzahl, besondere Wünsche. Wir erstellen Ihnen ein individuelles Angebot.</p>
-        <p style="font-weight:700;color:var(--green);margin-top:1.5rem;">Tel. 09423-902087</p>
-      </div>
-      <form onsubmit="return false;">
-        <div class="form-row">
-          <div class="form-group"><label>Name</label><input type="text" placeholder="Ihr Name"></div>
-          <div class="form-group"><label>Telefon</label><input type="tel" placeholder="Ihre Nummer"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Datum</label><input type="date"></div>
-          <div class="form-group"><label>Gäste</label><select><option>bis 100</option><option>100–200</option><option>200–300</option><option>über 300</option></select></div>
-        </div>
-        <div class="form-group"><label>E-Mail</label><input type="email" placeholder="ihre@email.de"></div>
-        <div class="form-group"><label>Ihre Nachricht</label><textarea placeholder="Anlass, besondere Wünsche..."></textarea></div>
-        <button class="btn-green" type="submit">Anfrage senden</button>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ PAGE: KONZERTE ═══════════════ -->
-<div class="page" id="page-konzerte">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C700&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Geiselhöringer Hof · Konzerte</div>
-      <h1>Konzerte &amp;<br>Kulturveranstaltungen</h1>
-      <p>Professionelle Bühne, Galerie, Platz für bis zu 450 Gäste</p>
-    </div>
-  </div>
-  <div class="content-section">
-    <div class="content-grid">
-      <div class="content-text">
-        <div class="section-label">Ihre Bühne</div>
-        <h2>Wo Musik und Geschichte zusammenkommen</h2>
-        <p>Der Geiselhöringer Hof ist seit Jahrzehnten Heimat für Liedertafelkonzerte, Faschingsbälle und Bockbierfeste. Mit seiner großzügigen Bühne, der Galerie und der hervorragenden Raumakustik bietet er professionellen Konzerten und Kulturveranstaltungen den perfekten Rahmen.</p>
-        <h3>Technische Ausstattung</h3>
-        <ul>
-          <li>Großzügige Bühne für professionelle Auftritte</li>
-          <li>Galerie für optimale Sichtlinien</li>
-          <li>Platz für bis zu 450 Zuschauer (ohne Tanzfläche)</li>
-          <li>Bewirtung durch Familie Erl mit Erlkönig-Bier</li>
-        </ul>
-        <h3>Regelmäßige Veranstaltungen</h3>
-        <p>Faschingsbälle · Liedertafelkonzerte · Bockbierfest · Vereinsfeste</p>
-        <button class="btn-green mt2" onclick="showPage('hof-kontakt')">Konzert anfragen</button>
-      </div>
-      <div>
-        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=800%2C600&ssl=1" class="content-img" alt="Konzertsaal">
-        <div style="background:var(--green);padding:1.5rem;margin-top:0;">
-          <div style="color:var(--gold-light);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">Erl-Bockbierfest</div>
-          <div style="color:var(--cream);font-family:'EB Garamond',serif;font-size:1rem;line-height:1.6;">Das jährliche Bockbierfest der Brauerei Erl findet traditionell im Geiselhöringer Hof statt — mit Hirschlinger Musikanten und dem extra lang gereiften Erl-Bock vom Fass.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="contact-section">
-    <div class="contact-grid">
-      <div>
-        <div class="section-label">Konzertanfrage</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-dark);margin-bottom:1rem;">Buchen Sie den Geiselhöringer Hof</h2>
-        <p style="font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.8;color:#3a2e1e;">Für Anfragen zu Konzerten, Kulturveranstaltungen und Vereinsfesten kontaktieren Sie uns direkt.</p>
-        <p style="font-weight:700;color:var(--green);margin-top:1.5rem;">Tel. 09423-902087</p>
-      </div>
-      <form onsubmit="return false;">
-        <div class="form-row">
-          <div class="form-group"><label>Veranstalter</label><input type="text" placeholder="Name / Verein / Band"></div>
-          <div class="form-group"><label>Telefon</label><input type="tel" placeholder="Ihre Nummer"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Datum</label><input type="date"></div>
-          <div class="form-group"><label>Erwartete Gäste</label><select><option>bis 200</option><option>200–350</option><option>350–450</option></select></div>
-        </div>
-        <div class="form-group"><label>E-Mail</label><input type="email" placeholder="ihre@email.de"></div>
-        <div class="form-group"><label>Beschreibung der Veranstaltung</label><textarea placeholder="Art des Konzerts, besondere Anforderungen..."></textarea></div>
-        <button class="btn-green" type="submit">Anfrage senden</button>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ PAGE: HOF GALERIE ═══════════════ -->
-<div class="page" id="page-hof-galerie">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C700&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Geiselhöringer Hof · Galerie</div>
-      <h1>Bildergalerie</h1>
-      <p>Impressionen aus dem Geiselhöringer Hof</p>
-    </div>
-  </div>
-  <div class="content-section">
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=600%2C400&ssl=1" style="width:100%;height:280px;object-fit:cover;display:block;" alt="Geiselhöringer Hof">
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=600%2C400&ssl=1" style="width:100%;height:280px;object-fit:cover;display:block;" alt="Veranstaltung">
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=600%2C400&ssl=1" style="width:100%;height:280px;object-fit:cover;display:block;" alt="Gasthof">
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/2_Brauer.jpg?fit=600%2C400&ssl=1" style="width:100%;height:280px;object-fit:cover;display:block;" alt="Brauer">
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/05/8_Sudhaus.jpg?fit=600%2C400&ssl=1" style="width:100%;height:280px;object-fit:cover;display:block;" alt="Sudhaus">
-      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/7_Doppelsieg.jpg?fit=600%2C400&ssl=1" style="width:100%;height:280px;object-fit:cover;display:block;" alt="Auszeichnungen">
-    </div>
-    <div style="text-align:center;padding:3rem;background:var(--cream-dark);">
-      <p style="font-family:'EB Garamond',serif;font-size:1.1rem;color:#5a4e3e;margin-bottom:1.5rem;">Für mehr aktuelle Bilder und Impressionen folgen Sie uns auf Instagram.</p>
-      <a href="https://www.instagram.com" target="_blank" class="insta-btn">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        Auf Instagram folgen
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ PAGE: HOF KONTAKT ═══════════════ -->
-<div class="page" id="page-hof-kontakt">
-  <div class="inner-hero">
-    <div class="inner-hero-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C600&ssl=1')"></div>
-    <div class="inner-hero-content">
-      <div class="breadcrumb">Geiselhöringer Hof · Anfrage</div>
-      <h1>Anfrage &amp;<br>Kontakt</h1>
-      <p>Wir freuen uns auf Ihre Anfrage für den Geiselhöringer Hof</p>
-    </div>
-  </div>
-  <div class="contact-section">
-    <div class="contact-grid">
-      <div>
-        <div class="section-label">Kontakt</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green-dark);margin-bottom:1.5rem;">Geiselhöringer Hof<br>Stadtplatz 17<br>94333 Geiselhöring</h2>
-        <p style="font-weight:700;font-size:1.1rem;color:var(--green);">Tel. 09423-902087</p>
-        <p style="font-size:0.9rem;color:#5a4e3e;margin-top:0.3rem;">brauereigasthof-erl@t-online.de</p>
-        <div style="margin-top:2rem;padding:1.5rem;background:var(--green-dark);">
-          <div style="color:var(--gold);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.7rem;">Kapazitäten</div>
-          <div style="color:rgba(255,255,255,0.8);font-size:0.88rem;line-height:2;">450 Personen (ohne Tanzfläche)<br>280 Personen (mit Tanzfläche)<br>Bühne + Galerie vorhanden<br>Bewirtung durch Familie Erl</div>
-        </div>
-      </div>
-      <form onsubmit="return false;">
-        <div class="form-row">
-          <div class="form-group"><label>Name</label><input type="text" placeholder="Ihr Name"></div>
-          <div class="form-group"><label>Telefon</label><input type="tel" placeholder="Ihre Nummer"></div>
-        </div>
-        <div class="form-group"><label>E-Mail</label><input type="email" placeholder="ihre@email.de"></div>
-        <div class="form-row">
-          <div class="form-group"><label>Art der Veranstaltung</label><select><option>Hochzeit</option><option>Geburtstag / Jubiläum</option><option>Konzert / Kulturveranstaltung</option><option>Vereinsfest</option><option>Betriebsfeier</option><option>Sonstiges</option></select></div>
-          <div class="form-group"><label>Datum</label><input type="date"></div>
-        </div>
-        <div class="form-group"><label>Gästeanzahl</label><select><option>bis 100 Personen</option><option>100–200 Personen</option><option>200–300 Personen</option><option>300–450 Personen</option></select></div>
-        <div class="form-group"><label>Ihre Nachricht</label><textarea placeholder="Beschreiben Sie Ihre Veranstaltung, besondere Wünsche..."></textarea></div>
-        <button class="btn-green" type="submit">Anfrage senden</button>
-      </form>
-    </div>
-  </div>
-</div>
-
-<script>
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const target = document.getElementById('page-' + id);
-  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
-}
-</script>
 </body>
 </html>

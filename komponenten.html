@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content-Komponenten — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+/* ── GLOBAL ── */
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.comp-section { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.comp-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem; }
+.comp-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.comp-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 0.4rem; font-weight: 700; }
+.comp-desc { font-family: 'EB Garamond', serif; font-size: 0.9rem; color: #888; margin-bottom: 2rem; }
+
+.btn-green { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.8rem; background: var(--green); color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+.btn-gold { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.8rem; background: var(--gold); color: var(--text-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+
+/* ══════════════════════════════════════ */
+/* 1. WILLKOMMEN BLOCK (Drop-Cap Style) */
+/* ══════════════════════════════════════ */
+.welcome-block { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+.welcome-text p { font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 1rem; }
+.welcome-text p:first-of-type::first-letter {
+  font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900;
+  float: left; line-height: 0.8; margin: 0.1rem 0.6rem 0 0; color: var(--green-dark);
+}
+.welcome-signature { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--green); margin-top: 1.5rem; }
+.welcome-media { display: grid; gap: 1rem; }
+.welcome-media img { width: 100%; display: block; }
+.welcome-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.welcome-thumbs img { width: 100%; height: 90px; object-fit: cover; display: block; filter: saturate(0.85); cursor: pointer; transition: filter 0.3s; }
+.welcome-thumbs img:hover { filter: saturate(1.1); }
+
+/* ══════════════════════════════════════ */
+/* 2. SPEISEKARTE / MENÜ BLOCK          */
+/* ══════════════════════════════════════ */
+.menu-section { background: var(--cream); }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.menu-category { padding: 2rem; border: 1px solid rgba(2,107,48,0.08); }
+.menu-cat-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-dark); margin-bottom: 1rem; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; }
+.menu-cat-name i { font-size: 1.2rem; color: var(--gold); }
+.menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 0.6rem 0; border-bottom: 1px dotted rgba(2,107,48,0.15); }
+.menu-item:last-child { border-bottom: none; }
+.menu-item-name { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: var(--text-dark); }
+.menu-item-desc { font-size: 0.75rem; color: #999; margin-top: 0.15rem; }
+.menu-item-price { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--green); font-weight: 700; white-space: nowrap; margin-left: 1rem; }
+
+/* ══════════════════════════════════════ */
+/* 3. ZIMMER / ROOM CARDS               */
+/* ══════════════════════════════════════ */
+.zimmer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.zimmer-card { background: var(--white); border: 1px solid rgba(2,107,48,0.08); overflow: hidden; }
+.zimmer-img { width: 100%; height: 220px; object-fit: cover; display: block; filter: saturate(0.85); }
+.zimmer-body { padding: 1.8rem; }
+.zimmer-type { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.zimmer-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+.zimmer-text { font-family: 'EB Garamond', serif; font-size: 0.92rem; line-height: 1.7; color: #5a4e3e; margin-bottom: 1rem; }
+.zimmer-features { display: flex; gap: 1.2rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.zimmer-feat { display: flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; color: #888; }
+.zimmer-feat i { font-size: 0.9rem; color: var(--green); }
+.zimmer-price { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); font-weight: 700; }
+.zimmer-price span { font-size: 0.75rem; font-weight: 400; color: #999; font-family: 'Lato', sans-serif; }
+
+/* ══════════════════════════════════════ */
+/* 4. DREI-SÄULEN BLOCK                  */
+/* ══════════════════════════════════════ */
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.pillar { padding: 3rem 2.5rem; text-align: center; border-right: 1px solid var(--cream-dark); transition: background 0.3s; }
+.pillar:last-child { border-right: none; }
+.pillar:hover { background: var(--cream); }
+.pillar-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--green-dark); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+.pillar-icon i { font-size: 2rem; color: var(--gold); }
+.pillar h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-dark); margin-bottom: 0.8rem; }
+.pillar p { font-family: 'EB Garamond', serif; font-size: 0.92rem; line-height: 1.7; color: #5a4e3e; margin-bottom: 1.2rem; }
+
+/* ══════════════════════════════════════ */
+/* 5. NEWS / BLOG CAROUSEL               */
+/* ══════════════════════════════════════ */
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.news-card { background: var(--white); border: 1px solid rgba(2,107,48,0.08); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.news-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(2,107,48,0.1); }
+.news-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.news-body { padding: 1.5rem; }
+.news-date { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.news-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 0.6rem; line-height: 1.3; }
+.news-excerpt { font-family: 'EB Garamond', serif; font-size: 0.9rem; line-height: 1.7; color: #5a4e3e; margin-bottom: 1rem; }
+.news-link { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); text-decoration: none; }
+
+/* ══════════════════════════════════════ */
+/* 6. BIER SHOWCASE (Bottle Flip)        */
+/* ══════════════════════════════════════ */
+.bier-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; padding: 3rem; }
+.bier-item { text-align: center; perspective: 600px; }
+.bier-flip { position: relative; height: 280px; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; }
+.bier-item:hover .bier-flip { transform: rotateY(180deg); }
+.bier-front, .bier-back { position: absolute; inset: 0; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
+.bier-back { transform: rotateY(180deg); }
+.bier-front img, .bier-back img { height: 240px; object-fit: contain; }
+.bier-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--green-dark); margin-top: 0.5rem; }
+.bier-award { font-size: 0.65rem; color: var(--gold); font-weight: 700; letter-spacing: 0.08em; margin-top: 0.2rem; }
+
+/* ══════════════════════════════════════ */
+/* 7. BILDERGALERIE (Masonry Style)      */
+/* ══════════════════════════════════════ */
+.masonry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.masonry-item { overflow: hidden; position: relative; cursor: pointer; }
+.masonry-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.8); transition: transform 0.5s, filter 0.5s; }
+.masonry-item:hover img { transform: scale(1.06); filter: saturate(1.1); }
+.masonry-item.tall { grid-row: span 2; }
+.masonry-item.wide { grid-column: span 2; }
+.masonry-overlay {
+  position: absolute; inset: 0; background: rgba(1,45,20,0.7);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+}
+.masonry-item:hover .masonry-overlay { opacity: 1; }
+.masonry-overlay i { font-size: 2rem; color: var(--gold); }
+
+/* ══════════════════════════════════════ */
+/* 8. VIDEO EMBED BLOCK                  */
+/* ══════════════════════════════════════ */
+.video-block { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; }
+.video-embed { background: var(--text-dark); display: flex; align-items: center; justify-content: center; min-height: 360px; position: relative; cursor: pointer; }
+.video-embed img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.5); }
+.video-play { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; }
+.video-play i { font-size: 1.8rem; color: var(--text-dark); margin-left: 4px; }
+.video-info { padding: 3rem; background: var(--green-dark); color: var(--cream); display: flex; flex-direction: column; justify-content: center; }
+.video-info .section-label-dark { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.2rem; }
+.video-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1rem; line-height: 1.2; }
+.video-info p { font-family: 'EB Garamond', serif; font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
+
+/* ══════════════════════════════════════ */
+/* 9. VERANSTALTUNGEN / EVENTS TIMELINE  */
+/* ══════════════════════════════════════ */
+.events-list { display: grid; gap: 0; }
+.event-row { display: grid; grid-template-columns: 120px 3px 1fr; gap: 0; align-items: stretch; }
+.event-date-col { padding: 1.5rem 1rem; text-align: right; }
+.event-day { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+.event-month { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); }
+.event-line { background: linear-gradient(to bottom, var(--gold), var(--green)); position: relative; }
+.event-line::after { content: ''; position: absolute; top: 1.8rem; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; background: var(--gold); border: 2px solid var(--cream); }
+.event-content { padding: 1.5rem 1.5rem; border-bottom: 1px solid var(--cream-dark); }
+.event-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 0.4rem; }
+.event-text { font-family: 'EB Garamond', serif; font-size: 0.92rem; line-height: 1.7; color: #5a4e3e; }
+.event-tag { display: inline-block; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--green); color: var(--white); padding: 0.2rem 0.6rem; margin-top: 0.5rem; }
+
+/* ══════════════════════════════════════ */
+/* 10. KONTAKT / ANFRAGE SPLIT           */
+/* ══════════════════════════════════════ */
+.contact-split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0; }
+.contact-info { padding: 3rem; background: var(--green-dark); color: var(--cream); }
+.contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 1.5rem; }
+.contact-row { display: flex; gap: 0.8rem; align-items: flex-start; margin-bottom: 1.2rem; }
+.contact-row i { font-size: 1.2rem; color: var(--gold); margin-top: 0.15rem; }
+.contact-row div { font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.75); }
+.contact-row strong { color: var(--white); display: block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+.contact-form { padding: 3rem; background: var(--cream-dark); }
+.contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { margin-bottom: 0; }
+.form-group label { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 0.3rem; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.7rem 0.9rem; background: var(--white); border: 1px solid rgba(2,107,48,0.2); font-family: 'Lato', sans-serif; font-size: 0.85rem; color: var(--text-dark); }
+.form-group textarea { height: 100px; resize: vertical; }
+
+/* ══════════════════════════════════════ */
+/* 11. SLOW FOOD BANNER                  */
+/* ══════════════════════════════════════ */
+.slowfood-banner { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); }
+.slowfood-img { background: url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Front_handwerk-1.png?fit=400%2C400&ssl=1') center/contain no-repeat var(--cream-dark); min-height: 300px; }
+.slowfood-text { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+.slowfood-text h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green-dark); margin-bottom: 1rem; }
+.slowfood-text p { font-family: 'EB Garamond', serif; font-size: 1rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 0.8rem; }
+.slowfood-list { list-style: none; margin: 1rem 0; }
+.slowfood-list li { display: flex; align-items: center; gap: 0.6rem; font-family: 'EB Garamond', serif; font-size: 0.95rem; color: #3a2e1e; padding: 0.4rem 0; }
+.slowfood-list i { font-size: 1rem; color: var(--green); }
+
+/* ══════════════════════════════════════ */
+/* 12. FESTSAAL KAPAZITÄTEN BLOCK        */
+/* ══════════════════════════════════════ */
+.kapazitaet-block { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--text-dark); }
+.kap-item { padding: 2.5rem 1.5rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); }
+.kap-item:last-child { border-right: none; }
+.kap-item i { font-size: 2rem; color: var(--gold); margin-bottom: 0.8rem; display: block; }
+.kap-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); line-height: 1; margin-bottom: 0.3rem; }
+.kap-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .welcome-block, .video-block, .contact-split, .slowfood-banner { grid-template-columns: 1fr; }
+  .menu-grid, .zimmer-grid, .pillars, .news-grid, .bier-showcase { grid-template-columns: 1fr; }
+  .masonry { grid-template-columns: 1fr 1fr; }
+  .kapazitaet-block { grid-template-columns: 1fr 1fr; }
+  .comp-section { padding: 2rem 1.5rem; }
+  .header { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Content-Komponenten <span>Erl-Bräu</span></h1>
+  <p>Alle Inhaltsblöcke für Brauereigasthof & Geiselhöringer Hof</p>
+</div>
+
+<!-- ══════ 1. WILLKOMMEN ══════ -->
+<div class="comp-section">
+  <div class="comp-label">01 Willkommen</div>
+  <div class="comp-title">Begrüßungsblock mit Drop-Cap</div>
+  <div class="comp-desc">Gasthof-Startseite — persönliche Begrüßung der Familie Erl</div>
+
+  <div class="welcome-block">
+    <div class="welcome-text">
+      <div style="font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem;">Herzlich Willkommen<span style="flex:1;height:1px;background:var(--green);opacity:0.2;max-width:60px;"></span></div>
+      <p>Herzlich Willkommen beim Brauereigasthof Erl-Bräu in Geiselhöring. Seit mehr als 80 Jahren ist der Gasthof im Besitz unserer Familie. Die Pflege der niederbayerischen Gasthaus-Tradition ist uns seit Generationen ein Anliegen — zusammen mit respektvoller Modernisierung unter dem Leitsatz „Neues kommt – Gutes bleibt".</p>
+      <p>Küchenchef Christopher Erl und sein Team kochen echte bayerische Wirtshaus-Schmankerl — alles ohne künstliche Zusatzstoffe, auf traditionell natürliche Art, orientiert an Slow Food Deutschland. Die Grundprodukte sind frisch und saisonal aus der Region Niederbayern.</p>
+      <p>Unsere Brauerei braut seit 1871 — mittlerweile in der 6. Generation. Tagsüber arbeiten wir in der Brauerei und abends öffnen wir den Gasthof für Sie.</p>
+      <div class="welcome-signature">— Ihre Familie Erl</div>
+    </div>
+    <div class="welcome-media">
+      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=600%2C400&ssl=1" alt="Gasthof" style="border:3px solid var(--cream-dark);">
+      <div class="welcome-thumbs">
+        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/2_Brauer.jpg?fit=200%2C150&ssl=1" alt="Brauer">
+        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/05/8_Sudhaus.jpg?fit=200%2C150&ssl=1" alt="Sudhaus">
+        <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=200%2C150&ssl=1" alt="ERLebnis">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 2. SPEISEKARTE ══════ -->
+<div class="comp-section menu-section">
+  <div class="comp-label">02 Speisekarte</div>
+  <div class="comp-title">Menü-Kategorien mit Preisen</div>
+  <div class="comp-desc">Restaurant-Seite — Speisen nach Kategorien sortiert</div>
+
+  <div class="menu-grid">
+    <div class="menu-category">
+      <div class="menu-cat-name"><i class="ph-thin ph-cooking-pot"></i> Bayerische Klassiker</div>
+      <div class="menu-item"><div><div class="menu-item-name">Schweinshaxn</div><div class="menu-item-desc">knusprig gebraten, mit Kartoffelknödel und Krautsalat</div></div><div class="menu-item-price">14,90 €</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Schweinebraten</div><div class="menu-item-desc">nach Hausmacher Art, mit Semmelknödel und Bratensauce</div></div><div class="menu-item-price">13,50 €</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Obazda</div><div class="menu-item-desc">mit Zwiebeln, Butter und Brezn</div></div><div class="menu-item-price">8,90 €</div></div>
+    </div>
+    <div class="menu-category">
+      <div class="menu-cat-name"><i class="ph-thin ph-leaf"></i> Saisonale Gerichte</div>
+      <div class="menu-item"><div><div class="menu-item-name">Spargel-Variation</div><div class="menu-item-desc">weißer Spargel, Hollandaise, Kartoffeln</div></div><div class="menu-item-price">16,90 €</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Rehragout</div><div class="menu-item-desc">mit Preiselbeeren und Spätzle</div></div><div class="menu-item-price">17,50 €</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Kaiserschmarrn</div><div class="menu-item-desc">mit Apfelmus und Puderzucker</div></div><div class="menu-item-price">9,90 €</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 3. ZIMMER ══════ -->
+<div class="comp-section">
+  <div class="comp-label">03 Zimmer</div>
+  <div class="comp-title">Hotel-Zimmerkarten mit Features</div>
+  <div class="comp-desc">Hotel-Seite — Zimmertypen mit Ausstattung und Preis</div>
+
+  <div class="zimmer-grid">
+    <div class="zimmer-card">
+      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/1_Waechter.jpg?fit=400%2C300&ssl=1" class="zimmer-img" alt="Einzelzimmer">
+      <div class="zimmer-body">
+        <div class="zimmer-type">Standard</div>
+        <div class="zimmer-name">Einzelzimmer</div>
+        <div class="zimmer-text">Gemütliches Zimmer für Geschäftsreisende. Modernes Bad, TV und Schreibtisch.</div>
+        <div class="zimmer-features">
+          <div class="zimmer-feat"><i class="ph-thin ph-wifi-high"></i> WLAN</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-television"></i> TV</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-shower"></i> Dusche</div>
+        </div>
+        <div class="zimmer-price">59 € <span>/ Nacht</span></div>
+      </div>
+    </div>
+    <div class="zimmer-card">
+      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/2_Brauer.jpg?fit=400%2C300&ssl=1" class="zimmer-img" alt="Doppelzimmer">
+      <div class="zimmer-body">
+        <div class="zimmer-type">Komfort</div>
+        <div class="zimmer-name">Doppelzimmer</div>
+        <div class="zimmer-text">Geräumiges Zimmer mit großzügigem Bad — ideal für Paare und Ausflügler.</div>
+        <div class="zimmer-features">
+          <div class="zimmer-feat"><i class="ph-thin ph-wifi-high"></i> WLAN</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-television"></i> TV</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-bathtub"></i> Bad</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-coffee"></i> Frühstück</div>
+        </div>
+        <div class="zimmer-price">89 € <span>/ Nacht</span></div>
+      </div>
+    </div>
+    <div class="zimmer-card">
+      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2024/05/Portraet_2024.jpg?fit=400%2C300&ssl=1" class="zimmer-img" alt="Suite">
+      <div class="zimmer-body">
+        <div class="zimmer-type">Premium</div>
+        <div class="zimmer-name">Erlkönig-Suite</div>
+        <div class="zimmer-text">Schlafzimmer, separater Wohnraum, modernes Bad und LCD-TV.</div>
+        <div class="zimmer-features">
+          <div class="zimmer-feat"><i class="ph-thin ph-wifi-high"></i> WLAN</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-television"></i> LCD-TV</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-bathtub"></i> Bad</div>
+          <div class="zimmer-feat"><i class="ph-thin ph-couch"></i> Wohnraum</div>
+        </div>
+        <div class="zimmer-price">119 € <span>/ Nacht</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 4. DREI SÄULEN ══════ -->
+<div class="comp-section" style="background:var(--cream);padding-left:0;padding-right:0;">
+  <div style="padding:0 4rem;"><div class="comp-label">04 Drei-Säulen</div>
+  <div class="comp-title">Markenwerte / USPs</div>
+  <div class="comp-desc">Startseite — drei Kernaussagen mit Icon und CTA</div></div>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-icon"><i class="ph-thin ph-beer-stein"></i></div>
+      <h3>ERLiches Brauhandwerk</h3>
+      <p>Seit 1871 brauen wir handwerklich mit Hallertauer Naturhopfen, bayerischem Malz und Wasser aus unserem eigenen Tiefbrunnen.</p>
+      <a href="#" class="btn-green" style="font-size:0.68rem;padding:0.6rem 1.4rem;">Zur Brauphilosophie →</a>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon"><i class="ph-thin ph-leaf"></i></div>
+      <h3>Regionale Nachhaltigkeit</h3>
+      <p>Orientiert an Slow Food Deutschland — frische, saisonale Grundprodukte aus der Region ohne künstliche Zusatzstoffe.</p>
+      <a href="#" class="btn-green" style="font-size:0.68rem;padding:0.6rem 1.4rem;">Mehr erfahren →</a>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon"><i class="ph-thin ph-scroll"></i></div>
+      <h3>Familientradition</h3>
+      <p>Seit über 80 Jahren in Familienbesitz, jetzt in der 6. Generation — „Neues kommt – Gutes bleibt".</p>
+      <a href="#" class="btn-green" style="font-size:0.68rem;padding:0.6rem 1.4rem;">Unsere Geschichte →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 5. NEWS ══════ -->
+<div class="comp-section">
+  <div class="comp-label">05 Neuigkeiten</div>
+  <div class="comp-title">Blog / News Karten</div>
+  <div class="comp-desc">Startseite — aktuelle Beiträge und Veranstaltungen</div>
+
+  <div class="news-grid">
+    <div class="news-card">
+      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=400%2C250&ssl=1" class="news-img" alt="Bockbierfest">
+      <div class="news-body">
+        <div class="news-date">9. Februar 2026</div>
+        <div class="news-title">Erl-Bockbierfest 2026!</div>
+        <div class="news-excerpt">Das jährliche Bockbierfest mit den Hirschlinger Musikanten und dem extra lang gereiften Erl-Bock vom Fass.</div>
+        <a href="#" class="news-link">Weiterlesen →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/7_Doppelsieg.jpg?fit=400%2C250&ssl=1" class="news-img" alt="Auszeichnung">
+      <div class="news-body">
+        <div class="news-date">15. Dezember 2025</div>
+        <div class="news-title">Frohe Weihnachten und ois Guade!</div>
+        <div class="news-excerpt">Wir bedanken uns bei allen Gästen für ein wunderbares Jahr und freuen uns auf 2026.</div>
+        <a href="#" class="news-link">Weiterlesen →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=400%2C250&ssl=1" class="news-img" alt="Gasthof">
+      <div class="news-body">
+        <div class="news-date">23. Februar 2026</div>
+        <div class="news-title">ERLiches Freibier mit FuPa.net</div>
+        <div class="news-excerpt">Gemeinsam mit FuPa verlosen wir 3×2 Gutscheine für einen gemütlichen Abend im Brauereigasthof.</div>
+        <a href="#" class="news-link">Weiterlesen →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 6. BIER SHOWCASE ══════ -->
+<div class="comp-section" style="background:var(--cream);">
+  <div class="comp-label">06 Bier-Showcase</div>
+  <div class="comp-title">Flaschen mit Hover-Flip</div>
+  <div class="comp-desc">Brauerei-Seite — Erlkönig-Biere mit Vorder-/Rückseite</div>
+
+  <div class="bier-showcase">
+    <div class="bier-item">
+      <div class="bier-flip">
+        <div class="bier-front"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_hell.png?w=200&ssl=1" alt="Erlkönig Hell"></div>
+        <div class="bier-back"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_hell.png?w=200&ssl=1" alt="Erlkönig Hell Rückseite" style="opacity:0.7;"></div>
+      </div>
+      <div class="bier-name">Erlkönig Hell</div>
+      <div class="bier-award">European Beer Star Gold 2018</div>
+    </div>
+    <div class="bier-item">
+      <div class="bier-flip">
+        <div class="bier-front"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_festbier.png?w=200&ssl=1" alt="Erlkönig Festbier"></div>
+        <div class="bier-back"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_festbier.png?w=200&ssl=1" alt="Festbier Rückseite" style="opacity:0.7;"></div>
+      </div>
+      <div class="bier-name">Erlkönig Festbier</div>
+      <div class="bier-award">European Beer Star Gold 2016</div>
+    </div>
+    <div class="bier-item">
+      <div class="bier-flip">
+        <div class="bier-front"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_buegel-weisse.png?w=200&ssl=1" alt="Bügel Weisse"></div>
+        <div class="bier-back"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2025/02/erlkoenig_buegel-weisse.png?w=200&ssl=1" alt="Bügel Weisse Rückseite" style="opacity:0.7;"></div>
+      </div>
+      <div class="bier-name">Erlkönig Bügel Weisse</div>
+      <div class="bier-award">Naturtrüb · Handwerklich</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 7. BILDERGALERIE ══════ -->
+<div class="comp-section" style="padding:3rem 4rem 0;">
+  <div class="comp-label">07 Bildergalerie</div>
+  <div class="comp-title">Masonry-Galerie mit Lightbox</div>
+  <div class="comp-desc">Überall einsetzbar — Bilder in unterschiedlichen Größen</div>
+</div>
+<div class="masonry">
+  <div class="masonry-item tall"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/1_Waechter.jpg?fit=400%2C600&ssl=1" alt="Wächter"><div class="masonry-overlay"><i class="ph-thin ph-magnifying-glass-plus"></i></div></div>
+  <div class="masonry-item"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=400%2C400&ssl=1" alt="ERLebnis"><div class="masonry-overlay"><i class="ph-thin ph-magnifying-glass-plus"></i></div></div>
+  <div class="masonry-item wide"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/2_Brauer.jpg?fit=800%2C400&ssl=1" alt="Brauer"><div class="masonry-overlay"><i class="ph-thin ph-magnifying-glass-plus"></i></div></div>
+  <div class="masonry-item"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/05/8_Sudhaus.jpg?fit=400%2C400&ssl=1" alt="Sudhaus"><div class="masonry-overlay"><i class="ph-thin ph-magnifying-glass-plus"></i></div></div>
+  <div class="masonry-item"><img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/7_Doppelsieg.jpg?fit=400%2C400&ssl=1" alt="Doppelsieg"><div class="masonry-overlay"><i class="ph-thin ph-magnifying-glass-plus"></i></div></div>
+</div>
+
+<!-- ══════ 8. VIDEO BLOCK ══════ -->
+<div class="comp-section" style="padding:3rem 4rem 0;">
+  <div class="comp-label">08 Video-Embed</div>
+  <div class="comp-title">Video mit Info-Panel</div>
+  <div class="comp-desc">Startseite / Über uns — eingebettetes Video mit Beschreibung</div>
+</div>
+<div class="video-block">
+  <div class="video-embed">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=800%2C500&ssl=1" alt="Video Thumbnail">
+    <div class="video-play"><i class="ph-thin ph-play"></i></div>
+  </div>
+  <div class="video-info">
+    <div class="section-label-dark">Bayerisches Fernsehen</div>
+    <h3>„Unter unserem Himmel"</h3>
+    <p>Das Bayerische Fernsehen hat den Brauereigasthof Erl-Bräu in der Sendung „Unter unserem Himmel" porträtiert. Ein Film über Brauhandwerk, Familientradition und niederbayerische Gastlichkeit.</p>
+    <a href="#" class="btn-gold" style="align-self:flex-start;">Film ansehen →</a>
+  </div>
+</div>
+
+<!-- ══════ 9. VERANSTALTUNGEN ══════ -->
+<div class="comp-section">
+  <div class="comp-label">09 Veranstaltungen</div>
+  <div class="comp-title">Events-Timeline</div>
+  <div class="comp-desc">Veranstaltungen-Seite — kommende Termine chronologisch</div>
+
+  <div class="events-list">
+    <div class="event-row">
+      <div class="event-date-col"><div class="event-day">14</div><div class="event-month">Mär 2026</div></div>
+      <div class="event-line"></div>
+      <div class="event-content">
+        <div class="event-title">Erl-Bockbierfest 2026</div>
+        <div class="event-text">Mit den Hirschlinger Musikanten und dem extra lang gereiften Erl-Bock vom Fass. Einlass ab 19:00 Uhr.</div>
+        <div class="event-tag">Geiselhöringer Hof</div>
+      </div>
+    </div>
+    <div class="event-row">
+      <div class="event-date-col"><div class="event-day">28</div><div class="event-month">Mär 2026</div></div>
+      <div class="event-line"></div>
+      <div class="event-content">
+        <div class="event-title">Weißwurstfrühstück mit Blasmusik</div>
+        <div class="event-text">Traditionelles Weißwurstfrühstück mit Live-Blasmusik im Biergarten (bei schlechtem Wetter im Gasthof).</div>
+        <div class="event-tag">Brauereigasthof</div>
+      </div>
+    </div>
+    <div class="event-row">
+      <div class="event-date-col"><div class="event-day">18</div><div class="event-month">Apr 2026</div></div>
+      <div class="event-line"></div>
+      <div class="event-content">
+        <div class="event-title">Liedertafel Frühjahrskonzert</div>
+        <div class="event-text">Das traditionelle Frühjahrskonzert der Liedertafel Geiselhöring im historischen Festsaal.</div>
+        <div class="event-tag">Geiselhöringer Hof</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 10. KONTAKT ══════ -->
+<div class="comp-section" style="padding:3rem 4rem 0;">
+  <div class="comp-label">10 Kontakt / Anfrage</div>
+  <div class="comp-title">Split-Kontakt mit Formular</div>
+  <div class="comp-desc">Kontakt- und Anfrage-Seiten — Info links, Formular rechts</div>
+</div>
+<div class="contact-split">
+  <div class="contact-info">
+    <h3>Brauereigasthof<br>Erl-Bräu</h3>
+    <div class="contact-row">
+      <i class="ph-thin ph-map-pin"></i>
+      <div><strong>Adresse</strong>Stadtplatz 17<br>94333 Geiselhöring</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-phone"></i>
+      <div><strong>Telefon</strong>09423-902087</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-envelope-simple"></i>
+      <div><strong>E-Mail</strong>brauereigasthof-erl@t-online.de</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-clock"></i>
+      <div><strong>Öffnungszeiten</strong>Di – Fr: 17:00 – 23:00 Uhr<br>So & Feiertage: 11:00 – 14:00<br>Mo & Sa: Ruhetag / auf Anfrage</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-car"></i>
+      <div><strong>Anfahrt</strong>A92 Ausfahrt Dingolfing<br>Parkplätze hinter dem Haus</div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3>Anfrage senden</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Vorname</label><input type="text" placeholder="Max"></div>
+      <div class="form-group"><label>Nachname</label><input type="text" placeholder="Mustermann"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>E-Mail</label><input type="email" placeholder="ihre@email.de"></div>
+      <div class="form-group"><label>Telefon</label><input type="tel" placeholder="0000-000000"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Datum</label><input type="date"></div>
+      <div class="form-group"><label>Art der Anfrage</label><select><option>Tischreservierung</option><option>Zimmeranfrage</option><option>Veranstaltung</option><option>Tagung</option></select></div>
+    </div>
+    <div class="form-group" style="margin-bottom:1rem;"><label>Nachricht</label><textarea placeholder="Ihre Nachricht..."></textarea></div>
+    <button class="btn-green">Anfrage senden</button>
+  </div>
+</div>
+
+<!-- ══════ 11. SLOW FOOD ══════ -->
+<div class="comp-section" style="padding:3rem 4rem 0;">
+  <div class="comp-label">11 Slow Food</div>
+  <div class="comp-title">Philosophie-Banner mit Checkliste</div>
+  <div class="comp-desc">Restaurant-Seite — Slow-Food-Grundsätze mit Illustration</div>
+</div>
+<div class="slowfood-banner">
+  <div class="slowfood-img"></div>
+  <div class="slowfood-text">
+    <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);margin-bottom:1rem;">Slow Food Mitglied</div>
+    <h3>Ehrliche Küche ohne Kompromisse</h3>
+    <p>Der Brauereigasthof orientiert sich an der Organisation Slow Food Deutschland. Unsere Grundsätze:</p>
+    <ul class="slowfood-list">
+      <li><i class="ph-thin ph-check-circle"></i> Frische und saisonale Grundprodukte aus der Region</li>
+      <li><i class="ph-thin ph-check-circle"></i> Keine Aromastoffe und Geschmacksverstärker</li>
+      <li><i class="ph-thin ph-check-circle"></i> Auch seltene, fast vergessene Gerichte</li>
+      <li><i class="ph-thin ph-check-circle"></i> Sinnlicher Genuss statt Massengeschmack</li>
+    </ul>
+    <a href="#" class="btn-green" style="margin-top:0.5rem;">Mehr über unsere Küche →</a>
+  </div>
+</div>
+
+<!-- ══════ 12. KAPAZITÄTEN ══════ -->
+<div class="comp-section" style="padding:3rem 4rem 0;">
+  <div class="comp-label">12 Festsaal-Kapazitäten</div>
+  <div class="comp-title">Kennzahlen-Leiste (Geiselhöringer Hof)</div>
+  <div class="comp-desc">Geiselhöringer Hof — Kapazitäten mit Icons auf dunklem Hintergrund</div>
+</div>
+<div class="kapazitaet-block">
+  <div class="kap-item">
+    <i class="ph-thin ph-users"></i>
+    <div class="kap-num">450</div>
+    <div class="kap-label">Ohne Tanzfläche</div>
+  </div>
+  <div class="kap-item">
+    <i class="ph-thin ph-music-notes"></i>
+    <div class="kap-num">280</div>
+    <div class="kap-label">Mit Tanzfläche</div>
+  </div>
+  <div class="kap-item">
+    <i class="ph-thin ph-microphone-stage"></i>
+    <div class="kap-num">1</div>
+    <div class="kap-label">Professionelle Bühne</div>
+  </div>
+  <div class="kap-item">
+    <i class="ph-thin ph-stairs"></i>
+    <div class="kap-num">1</div>
+    <div class="kap-label">Galerie / Empore</div>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;margin-top:3rem;">
+  Content-Komponenten — Erl-Bräu Design System — Stand 2025
+</div>
+
+</body>
+</html>

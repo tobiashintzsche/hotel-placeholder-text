@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero-Varianten — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.comp { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.comp-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem; }
+.comp-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.comp-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 0.3rem; font-weight: 700; }
+.comp-info { font-family: 'EB Garamond', serif; font-size: 0.88rem; color: #999; margin-bottom: 2rem; }
+
+.btn-green { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.8rem; background: var(--green); color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+.btn-green:hover { background: var(--green-light); }
+.btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: var(--gold); color: var(--text-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+.btn-outline-w { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: transparent; color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; text-decoration: none; }
+
+/* ══════════════════════════════════════════════════ */
+/* VARIANTE A — Fullwidth Cinematic mit Breadcrumb   */
+/* ══════════════════════════════════════════════════ */
+.hero-a {
+  position: relative; height: 520px; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 4rem;
+}
+.hero-a-bg {
+  position: absolute; inset: 0;
+  background: url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1400%2C800&ssl=1') center/cover no-repeat;
+}
+.hero-a-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(1,45,20,0.85) 0%, rgba(1,45,20,0.4) 40%, rgba(0,0,0,0.15) 100%);
+}
+.hero-a-content { position: relative; z-index: 2; max-width: 680px; }
+.hero-a .breadcrumb {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-a .breadcrumb span { opacity: 0.5; }
+.hero-a h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 900; line-height: 1.05; color: var(--white); margin-bottom: 1rem;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.3);
+}
+.hero-a p {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.1rem;
+  color: rgba(255,255,255,0.8); max-width: 500px; line-height: 1.7; margin-bottom: 2rem;
+}
+.hero-a .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-a .hero-meta {
+  position: absolute; right: 4rem; bottom: 4rem; z-index: 2;
+  display: flex; gap: 2.5rem;
+}
+.hero-meta-item { text-align: center; }
+.hero-meta-item .num {
+  font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold);
+  display: block; line-height: 1;
+}
+.hero-meta-item .label {
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-top: 0.3rem; display: block;
+}
+
+/* ══════════════════════════════════════════════════ */
+/* VARIANTE B — Split mit Bild rechts + Info-Box     */
+/* ══════════════════════════════════════════════════ */
+.hero-b { display: grid; grid-template-columns: 1fr 1.1fr; min-height: 520px; }
+.hero-b-text {
+  padding: 4rem; background: var(--cream);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hero-b-text .breadcrumb {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-b-text .breadcrumb span { opacity: 0.4; }
+.hero-b-text h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900; line-height: 1.1; color: var(--green-dark); margin-bottom: 1.2rem;
+}
+.hero-b-text p {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.8;
+  color: #3a2e1e; max-width: 460px; margin-bottom: 2rem;
+}
+.hero-b-text .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-b-img { position: relative; overflow: hidden; }
+.hero-b-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-b-infobox {
+  position: absolute; bottom: 0; right: 0;
+  background: var(--green-dark); padding: 1.8rem 2rem; max-width: 300px;
+}
+.hero-b-infobox .label {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 0.6rem;
+}
+.hero-b-infobox table { width: 100%; border-collapse: collapse; }
+.hero-b-infobox td {
+  padding: 0.45rem 0; font-size: 0.82rem; color: var(--cream);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.hero-b-infobox td:first-child { color: var(--gold-light); font-weight: 700; width: 40%; }
+
+/* ══════════════════════════════════════════════════ */
+/* VARIANTE C — Kompakt mit Overlay-Karte            */
+/* ══════════════════════════════════════════════════ */
+.hero-c {
+  position: relative; height: 440px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-c-bg {
+  position: absolute; inset: 0;
+  background: url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C700&ssl=1') center/cover no-repeat;
+}
+.hero-c-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(1,45,20,0.65);
+}
+.hero-c-card {
+  position: relative; z-index: 2;
+  background: var(--white); max-width: 620px; width: 90%;
+  padding: 3rem 3.5rem; text-align: center;
+  border-top: 4px solid var(--gold);
+}
+.hero-c-card .breadcrumb {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.hero-c-card h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 900; line-height: 1.1; color: var(--green-dark); margin-bottom: 1rem;
+}
+.hero-c-card p {
+  font-family: 'EB Garamond', serif; font-size: 1.02rem; line-height: 1.7;
+  color: #5a4e3e; margin-bottom: 1.8rem; max-width: 440px; margin-left: auto; margin-right: auto;
+}
+.hero-c-card .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-c-card .divider-line {
+  width: 50px; height: 2px; background: var(--gold); margin: 0 auto 1.2rem;
+}
+.hero-c-corners {
+  position: absolute; z-index: 2; pointer-events: none;
+}
+.hero-c .corner-tl { top: 2rem; left: 2rem; width: 30px; height: 30px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); position: absolute; }
+.hero-c .corner-tr { top: 2rem; right: 2rem; width: 30px; height: 30px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); position: absolute; }
+.hero-c .corner-bl { bottom: 2rem; left: 2rem; width: 30px; height: 30px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); position: absolute; }
+.hero-c .corner-br { bottom: 2rem; right: 2rem; width: 30px; height: 30px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); position: absolute; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-b { grid-template-columns: 1fr; }
+  .hero-a .hero-meta { display: none; }
+  .hero-a, .hero-c { height: 400px; }
+  .hero-a, .hero-b-text { padding: 2rem; }
+  .hero-c-card { padding: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Hero-Varianten <span>Unterseiten</span></h1>
+  <p>3 Teaser-Optionen für alle Seiten nach der Split-Hero-Landingpage</p>
+</div>
+
+<!-- ══════ VARIANTE A ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante A</div>
+  <div class="comp-name">Fullwidth Cinematic</div>
+  <div class="comp-info">Großes Hintergrundbild mit Bottom-Gradient, Breadcrumb, Headline, Subtext und Kennzahlen rechts unten. Am dramatischsten — ideal für Restaurant, Hochzeiten, Geiselhöringer Hof Startseite.</div>
+</div>
+
+<!-- A: Restaurant -->
+<div class="hero-a">
+  <div class="hero-a-bg"></div>
+  <div class="hero-a-content">
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Restaurant</div>
+    <h1>Bayerische Schmankerl<br>& Slow Food</h1>
+    <p>Ehrliche Küche ohne Zusatzstoffe — frische, saisonale Grundprodukte aus der Region, orientiert an Slow Food Deutschland.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Speisekarte ansehen →</a>
+      <a href="#" class="btn-outline-w">Tisch reservieren</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="num">Slow</span><span class="label">Food Mitglied</span></div>
+    <div class="hero-meta-item"><span class="num">3</span><span class="label">Gasträume</span></div>
+    <div class="hero-meta-item"><span class="num">1871</span><span class="label">Brautradition</span></div>
+  </div>
+</div>
+
+<div style="height:2rem;"></div>
+
+<!-- A: Hochzeiten -->
+<div class="hero-a" style="height:520px;">
+  <div class="hero-a-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/festerl.jpg?resize=1400%2C700&ssl=1');"></div>
+  <div class="hero-a-content">
+    <div class="breadcrumb">Geiselhöringer Hof <span>›</span> Hochzeiten</div>
+    <h1>Hochzeiten im<br>Geiselhöringer Hof</h1>
+    <p>Unvergessliche Momente in historischem Ambiente — für bis zu 450 Gäste mit professioneller Bewirtung durch Familie Erl.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gold">Hochzeit anfragen →</a>
+      <a href="#" class="btn-outline-w">Galerie ansehen</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="num">450</span><span class="label">Personen max.</span></div>
+    <div class="hero-meta-item"><span class="num">1925</span><span class="label">Erbaut</span></div>
+  </div>
+</div>
+
+<!-- ══════ VARIANTE B ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante B</div>
+  <div class="comp-name">Split Text / Bild mit Info-Box</div>
+  <div class="comp-info">Text links auf Cream, großes Bild rechts mit eingebetteter Info-Box (z.B. Öffnungszeiten). Ruhiger und informativer — ideal für Hotel, Tagungen, Über-uns.</div>
+</div>
+
+<!-- B: Hotel -->
+<div class="hero-b">
+  <div class="hero-b-text">
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Hotel</div>
+    <h1>Hotel &<br>Zimmer</h1>
+    <p>Übernachten im historischen Brauereigasthof — warme Farben, Holz und Charakter. Seit über 80 Jahren in Familienbesitz. Sie schlafen buchstäblich Geschichte.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-green">Zimmer anfragen →</a>
+      <a href="#" class="btn-green" style="background:transparent;border:2px solid var(--green);color:var(--green);">Preise & Ausstattung</a>
+    </div>
+  </div>
+  <div class="hero-b-img">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=800%2C600&ssl=1" alt="Hotel">
+    <div class="hero-b-infobox">
+      <div class="label">Zimmerpreise ab</div>
+      <table>
+        <tr><td>Einzelzimmer</td><td>ab 59 €</td></tr>
+        <tr><td>Doppelzimmer</td><td>ab 89 €</td></tr>
+        <tr><td>Erlkönig-Suite</td><td>ab 119 €</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div style="height:2rem;"></div>
+
+<!-- B: Tagungen -->
+<div class="hero-b">
+  <div class="hero-b-text">
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Tagungen</div>
+    <h1>Tagungen &<br>Seminare</h1>
+    <p>Zwei Tagungsräume mit einzigartigem historischen Ambiente und moderner Präsentationstechnik — dazu Catering mit bayerischen Schmankerln.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-green">Tagung anfragen →</a>
+    </div>
+  </div>
+  <div class="hero-b-img">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=800%2C600&ssl=1" alt="Tagungen">
+    <div class="hero-b-infobox">
+      <div class="label">Tagungsräume</div>
+      <table>
+        <tr><td>Raum I</td><td>bis 14 Pers.</td></tr>
+        <tr><td>Raum II</td><td>bis 25 Pers.</td></tr>
+        <tr><td>Technik</td><td>Beamer, WLAN</td></tr>
+        <tr><td>Catering</td><td>inkl. möglich</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ VARIANTE C ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante C</div>
+  <div class="comp-name">Kompakt mit Overlay-Karte</div>
+  <div class="comp-info">Reduzierter Hero mit zentrierter weißer Karte über dem Hintergrundbild. Gold-Akzente als Ecken und Top-Border. Elegant und fokussiert — ideal für Geschichte, Kontakt, Onlineshop, Veranstaltungen.</div>
+</div>
+
+<!-- C: Geschichte -->
+<div class="hero-c">
+  <div class="hero-c-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/Brauerei_1904.jpg?fit=1400%2C700&ssl=1');"></div>
+  <div class="corner-tl"></div>
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+  <div class="corner-br"></div>
+  <div class="hero-c-card">
+    <div class="breadcrumb">Brauereigasthof › Geschichte</div>
+    <div class="divider-line"></div>
+    <h1>Seit 1583 in<br>Geiselhöring</h1>
+    <p>Die Geschichte der Familie Erl — vom Hufschmied Valentin über die Brauereigründung 1871 bis zur 6. Generation heute.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-green">Zur Familienchronik →</a>
+    </div>
+  </div>
+</div>
+
+<div style="height:2rem;"></div>
+
+<!-- C: Kontakt -->
+<div class="hero-c">
+  <div class="hero-c-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1400%2C700&ssl=1');"></div>
+  <div class="corner-tl"></div>
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+  <div class="corner-br"></div>
+  <div class="hero-c-card">
+    <div class="breadcrumb">Kontakt & Reservierung</div>
+    <div class="divider-line"></div>
+    <h1>Wir freuen uns<br>auf Sie</h1>
+    <p>Reservieren Sie Ihren Tisch, fragen Sie ein Zimmer an oder planen Sie Ihre Veranstaltung — Familie Erl berät Sie persönlich.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-green">Anfrage senden →</a>
+      <a href="#" class="btn-green" style="background:transparent;border:2px solid var(--green);color:var(--green);">09423-902087</a>
+    </div>
+  </div>
+</div>
+
+<div style="height:2rem;"></div>
+
+<!-- C: Onlineshop -->
+<div class="hero-c" style="height:400px;">
+  <div class="hero-c-bg" style="background-image:url('https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/7_Doppelsieg.jpg?fit=1400%2C700&ssl=1');"></div>
+  <div class="corner-tl"></div>
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+  <div class="corner-br"></div>
+  <div class="hero-c-card">
+    <div class="breadcrumb">Onlineshop</div>
+    <div class="divider-line"></div>
+    <h1>Erlkönig-Biere,<br>Soßen & Gutscheine</h1>
+    <p>Unsere preisgekrönten Biere, hausgemachte Soßen nach Christopher Erls Rezepturen und Restaurantgutscheine — direkt zu Ihnen nach Hause.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-green">Zum Shop →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ ÜBERSICHT ══════ -->
+<div class="comp" style="background:var(--cream);">
+  <div class="comp-tag">Einsatzempfehlung</div>
+  <div class="comp-name">Welche Variante für welche Seite?</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:1.5rem;">
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">A — Cinematic</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;">
+        <strong style="color:var(--green-dark);">Verwenden für:</strong><br>
+        • Restaurant & Speisen<br>
+        • Hochzeiten<br>
+        • Geiselhöringer Hof Start<br>
+        • Konzerte<br><br>
+        <strong style="color:var(--green-dark);">Stärke:</strong> Dramatisch, emotional, immersiv. Die Kennzahlen rechts geben sofort Kontext.
+      </div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">B — Split Info</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;">
+        <strong style="color:var(--green-dark);">Verwenden für:</strong><br>
+        • Hotel & Zimmer<br>
+        • Tagungen & Seminare<br>
+        • Geburtstage<br>
+        • Über uns / Willkommen<br><br>
+        <strong style="color:var(--green-dark);">Stärke:</strong> Informativer, die Infobox liefert sofort Fakten (Preise, Kapazitäten).
+      </div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);">
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--green-dark);margin-bottom:0.8rem;font-weight:700;">C — Overlay-Karte</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;">
+        <strong style="color:var(--green-dark);">Verwenden für:</strong><br>
+        • Geschichte<br>
+        • Kontakt & Reservierung<br>
+        • Onlineshop<br>
+        • Veranstaltungen<br>
+        • Galerie<br><br>
+        <strong style="color:var(--green-dark);">Stärke:</strong> Elegant, kompakt, fokussiert auf die Kernaussage. Die Gold-Ecken geben Rahmung.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Hero-Varianten — Erl-Bräu Design System — Stand 2025
+</div>
+
+</body>
+</html>

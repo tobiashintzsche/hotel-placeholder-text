@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayloadCMS Blocks — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+  --blue: #1a6fb5; --purple: #7c3aed; --orange: #c2650a;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+/* Legend */
+.legend { display: flex; gap: 2rem; padding: 1.5rem 4rem; background: var(--cream); border-bottom: 1px solid var(--cream-dark); flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; }
+.badge { padding: 0.2rem 0.6rem; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); }
+.badge-block { background: var(--green); }
+.badge-collection { background: var(--blue); }
+.badge-global { background: var(--purple); }
+
+/* Section */
+.section { padding: 2.5rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.section-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+.section-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; }
+
+/* Card Grid */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.card { border: 1px solid var(--cream-dark); background: var(--white); overflow: hidden; }
+.card-head { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--cream-dark); background: var(--cream); }
+.card-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--green-dark); font-weight: 700; }
+.card-slug { font-size: 0.6rem; font-family: monospace; color: #999; margin-top: 0.15rem; }
+.card-body { padding: 1rem 1.2rem; }
+.field { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.04); font-size: 0.72rem; }
+.field:last-child { border-bottom: none; }
+.field-name { font-weight: 700; color: var(--text-dark); min-width: 100px; font-family: monospace; font-size: 0.68rem; }
+.field-type { color: var(--green); font-size: 0.62rem; font-family: monospace; background: rgba(2,107,48,0.08); padding: 0.1rem 0.4rem; white-space: nowrap; }
+.field-desc { color: #999; font-size: 0.65rem; }
+.field-array { color: var(--orange); }
+.field-rel { color: var(--purple); }
+
+@media (max-width: 1100px) { .card-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .card-grid { grid-template-columns: 1fr; } .section { padding: 2rem 1.5rem; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>PayloadCMS <span>Block-Übersicht</span></h1>
+  <p>Alle 35 Komponenten mit Feldtypen für die CMS-Integration</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="badge badge-block">Block</span> In Seiten-Layouts einsetzbar (20)</div>
+  <div class="legend-item"><span class="badge badge-collection">Collection</span> Eigenständige, wiederverwendbare Inhalte (8)</div>
+  <div class="legend-item"><span class="badge badge-global">Global</span> Einmalig, seitenweit gültig (7)</div>
+</div>
+
+<!-- ══════ NAVIGATION & HEADER ══════ -->
+<div class="section">
+  <div class="section-tag">Navigation & Heroes</div>
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Navigation</div><div class="card-slug">global: navigation</div></div><span class="badge badge-global">Global</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">logo</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">gasthofLinks</span><span class="field-type field-array">array</span><span class="field-desc">{label, url, children[]}</span></div>
+        <div class="field"><span class="field-name">hofLinks</span><span class="field-type field-array">array</span><span class="field-desc">{label, url, children[]}</span></div>
+        <div class="field"><span class="field-name">ctaLabel</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">ctaUrl</span><span class="field-type">text</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Hero Split (Landing)</div><div class="card-slug">block: heroSplit</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">leftTag</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">leftTitle</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">leftSubtitle</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">leftImage</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">leftCta</span><span class="field-type">group</span><span class="field-desc">{label, url}</span></div>
+        <div class="field"><span class="field-name">right*</span><span class="field-type">…</span><span class="field-desc">gleiche Felder</span></div>
+        <div class="field"><span class="field-name">badgeMain</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">badgeSub</span><span class="field-type">text</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Hero Cinematic (A)</div><div class="card-slug">block: heroCinematic</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">breadcrumb</span><span class="field-type field-array">array</span><span class="field-desc">{label, url}</span></div>
+        <div class="field"><span class="field-name">title</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">subtitle</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">ctas</span><span class="field-type field-array">array</span><span class="field-desc">{label, url, style}</span></div>
+        <div class="field"><span class="field-name">stats</span><span class="field-type field-array">array</span><span class="field-desc">{value, label}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Hero Split Info (B)</div><div class="card-slug">block: heroSplitInfo</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">breadcrumb</span><span class="field-type field-array">array</span></div>
+        <div class="field"><span class="field-name">title</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">subtitle</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">ctas</span><span class="field-type field-array">array</span></div>
+        <div class="field"><span class="field-name">infoboxLabel</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">infoboxRows</span><span class="field-type field-array">array</span><span class="field-desc">{key, value}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Hero Compact (C)</div><div class="card-slug">block: heroCompact</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">breadcrumb</span><span class="field-type field-array">array</span></div>
+        <div class="field"><span class="field-name">title</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">subtitle</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">ctas</span><span class="field-type field-array">array</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Intro-Band</div><div class="card-slug">block: introBand</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">quote</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">subtitle</span><span class="field-type">text</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ CONTENT BLÖCKE ══════ -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-tag">Content-Blöcke</div>
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Willkommen (Drop-Cap)</div><div class="card-slug">block: welcome</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">sectionLabel</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">body</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">signature</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">mainImage</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">thumbnails</span><span class="field-type field-array">array</span><span class="field-desc">[upload]</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Speisekarte</div><div class="card-slug">collection: menuCategories</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">name</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">icon</span><span class="field-type">select</span><span class="field-desc">ph-icons</span></div>
+        <div class="field"><span class="field-name">items</span><span class="field-type field-array">array</span><span class="field-desc">{name, desc, price, allergens}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Wochenkarte</div><div class="card-slug">collection: weeklyMenu</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">calendarWeek</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">dateRange</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">dishes</span><span class="field-type field-array">array</span><span class="field-desc">{day, name, desc, price}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Zimmer-Karten</div><div class="card-slug">collection: rooms</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">type</span><span class="field-type">select</span><span class="field-desc">standard | komfort | premium</span></div>
+        <div class="field"><span class="field-name">name</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">features</span><span class="field-type field-array">array</span><span class="field-desc">{icon, label}</span></div>
+        <div class="field"><span class="field-name">priceFrom</span><span class="field-type">number</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Drei-Säulen / USPs</div><div class="card-slug">block: pillars</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">items</span><span class="field-type field-array">array</span><span class="field-desc">{icon, title, desc, ctaLabel, ctaUrl} max:3</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">News / Blog</div><div class="card-slug">collection: posts</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">excerpt</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">body</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">publishedAt</span><span class="field-type">date</span></div>
+        <div class="field"><span class="field-name">category</span><span class="field-type field-rel">relationship</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Bier-Showcase</div><div class="card-slug">collection: beers</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">name</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">award</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">imageFront</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">imageBack</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">abv</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">style</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">sortOrder</span><span class="field-type">number</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Masonry-Galerie</div><div class="card-slug">block: gallery</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">images</span><span class="field-type field-array">array</span><span class="field-desc">{image, label, size: normal|tall|wide}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Video-Embed</div><div class="card-slug">block: videoEmbed</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">sectionLabel</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">videoUrl</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">thumbnail</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">cta</span><span class="field-type">group</span><span class="field-desc">{label, url}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Events-Timeline</div><div class="card-slug">collection: events</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">date</span><span class="field-type">date</span></div>
+        <div class="field"><span class="field-name">location</span><span class="field-type">select</span><span class="field-desc">gasthof | hof</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Kontakt-Split</div><div class="card-slug">block: contactSplit</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">address</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">phone</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">email</span><span class="field-type">email</span></div>
+        <div class="field"><span class="field-name">formFields</span><span class="field-type field-array">array</span><span class="field-desc">{name, type, required}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Slow Food Banner</div><div class="card-slug">block: featureBanner</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">sectionLabel</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">checklist</span><span class="field-type field-array">array</span><span class="field-desc">{text}</span></div>
+        <div class="field"><span class="field-name">cta</span><span class="field-type">group</span><span class="field-desc">{label, url}</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ GASTHOF-SPEZIFISCH ══════ -->
+<div class="section">
+  <div class="section-tag">Gasthof-spezifisch</div>
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Biergarten Feature</div><div class="card-slug">block: featureBlock</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">sectionLabel</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">seasonTag</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">chips</span><span class="field-type field-array">array</span><span class="field-desc">{icon, label}</span></div>
+        <div class="field"><span class="field-name">cta</span><span class="field-type">group</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Gasträume</div><div class="card-slug">collection: diningRooms</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">tag</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">name</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">capacity</span><span class="field-type">number</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Gästestimmen</div><div class="card-slug">collection: testimonials</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">text</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">author</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">source</span><span class="field-type">select</span><span class="field-desc">google | tripadvisor | booking</span></div>
+        <div class="field"><span class="field-name">rating</span><span class="field-type">number</span><span class="field-desc">1–5</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Team / Familie</div><div class="card-slug">block: teamBlock</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">members</span><span class="field-type field-array">array</span><span class="field-desc">{name, role, icon}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Saisonale Highlights</div><div class="card-slug">collection: seasons</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">name</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">timeRange</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">icon</span><span class="field-type">select</span></div>
+        <div class="field"><span class="field-name">isActive</span><span class="field-type">checkbox</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Getränkekarte</div><div class="card-slug">collection: drinks</div></div><span class="badge badge-collection">Collection</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">category</span><span class="field-type">select</span><span class="field-desc">fass | flasche | wein | soft | heiss</span></div>
+        <div class="field"><span class="field-name">name</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">info</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">prices</span><span class="field-type field-array">array</span><span class="field-desc">{size, price}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Sticky CTA</div><div class="card-slug">global: stickyCta</div></div><span class="badge badge-global">Global</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">subtitle</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">phone</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">ctaLabel</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">ctaUrl</span><span class="field-type">text</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Anfahrt</div><div class="card-slug">block: directions</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">rows</span><span class="field-type field-array">array</span><span class="field-desc">{icon, label, text}</span></div>
+        <div class="field"><span class="field-name">mapEmbed</span><span class="field-type">textarea</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">360° Tour</div><div class="card-slug">block: tourTeaser</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">subtitle</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">image</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">tourUrl</span><span class="field-type">text</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Gutschein-Banner</div><div class="card-slug">block: giftCard</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">description</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">amount</span><span class="field-type">number</span></div>
+        <div class="field"><span class="field-name">cta</span><span class="field-type">group</span><span class="field-desc">{label, url}</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ GLOBALS & FOOTER ══════ -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-tag">Globals & Footer</div>
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Öffnungszeiten</div><div class="card-slug">global: openingHours</div></div><span class="badge badge-global">Global</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">rows</span><span class="field-type field-array">array</span><span class="field-desc">{day, time}</span></div>
+        <div class="field"><span class="field-name">note</span><span class="field-type">textarea</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Highlights-Leiste</div><div class="card-slug">block: highlights</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">items</span><span class="field-type field-array">array</span><span class="field-desc">{value, label} max:4</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Kapazitäten-Leiste</div><div class="card-slug">block: statsBar</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">items</span><span class="field-type field-array">array</span><span class="field-desc">{icon, value, label} max:4</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">SEO-Block</div><div class="card-slug">block: seoBlock</div></div><span class="badge badge-block">Block</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">title</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">text</span><span class="field-type">richText</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Footer</div><div class="card-slug">global: footer</div></div><span class="badge badge-global">Global</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">variant</span><span class="field-type">select</span><span class="field-desc">klassisch | kompakt | premium</span></div>
+        <div class="field"><span class="field-name">gasthofLinks</span><span class="field-type field-array">array</span></div>
+        <div class="field"><span class="field-name">hofLinks</span><span class="field-type field-array">array</span></div>
+        <div class="field"><span class="field-name">socialLinks</span><span class="field-type field-array">array</span><span class="field-desc">{platform, url}</span></div>
+        <div class="field"><span class="field-name">motto</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">ctaBand</span><span class="field-type">group</span><span class="field-desc">{title, subtitle, phone, cta}</span></div>
+        <div class="field"><span class="field-name">newsletter</span><span class="field-type">group</span><span class="field-desc">{title, subtitle}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">SEO / Meta</div><div class="card-slug">global: seo</div></div><span class="badge badge-global">Global</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">siteName</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">defaultDescription</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">ogImage</span><span class="field-type">upload</span></div>
+        <div class="field"><span class="field-name">favicon</span><span class="field-type">upload</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Kontaktdaten</div><div class="card-slug">global: contact</div></div><span class="badge badge-global">Global</span></div>
+      <div class="card-body">
+        <div class="field"><span class="field-name">address</span><span class="field-type">textarea</span></div>
+        <div class="field"><span class="field-name">phone</span><span class="field-type">text</span></div>
+        <div class="field"><span class="field-name">email</span><span class="field-type">email</span></div>
+        <div class="field"><span class="field-name">directions</span><span class="field-type">richText</span></div>
+        <div class="field"><span class="field-name">parkingInfo</span><span class="field-type">text</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  PayloadCMS Block-Übersicht — 35 Komponenten · 20 Blocks · 8 Collections · 7 Globals — Erl-Bräu Design System 2025
+</div>
+
+</body>
+</html>

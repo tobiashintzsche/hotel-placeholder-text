@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phosphor Icons — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+/* Header */
+.header {
+  background: var(--green-dark); border-bottom: 3px solid var(--gold);
+  padding: 2.5rem 4rem; color: var(--cream);
+}
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--white); margin-bottom: 0.4rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.65); }
+
+/* Section */
+.section { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.section-label {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.section h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green-dark); margin-bottom: 0.5rem; font-weight: 700; }
+.section .desc { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: #5a4e3e; margin-bottom: 2rem; line-height: 1.6; }
+
+/* Dark section */
+.section.dark { background: var(--green-dark); color: var(--cream); }
+.section.dark .section-label { color: var(--gold-light); }
+.section.dark .section-label::after { background: var(--gold); opacity: 0.3; }
+.section.dark h2 { color: var(--white); }
+.section.dark .desc { color: rgba(255,255,255,0.6); }
+
+/* Icon Grid */
+.icon-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+}
+.icon-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2rem 0.5rem; border: 1px solid var(--cream-dark);
+  text-align: center; gap: 0.6rem; transition: background 0.2s;
+}
+.icon-cell:hover { background: var(--cream); }
+.icon-cell i { font-size: 1.8rem; color: var(--green-dark); }
+.icon-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dark); }
+.icon-class { font-size: 0.58rem; color: #aaa; font-family: monospace; margin-top: -0.2rem; }
+
+/* Dark Icon Grid */
+.icon-grid-dark {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+  background: var(--green-dark);
+}
+.icon-cell-dark {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2rem 0.5rem; border: 1px solid rgba(255,255,255,0.08);
+  text-align: center; gap: 0.6rem; transition: background 0.2s;
+}
+.icon-cell-dark:hover { background: var(--green); }
+.icon-cell-dark i { font-size: 1.8rem; color: var(--gold); }
+.icon-cell-dark .icon-label { color: rgba(255,255,255,0.6); }
+.icon-cell-dark .icon-class { color: rgba(255,255,255,0.3); font-family: monospace; font-size: 0.58rem; margin-top: -0.2rem; }
+
+/* Nav Preview */
+.nav-preview {
+  display: flex; background: var(--white); border: 1px solid var(--cream-dark);
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 1.4rem 0.5rem; gap: 0.5rem;
+  border-right: 1px solid var(--cream-dark); transition: background 0.2s, color 0.2s;
+}
+.nav-item:last-child { border-right: none; }
+.nav-item:hover { background: var(--green); }
+.nav-item:hover i { color: var(--white) !important; }
+.nav-item:hover .nav-label { color: var(--white) !important; }
+.nav-item i { font-size: 1.4rem; color: var(--green-dark); transition: color 0.2s; }
+.nav-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dark); transition: color 0.2s; }
+
+/* Dark Nav */
+.nav-preview-dark {
+  display: flex; background: var(--text-dark);
+}
+.nav-item-dark {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 1.4rem 0.5rem; gap: 0.5rem;
+  border-right: 1px solid rgba(255,255,255,0.06); transition: background 0.2s;
+}
+.nav-item-dark:last-child { border-right: none; }
+.nav-item-dark:hover { background: rgba(255,255,255,0.08); }
+.nav-item-dark:hover i { color: var(--gold-light) !important; }
+.nav-item-dark:hover .nav-label { color: var(--gold-light) !important; }
+.nav-item-dark i { font-size: 1.4rem; color: var(--gold); transition: color 0.2s; }
+.nav-item-dark .nav-label { color: rgba(255,255,255,0.5); transition: color 0.2s; }
+
+/* Weight comparison */
+.weight-row {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+}
+.weight-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.8rem 0.5rem; border: 1px solid var(--cream-dark);
+  text-align: center; gap: 0.5rem;
+}
+.weight-cell i { font-size: 2rem; color: var(--green-dark); }
+.weight-name { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+.weight-active { background: var(--cream); border-color: var(--gold); }
+.weight-active .weight-name { color: var(--gold); }
+
+/* Spec table */
+.spec-grid {
+  display: grid; grid-template-columns: 180px 1fr; gap: 0;
+}
+.spec-key {
+  padding: 0.7rem 1rem; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.08em; color: var(--green-dark);
+  border-bottom: 1px solid var(--cream-dark); background: var(--cream);
+}
+.spec-val {
+  padding: 0.7rem 1rem; font-size: 0.82rem; color: #5a4e3e;
+  border-bottom: 1px solid var(--cream-dark);
+  font-family: 'EB Garamond', serif; line-height: 1.6;
+}
+.spec-val code {
+  background: var(--cream); padding: 0.1rem 0.4rem; font-size: 0.72rem;
+  font-family: monospace; color: var(--green);
+}
+
+@media (max-width: 900px) {
+  .icon-grid, .icon-grid-dark { grid-template-columns: repeat(3, 1fr); }
+  .weight-row { grid-template-columns: repeat(3, 1fr); }
+  .nav-preview, .nav-preview-dark { flex-wrap: wrap; }
+  .section { padding: 2rem 1.5rem; }
+  .header { padding: 2rem 1.5rem; }
+  .spec-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Phosphor Icons <span>Thin</span></h1>
+  <p>Offizielle Icon-Bibliothek des Erl-Bräu & Geiselhöringer Hof Design Systems</p>
+</div>
+
+<!-- ══════ SPEZIFIKATION ══════ -->
+<div class="section">
+  <div class="section-label">Spezifikation</div>
+  <h2>Warum Phosphor Thin?</h2>
+  <p class="desc">Die feine 1px-Strichstärke von Phosphor Thin harmoniert perfekt mit unseren Serif-Fonts Playfair Display und EB Garamond. Die kalligrafische Anmutung passt zur Slow-Food-Philosophie, zum handwerklichen Braucharakter und zum historischen Ambiente.</p>
+
+  <div class="spec-grid">
+    <div class="spec-key">Bibliothek</div>
+    <div class="spec-val">Phosphor Icons — <code>@phosphor-icons/web</code></div>
+    <div class="spec-key">Gewicht</div>
+    <div class="spec-val"><strong>Thin</strong> (1px Strichstärke) — Klasse: <code>ph-thin</code></div>
+    <div class="spec-key">Farbe Cream</div>
+    <div class="spec-val">Green Dark <code>#014d22</code> — auf hellen Hintergründen</div>
+    <div class="spec-key">Farbe Dunkel</div>
+    <div class="spec-val">Gold <code>#c9a84c</code> — auf dunklen Hintergründen</div>
+    <div class="spec-key">Größe Navigation</div>
+    <div class="spec-val"><code>1.4rem</code> (22.4px) — Icon-Nav-Leiste</div>
+    <div class="spec-key">Größe Content</div>
+    <div class="spec-val"><code>1.8rem</code> (28.8px) — Übersichten und Grids</div>
+    <div class="spec-key">Größe Inline</div>
+    <div class="spec-val"><code>1rem</code> (16px) — neben Text, Listen</div>
+    <div class="spec-key">CDN</div>
+    <div class="spec-val"><code>&lt;script src="https://unpkg.com/@phosphor-icons/web@2.1.1"&gt;&lt;/script&gt;</code></div>
+    <div class="spec-key">Syntax</div>
+    <div class="spec-val"><code>&lt;i class="ph-thin ph-fork-knife"&gt;&lt;/i&gt;</code></div>
+  </div>
+</div>
+
+<!-- ══════ GEWICHTE ══════ -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-label">Gewichte</div>
+  <h2>Phosphor bietet 6 Gewichtsstufen — wir verwenden Thin</h2>
+
+  <div class="weight-row">
+    <div class="weight-cell weight-active">
+      <i class="ph-thin ph-fork-knife" style="font-size:2rem;color:var(--green-dark);"></i>
+      <span class="weight-name">Thin ✓</span>
+    </div>
+    <div class="weight-cell">
+      <i class="ph-light ph-fork-knife" style="font-size:2rem;color:var(--green-dark);"></i>
+      <span class="weight-name">Light</span>
+    </div>
+    <div class="weight-cell">
+      <i class="ph ph-fork-knife" style="font-size:2rem;color:var(--green-dark);"></i>
+      <span class="weight-name">Regular</span>
+    </div>
+    <div class="weight-cell">
+      <i class="ph-bold ph-fork-knife" style="font-size:2rem;color:var(--green-dark);"></i>
+      <span class="weight-name">Bold</span>
+    </div>
+    <div class="weight-cell">
+      <i class="ph-fill ph-fork-knife" style="font-size:2rem;color:var(--green-dark);"></i>
+      <span class="weight-name">Fill</span>
+    </div>
+    <div class="weight-cell">
+      <i class="ph-duotone ph-fork-knife" style="font-size:2rem;color:var(--green-dark);"></i>
+      <span class="weight-name">Duotone</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PRIMÄRE ICONS ══════ -->
+<div class="section">
+  <div class="section-label">Primäre Icons</div>
+  <h2>Navigation — Brauereigasthof</h2>
+
+  <div class="icon-grid">
+    <div class="icon-cell">
+      <i class="ph-thin ph-fork-knife" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Restaurant</span>
+      <span class="icon-class">ph-fork-knife</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-bed" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Hotel</span>
+      <span class="icon-class">ph-bed</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-presentation-chart" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Tagungen</span>
+      <span class="icon-class">ph-presentation-chart</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-champagne" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Feiern</span>
+      <span class="icon-class">ph-champagne</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-storefront" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Shop</span>
+      <span class="icon-class">ph-storefront</span>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem;">Navigation — Geiselhöringer Hof</h2>
+
+  <div class="icon-grid-dark">
+    <div class="icon-cell-dark">
+      <i class="ph-thin ph-heart" style="font-size:1.8rem;color:var(--gold);"></i>
+      <span class="icon-label">Hochzeiten</span>
+      <span class="icon-class">ph-heart</span>
+    </div>
+    <div class="icon-cell-dark">
+      <i class="ph-thin ph-cake" style="font-size:1.8rem;color:var(--gold);"></i>
+      <span class="icon-label">Geburtstage</span>
+      <span class="icon-class">ph-cake</span>
+    </div>
+    <div class="icon-cell-dark">
+      <i class="ph-thin ph-music-notes" style="font-size:1.8rem;color:var(--gold);"></i>
+      <span class="icon-label">Konzerte</span>
+      <span class="icon-class">ph-music-notes</span>
+    </div>
+    <div class="icon-cell-dark">
+      <i class="ph-thin ph-images" style="font-size:1.8rem;color:var(--gold);"></i>
+      <span class="icon-label">Galerie</span>
+      <span class="icon-class">ph-images</span>
+    </div>
+    <div class="icon-cell-dark">
+      <i class="ph-thin ph-envelope-simple" style="font-size:1.8rem;color:var(--gold);"></i>
+      <span class="icon-label">Anfrage</span>
+      <span class="icon-class">ph-envelope-simple</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ NAVIGATION KONTEXT ══════ -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-label">Im Kontext</div>
+  <h2>Brauereigasthof — Icon-Navigation (Cream)</h2>
+
+  <div style="padding:0.55rem 2rem;background:var(--green);margin-bottom:0;">
+    <span style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-light);">Brauereigasthof Erl-Bräu</span>
+  </div>
+  <div class="nav-preview">
+    <div class="nav-item">
+      <i class="ph-thin ph-fork-knife" style="font-size:1.4rem;color:var(--green-dark);"></i>
+      <span class="nav-label">Restaurant</span>
+    </div>
+    <div class="nav-item">
+      <i class="ph-thin ph-bed" style="font-size:1.4rem;color:var(--green-dark);"></i>
+      <span class="nav-label">Hotel</span>
+    </div>
+    <div class="nav-item">
+      <i class="ph-thin ph-presentation-chart" style="font-size:1.4rem;color:var(--green-dark);"></i>
+      <span class="nav-label">Tagungen</span>
+    </div>
+    <div class="nav-item">
+      <i class="ph-thin ph-champagne" style="font-size:1.4rem;color:var(--green-dark);"></i>
+      <span class="nav-label">Feiern</span>
+    </div>
+    <div class="nav-item">
+      <i class="ph-thin ph-storefront" style="font-size:1.4rem;color:var(--green-dark);"></i>
+      <span class="nav-label">Shop</span>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem;">Geiselhöringer Hof — Icon-Navigation (Dunkel)</h2>
+
+  <div style="padding:0.55rem 2rem;background:var(--text-dark);margin-bottom:0;">
+    <span style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-light);">Geiselhöringer Hof</span>
+  </div>
+  <div class="nav-preview-dark">
+    <div class="nav-item-dark">
+      <i class="ph-thin ph-heart" style="font-size:1.4rem;color:var(--gold);"></i>
+      <span class="nav-label">Hochzeiten</span>
+    </div>
+    <div class="nav-item-dark">
+      <i class="ph-thin ph-cake" style="font-size:1.4rem;color:var(--gold);"></i>
+      <span class="nav-label">Geburtstage</span>
+    </div>
+    <div class="nav-item-dark">
+      <i class="ph-thin ph-music-notes" style="font-size:1.4rem;color:var(--gold);"></i>
+      <span class="nav-label">Konzerte</span>
+    </div>
+    <div class="nav-item-dark">
+      <i class="ph-thin ph-images" style="font-size:1.4rem;color:var(--gold);"></i>
+      <span class="nav-label">Galerie</span>
+    </div>
+    <div class="nav-item-dark">
+      <i class="ph-thin ph-envelope-simple" style="font-size:1.4rem;color:var(--gold);"></i>
+      <span class="nav-label">Anfrage</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ ZUSÄTZLICHE ICONS ══════ -->
+<div class="section">
+  <div class="section-label">Erweitert</div>
+  <h2>Weitere Icons im Einsatz</h2>
+
+  <div class="icon-grid">
+    <div class="icon-cell">
+      <i class="ph-thin ph-phone" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Telefon</span>
+      <span class="icon-class">ph-phone</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-map-pin" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Adresse</span>
+      <span class="icon-class">ph-map-pin</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-clock" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Öffnungszeiten</span>
+      <span class="icon-class">ph-clock</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-instagram-logo" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Instagram</span>
+      <span class="icon-class">ph-instagram-logo</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-arrow-right" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Arrow / CTA</span>
+      <span class="icon-class">ph-arrow-right</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-beer-stein" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Bier</span>
+      <span class="icon-class">ph-beer-stein</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-cooking-pot" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Küche</span>
+      <span class="icon-class">ph-cooking-pot</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-calendar-blank" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Datum</span>
+      <span class="icon-class">ph-calendar-blank</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-users" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Personen</span>
+      <span class="icon-class">ph-users</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-star" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Auszeichnung</span>
+      <span class="icon-class">ph-star</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-wifi-high" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">WLAN</span>
+      <span class="icon-class">ph-wifi-high</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-car" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Parkplatz</span>
+      <span class="icon-class">ph-car</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-microphone-stage" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Bühne</span>
+      <span class="icon-class">ph-microphone-stage</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-scroll" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">Geschichte</span>
+      <span class="icon-class">ph-scroll</span>
+    </div>
+    <div class="icon-cell">
+      <i class="ph-thin ph-cube-transparent" style="font-size:1.8rem;color:var(--green-dark);"></i>
+      <span class="icon-label">360° Tour</span>
+      <span class="icon-class">ph-cube-transparent</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Phosphor Icons Thin — Erl-Bräu Design System — Stand 2025
+</div>
+
+</body>
+</html>

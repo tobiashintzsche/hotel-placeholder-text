@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gasthof-Komponenten — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.comp { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.comp-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem; }
+.comp-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.comp-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 0.3rem; font-weight: 700; }
+.comp-info { font-family: 'EB Garamond', serif; font-size: 0.88rem; color: #999; margin-bottom: 2rem; }
+
+.btn-green { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.6rem; background: var(--green); color: var(--white); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+.btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.6rem; background: var(--gold); color: var(--text-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+
+/* ══════════════════════════════════════ */
+/* 1. BIERGARTEN FEATURE BLOCK           */
+/* ══════════════════════════════════════ */
+.biergarten { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; }
+.biergarten-img { position: relative; overflow: hidden; min-height: 400px; }
+.biergarten-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.biergarten-img .season-tag {
+  position: absolute; top: 1.5rem; left: 1.5rem;
+  background: var(--green); color: var(--gold-light);
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.4rem 0.8rem; display: flex; align-items: center; gap: 0.4rem;
+}
+.biergarten-content { padding: 3.5rem; background: var(--cream); display: flex; flex-direction: column; justify-content: center; }
+.biergarten-content h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--green-dark); margin-bottom: 1rem; line-height: 1.15; }
+.biergarten-content p { font-family: 'EB Garamond', serif; font-size: 1.02rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 1rem; }
+.feature-chips { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+.chip { display: flex; align-items: center; gap: 0.4rem; background: var(--white); border: 1px solid var(--cream-dark); padding: 0.4rem 0.8rem; font-size: 0.68rem; font-weight: 700; color: var(--green-dark); }
+.chip i { font-size: 0.9rem; color: var(--green); }
+
+/* ══════════════════════════════════════ */
+/* 2. WOCHENKARTE / TAGESGERICHTE        */
+/* ══════════════════════════════════════ */
+.wochenkarte { background: var(--green-dark); color: var(--cream); padding: 3rem; }
+.wochenkarte-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+.wochenkarte-header h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); }
+.wochenkarte-header .week { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+.tagesgericht { display: grid; grid-template-columns: 80px 1fr auto; gap: 1rem; align-items: center; padding: 1.2rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.tagesgericht:last-child { border-bottom: none; }
+.tagesgericht-day { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: var(--gold-light); font-weight: 700; }
+.tagesgericht-name { font-family: 'EB Garamond', serif; font-size: 1rem; color: var(--cream); }
+.tagesgericht-desc { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 0.15rem; }
+.tagesgericht-price { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); font-weight: 700; }
+
+/* ══════════════════════════════════════ */
+/* 3. GASTRÄUME ÜBERSICHT                */
+/* ══════════════════════════════════════ */
+.raeume-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.raum-card { position: relative; overflow: hidden; height: 320px; cursor: pointer; }
+.raum-card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.45) saturate(0.8); transition: filter 0.4s, transform 0.4s; }
+.raum-card:hover img { filter: brightness(0.3) saturate(1); transform: scale(1.03); }
+.raum-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; }
+.raum-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.5rem; }
+.raum-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.5rem; }
+.raum-desc { font-family: 'EB Garamond', serif; font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+.raum-capacity { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font-size: 0.68rem; color: var(--gold); font-weight: 700; letter-spacing: 0.08em; }
+.raum-capacity i { font-size: 0.9rem; }
+
+/* ══════════════════════════════════════ */
+/* 4. GÄSTEBEWERTUNGEN / TESTIMONIALS    */
+/* ══════════════════════════════════════ */
+.testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.testimonial { padding: 2.5rem; border-right: 1px solid var(--cream-dark); background: var(--cream); }
+.testimonial:last-child { border-right: none; }
+.testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.15rem; }
+.testimonial-text { font-family: 'EB Garamond', serif; font-size: 1rem; font-style: italic; line-height: 1.7; color: #3a2e1e; margin-bottom: 1.2rem; }
+.testimonial-author { font-size: 0.72rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.05em; }
+.testimonial-source { font-size: 0.62rem; color: #aaa; margin-top: 0.15rem; }
+
+/* ══════════════════════════════════════ */
+/* 5. TEAM / FAMILIE PORTRAIT            */
+/* ══════════════════════════════════════ */
+.team-block { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; }
+.team-photo { position: relative; }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 400px; }
+.team-content { padding: 3.5rem; background: var(--cream-dark); display: flex; flex-direction: column; justify-content: center; }
+.team-content h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green-dark); margin-bottom: 1.2rem; line-height: 1.2; }
+.team-content p { font-family: 'EB Garamond', serif; font-size: 1rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 1rem; }
+.team-members { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+.member { display: flex; align-items: center; gap: 0.8rem; }
+.member-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--green-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.member-avatar i { font-size: 1.2rem; color: var(--gold); }
+.member-name { font-size: 0.78rem; font-weight: 700; color: var(--green-dark); }
+.member-role { font-size: 0.65rem; color: #888; }
+
+/* ══════════════════════════════════════ */
+/* 6. SAISONALE HIGHLIGHTS BANNER        */
+/* ══════════════════════════════════════ */
+.saison-banner { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+.saison-item { padding: 2.5rem 2rem; text-align: center; border-right: 1px solid var(--cream-dark); background: var(--white); transition: background 0.2s; }
+.saison-item:last-child { border-right: none; }
+.saison-item:hover { background: var(--cream); }
+.saison-icon { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.saison-icon i { font-size: 1.5rem; color: var(--green-dark); }
+.saison-time { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.saison-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 0.5rem; }
+.saison-desc { font-family: 'EB Garamond', serif; font-size: 0.88rem; line-height: 1.6; color: #5a4e3e; }
+
+/* ══════════════════════════════════════ */
+/* 7. GETRÄNKEKARTE / BIER VOM FASS      */
+/* ══════════════════════════════════════ */
+.getraenke-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.getraenke-bier { padding: 3rem; background: var(--green-dark); color: var(--cream); }
+.getraenke-bier h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 1.5rem; }
+.bier-row { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.bier-row:last-child { border-bottom: none; }
+.bier-row-name { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: var(--cream); }
+.bier-row-info { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+.bier-row-prices { display: flex; gap: 1.5rem; }
+.bier-row-price { text-align: center; }
+.bier-row-price .size { font-size: 0.58rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; display: block; }
+.bier-row-price .price { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--gold); }
+.getraenke-rest { padding: 3rem; background: var(--cream); }
+.getraenke-rest h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.5rem; }
+.getraenk-row { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px dotted rgba(2,107,48,0.15); font-family: 'EB Garamond', serif; font-size: 0.92rem; }
+.getraenk-row:last-child { border-bottom: none; }
+.getraenk-price { color: var(--green); font-weight: 600; }
+
+/* ══════════════════════════════════════ */
+/* 8. STICKY RESERVIERUNGS-CTA           */
+/* ══════════════════════════════════════ */
+.sticky-cta {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 3rem; background: var(--green-dark);
+  border-top: 2px solid var(--gold); position: relative;
+}
+.sticky-left { display: flex; align-items: center; gap: 1.5rem; }
+.sticky-left i { font-size: 1.4rem; color: var(--gold); }
+.sticky-text { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white); }
+.sticky-sub { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+.sticky-actions { display: flex; gap: 1rem; align-items: center; }
+.sticky-phone { color: var(--gold-light); font-size: 0.82rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+.sticky-phone i { font-size: 1rem; }
+
+/* ══════════════════════════════════════ */
+/* 9. ANFAHRT / MAP BLOCK                */
+/* ══════════════════════════════════════ */
+.anfahrt-block { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; }
+.anfahrt-map { background: var(--cream-dark); min-height: 320px; display: flex; align-items: center; justify-content: center; position: relative; }
+.anfahrt-map-placeholder { text-align: center; color: #aaa; }
+.anfahrt-map-placeholder i { font-size: 3rem; display: block; margin-bottom: 0.5rem; color: var(--green); opacity: 0.4; }
+.anfahrt-info { padding: 2.5rem; background: var(--white); }
+.anfahrt-info h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.5rem; }
+.anfahrt-row { display: flex; gap: 0.8rem; margin-bottom: 1.2rem; }
+.anfahrt-row i { font-size: 1.1rem; color: var(--green); margin-top: 0.1rem; }
+.anfahrt-row div { font-family: 'EB Garamond', serif; font-size: 0.92rem; line-height: 1.7; color: #3a2e1e; }
+.anfahrt-row strong { font-family: 'Lato', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); display: block; margin-bottom: 0.2rem; }
+
+/* ══════════════════════════════════════ */
+/* 10. 360° TOUR TEASER                  */
+/* ══════════════════════════════════════ */
+.tour-teaser {
+  position: relative; height: 300px; overflow: hidden; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.tour-teaser img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.35); transition: transform 0.5s; }
+.tour-teaser:hover img { transform: scale(1.04); }
+.tour-content { position: relative; z-index: 2; text-align: center; }
+.tour-icon { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; background: rgba(1,77,34,0.5); }
+.tour-icon i { font-size: 2.2rem; color: var(--gold); }
+.tour-content h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); margin-bottom: 0.5rem; }
+.tour-content p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.7); }
+
+/* ══════════════════════════════════════ */
+/* 11. GUTSCHEIN-BANNER                  */
+/* ══════════════════════════════════════ */
+.gutschein-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.gutschein-visual { background: var(--green); padding: 3rem; display: flex; align-items: center; justify-content: center; }
+.gutschein-card-mock {
+  background: var(--cream); padding: 2.5rem; text-align: center; width: 280px;
+  border: 2px solid var(--gold); position: relative;
+}
+.gutschein-card-mock::before { content: '◆'; position: absolute; top: 0.8rem; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 0.7rem; }
+.gutschein-card-mock h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 0.3rem; }
+.gutschein-card-mock .amount { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); font-weight: 900; margin: 0.8rem 0; }
+.gutschein-card-mock .for { font-family: 'EB Garamond', serif; font-size: 0.9rem; color: #5a4e3e; font-style: italic; }
+.gutschein-text { padding: 3rem; background: var(--cream); display: flex; flex-direction: column; justify-content: center; }
+.gutschein-text h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green-dark); margin-bottom: 1rem; }
+.gutschein-text p { font-family: 'EB Garamond', serif; font-size: 1rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 1.5rem; }
+
+@media (max-width: 900px) {
+  .biergarten, .team-block, .getraenke-split, .anfahrt-block, .gutschein-banner { grid-template-columns: 1fr; }
+  .raeume-grid, .testimonials, .saison-banner { grid-template-columns: 1fr; }
+  .comp { padding: 2rem 1.5rem; }
+  .header { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Gasthof-Komponenten <span>Teil 2</span></h1>
+  <p>Erweiterte Content-Blöcke speziell für den Brauereigasthof Erl-Bräu</p>
+</div>
+
+<!-- ══════ 1. BIERGARTEN ══════ -->
+<div class="comp">
+  <div class="comp-tag">01 Biergarten</div>
+  <div class="comp-name">Feature-Block mit Chips</div>
+  <div class="comp-info">Biergarten-Seite — Kastaniengarten, Terrasse, Boccia-Bahn</div>
+</div>
+<div class="biergarten">
+  <div class="biergarten-img">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=800%2C600&ssl=1" alt="Biergarten">
+    <div class="season-tag"><i class="ph-thin ph-sun"></i> Mai – September</div>
+  </div>
+  <div class="biergarten-content">
+    <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);margin-bottom:1.2rem;">Unser Biergarten</div>
+    <h3>Kastaniengarten am Stadtplatz</h3>
+    <p>Im Sommer lädt unser halbschattiger Biergarten mit altem Kastanienbestand und Terrasse zum Stadtplatz ein. Dazu unsere beliebte Boccia-Bahn für gesellige Nachmittage und Abende.</p>
+    <div class="feature-chips">
+      <div class="chip"><i class="ph-thin ph-tree"></i> Alter Kastanienbestand</div>
+      <div class="chip"><i class="ph-thin ph-sun"></i> Halbschattig</div>
+      <div class="chip"><i class="ph-thin ph-football"></i> Boccia-Bahn</div>
+      <div class="chip"><i class="ph-thin ph-buildings"></i> Terrasse zum Stadtplatz</div>
+      <div class="chip"><i class="ph-thin ph-beer-stein"></i> Erlkönig vom Fass</div>
+    </div>
+    <a href="#" class="btn-green">Tisch reservieren →</a>
+  </div>
+</div>
+
+<!-- ══════ 2. WOCHENKARTE ══════ -->
+<div class="comp">
+  <div class="comp-tag">02 Wochenkarte</div>
+  <div class="comp-name">Tagesgerichte mit Wochentag & Preis</div>
+  <div class="comp-info">Restaurant-Seite — wechselnde Wochenkarte, dunkel gestylt</div>
+</div>
+<div class="wochenkarte">
+  <div class="wochenkarte-header">
+    <h3>Wochenkarte</h3>
+    <div class="week">KW 12 · 16. – 21. März 2026</div>
+  </div>
+  <div class="tagesgericht">
+    <div class="tagesgericht-day">Di</div>
+    <div><div class="tagesgericht-name">Kalbsrahm­geschnetzeltes</div><div class="tagesgericht-desc">mit Spätzle und Blattsalat</div></div>
+    <div class="tagesgericht-price">13,90 €</div>
+  </div>
+  <div class="tagesgericht">
+    <div class="tagesgericht-day">Mi</div>
+    <div><div class="tagesgericht-name">Saurer Schweins­braten</div><div class="tagesgericht-desc">mit Kartoffelknödel und Krautsalat</div></div>
+    <div class="tagesgericht-price">12,50 €</div>
+  </div>
+  <div class="tagesgericht">
+    <div class="tagesgericht-day">Do</div>
+    <div><div class="tagesgericht-name">Wiener Schnitzel</div><div class="tagesgericht-desc">vom Kalb, mit Kartoffelsalat</div></div>
+    <div class="tagesgericht-price">15,90 €</div>
+  </div>
+  <div class="tagesgericht">
+    <div class="tagesgericht-day">Fr</div>
+    <div><div class="tagesgericht-name">Gebratener Zander</div><div class="tagesgericht-desc">auf Gemüsebett, Petersilienkartoffeln</div></div>
+    <div class="tagesgericht-price">16,50 €</div>
+  </div>
+  <div class="tagesgericht">
+    <div class="tagesgericht-day">So</div>
+    <div><div class="tagesgericht-name">Krustenbraten</div><div class="tagesgericht-desc">mit Semmelknödel und Dunkelbier-Sauce</div></div>
+    <div class="tagesgericht-price">14,90 €</div>
+  </div>
+</div>
+
+<!-- ══════ 3. GASTRÄUME ══════ -->
+<div class="comp">
+  <div class="comp-tag">03 Gasträume</div>
+  <div class="comp-name">Räume als Overlay-Karten</div>
+  <div class="comp-info">Über-uns-Seite — drei Gasträume mit historischem Parkett</div>
+</div>
+<div class="raeume-grid">
+  <div class="raum-card">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/04/4_ERLebnis-1.jpg?fit=500%2C400&ssl=1" alt="Gastraum 1">
+    <div class="raum-overlay">
+      <div class="raum-tag">Gastraum I</div>
+      <div class="raum-name">Die Gaststube</div>
+      <div class="raum-desc">Der Herzstück des Gasthofs — mit über 100 Jahre altem Buchenholzparkett und bayerischer Gemütlichkeit.</div>
+      <div class="raum-capacity"><i class="ph-thin ph-users"></i> bis 40 Personen</div>
+    </div>
+  </div>
+  <div class="raum-card">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=500%2C400&ssl=1" alt="Gastraum 2">
+    <div class="raum-overlay">
+      <div class="raum-tag">Gastraum II</div>
+      <div class="raum-name">Das Nebenzimmer</div>
+      <div class="raum-desc">Ideal für Familienfeiern und Firmengäste — separat, aber nah am Geschehen.</div>
+      <div class="raum-capacity"><i class="ph-thin ph-users"></i> bis 30 Personen</div>
+    </div>
+  </div>
+  <div class="raum-card">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2020/05/8_Sudhaus.jpg?fit=500%2C400&ssl=1" alt="Gastraum 3">
+    <div class="raum-overlay">
+      <div class="raum-tag">Gastraum III</div>
+      <div class="raum-name">Das Stüberl</div>
+      <div class="raum-desc">Das intimste Zimmer — perfekt für kleine Runden und private Anlässe.</div>
+      <div class="raum-capacity"><i class="ph-thin ph-users"></i> bis 20 Personen</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 4. TESTIMONIALS ══════ -->
+<div class="comp">
+  <div class="comp-tag">04 Gästestimmen</div>
+  <div class="comp-name">Bewertungen mit Sternen</div>
+  <div class="comp-info">Überall einsetzbar — Social Proof von Gästen</div>
+</div>
+<div class="testimonials">
+  <div class="testimonial">
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-text">„Seit Jahren unser Lieblingslokal. Die Schweinshaxn ist die beste weit und breit — und das Erlkönig Hell dazu ein Traum."</div>
+    <div class="testimonial-author">Maria & Hans K.</div>
+    <div class="testimonial-source">Google Reviews</div>
+  </div>
+  <div class="testimonial">
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-text">„Endlich mal ein Wirtshaus, das noch ehrlich kocht. Keine Tüten, keine Tricks — hier schmeckt man die Liebe zum Handwerk."</div>
+    <div class="testimonial-author">Stefan R.</div>
+    <div class="testimonial-source">TripAdvisor</div>
+  </div>
+  <div class="testimonial">
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-text">„Übernachtet für eine Firmentagung. Zimmer top, Frühstück hervorragend, und abends dann die bayerische Küche. Perfekt."</div>
+    <div class="testimonial-author">Claudia M.</div>
+    <div class="testimonial-source">Booking.com</div>
+  </div>
+</div>
+
+<!-- ══════ 5. TEAM ══════ -->
+<div class="comp">
+  <div class="comp-tag">05 Team / Familie</div>
+  <div class="comp-name">Familienportrait mit Rollen</div>
+  <div class="comp-info">Über-uns-Seite — Familie Erl und Team</div>
+</div>
+<div class="team-block">
+  <div class="team-photo">
+    <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2024/05/Portraet_2024.jpg?fit=700%2C500&ssl=1" alt="Familie Erl">
+  </div>
+  <div class="team-content">
+    <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);margin-bottom:1rem;">Ihre Gastgeber</div>
+    <h3>Familie Erl —<br>Persönlich für Sie da</h3>
+    <p>Tagsüber arbeiten wir in der Brauerei, abends öffnen wir den Gasthof für Sie. Seit über 80 Jahren führen wir Brauerei und Gasthof in Familientradition.</p>
+    <div class="team-members">
+      <div class="member">
+        <div class="member-avatar"><i class="ph-thin ph-cooking-pot"></i></div>
+        <div><div class="member-name">Christopher Erl</div><div class="member-role">Küchenchef & Gastgeber</div></div>
+      </div>
+      <div class="member">
+        <div class="member-avatar"><i class="ph-thin ph-beer-stein"></i></div>
+        <div><div class="member-name">Josef II. Erl</div><div class="member-role">Braumeister, 6. Generation</div></div>
+      </div>
+      <div class="member">
+        <div class="member-avatar"><i class="ph-thin ph-user"></i></div>
+        <div><div class="member-name">Ludwig III. Erl</div><div class="member-role">Diplom-Braumeister</div></div>
+      </div>
+      <div class="member">
+        <div class="member-avatar"><i class="ph-thin ph-heart"></i></div>
+        <div><div class="member-name">Ursula Erl</div><div class="member-role">Gastgeberin</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 6. SAISONALE HIGHLIGHTS ══════ -->
+<div class="comp">
+  <div class="comp-tag">06 Saisonale Highlights</div>
+  <div class="comp-name">Aktions-Banner nach Jahreszeit</div>
+  <div class="comp-info">Startseite / Restaurant — saisonale Schwerpunkte</div>
+</div>
+<div class="saison-banner">
+  <div class="saison-item">
+    <div class="saison-icon"><i class="ph-thin ph-plant"></i></div>
+    <div class="saison-time">April – Juni</div>
+    <div class="saison-name">Spargelzeit</div>
+    <div class="saison-desc">Frischer Spargel aus der Region — klassisch mit Hollandaise oder als kreative Variation.</div>
+  </div>
+  <div class="saison-item">
+    <div class="saison-icon"><i class="ph-thin ph-sun"></i></div>
+    <div class="saison-time">Juni – September</div>
+    <div class="saison-name">Biergarten-Saison</div>
+    <div class="saison-desc">Kastaniengarten, Boccia-Bahn, Erlkönig vom Fass — bayerische Gemütlichkeit unter freiem Himmel.</div>
+  </div>
+  <div class="saison-item">
+    <div class="saison-icon"><i class="ph-thin ph-tree-evergreen"></i></div>
+    <div class="saison-time">Oktober – Dezember</div>
+    <div class="saison-name">Wildwochen</div>
+    <div class="saison-desc">Rehragout, Hirschbraten, Wildschweinkeule — mit Preiselbeeren, Spätzle und Rotkohl.</div>
+  </div>
+</div>
+
+<!-- ══════ 7. GETRÄNKEKARTE ══════ -->
+<div class="comp">
+  <div class="comp-tag">07 Getränkekarte</div>
+  <div class="comp-name">Bier vom Fass + Weitere Getränke</div>
+  <div class="comp-info">Restaurant-Seite — Erlkönig-Biere und Getränkeliste</div>
+</div>
+<div class="getraenke-split">
+  <div class="getraenke-bier">
+    <h3><i class="ph-thin ph-beer-stein" style="color:var(--gold);margin-right:0.5rem;"></i> Erlkönig vom Fass</h3>
+    <div class="bier-row">
+      <div><div class="bier-row-name">Erlkönig Hell</div><div class="bier-row-info">European Beer Star Gold 2018</div></div>
+      <div class="bier-row-prices">
+        <div class="bier-row-price"><span class="size">0,3l</span><span class="price">3,20 €</span></div>
+        <div class="bier-row-price"><span class="size">0,5l</span><span class="price">4,20 €</span></div>
+      </div>
+    </div>
+    <div class="bier-row">
+      <div><div class="bier-row-name">Erlkönig Festbier</div><div class="bier-row-info">European Beer Star Gold 2016</div></div>
+      <div class="bier-row-prices">
+        <div class="bier-row-price"><span class="size">0,3l</span><span class="price">3,40 €</span></div>
+        <div class="bier-row-price"><span class="size">0,5l</span><span class="price">4,40 €</span></div>
+      </div>
+    </div>
+    <div class="bier-row">
+      <div><div class="bier-row-name">Erlkönig Bügel Weisse</div><div class="bier-row-info">Naturtrüb · Handwerklich</div></div>
+      <div class="bier-row-prices">
+        <div class="bier-row-price"><span class="size">0,5l</span><span class="price">4,50 €</span></div>
+      </div>
+    </div>
+    <div class="bier-row">
+      <div><div class="bier-row-name">Erlkönig IMPERATOR</div><div class="bier-row-info">Doppelbock · 8,5%</div></div>
+      <div class="bier-row-prices">
+        <div class="bier-row-price"><span class="size">0,3l</span><span class="price">3,80 €</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="getraenke-rest">
+    <h3>Weitere Getränke</h3>
+    <div class="getraenk-row"><span>Erl Kracherl (Limonade)</span><span class="getraenk-price">3,00 €</span></div>
+    <div class="getraenk-row"><span>Alkoholfreies Bier</span><span class="getraenk-price">3,20 €</span></div>
+    <div class="getraenk-row"><span>Apfelschorle</span><span class="getraenk-price">2,80 €</span></div>
+    <div class="getraenk-row"><span>Spezi</span><span class="getraenk-price">2,80 €</span></div>
+    <div class="getraenk-row"><span>Mineralwasser 0,5l</span><span class="getraenk-price">2,50 €</span></div>
+    <div class="getraenk-row"><span>Hauswein (Viertel)</span><span class="getraenk-price">4,50 €</span></div>
+    <div class="getraenk-row"><span>Espresso</span><span class="getraenk-price">2,20 €</span></div>
+    <div class="getraenk-row"><span>Cappuccino</span><span class="getraenk-price">3,00 €</span></div>
+  </div>
+</div>
+
+<!-- ══════ 8. STICKY CTA ══════ -->
+<div class="comp">
+  <div class="comp-tag">08 Sticky Reservierung</div>
+  <div class="comp-name">Fixierte Reservierungs-Leiste</div>
+  <div class="comp-info">Global — wird am unteren Bildschirmrand fixiert</div>
+</div>
+<div class="sticky-cta">
+  <div class="sticky-left">
+    <i class="ph-thin ph-calendar-blank"></i>
+    <div><div class="sticky-text">Tisch reservieren</div><div class="sticky-sub">Di–Fr 17–23 Uhr · So 11–14 Uhr</div></div>
+  </div>
+  <div class="sticky-actions">
+    <a href="#" class="sticky-phone"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="#" class="btn-gold">Online anfragen →</a>
+  </div>
+</div>
+
+<!-- ══════ 9. ANFAHRT ══════ -->
+<div class="comp">
+  <div class="comp-tag">09 Anfahrt</div>
+  <div class="comp-name">Karte + Anfahrtsinfos</div>
+  <div class="comp-info">Kontakt-Seite — Google Maps Embed + Details</div>
+</div>
+<div class="anfahrt-block">
+  <div class="anfahrt-map">
+    <div class="anfahrt-map-placeholder">
+      <i class="ph-thin ph-map-trifold"></i>
+      <div style="font-size:0.75rem;">Google Maps Embed</div>
+      <div style="font-size:0.65rem;color:#ccc;">Stadtplatz 17, 94333 Geiselhöring</div>
+    </div>
+  </div>
+  <div class="anfahrt-info">
+    <h3>So finden Sie uns</h3>
+    <div class="anfahrt-row">
+      <i class="ph-thin ph-map-pin"></i>
+      <div><strong>Adresse</strong>Stadtplatz 17<br>94333 Geiselhöring</div>
+    </div>
+    <div class="anfahrt-row">
+      <i class="ph-thin ph-car"></i>
+      <div><strong>Auto</strong>A92 Ausfahrt Dingolfing<br>Richtung Geiselhöring bis Stadtplatz</div>
+    </div>
+    <div class="anfahrt-row">
+      <i class="ph-thin ph-parking"></i>
+      <div><strong>Parken</strong>Kostenlose Parkplätze hinter dem Haus</div>
+    </div>
+    <div class="anfahrt-row">
+      <i class="ph-thin ph-train"></i>
+      <div><strong>Bahn</strong>Bahnhof Geiselhöring<br>10 Minuten Fußweg</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 10. 360° TOUR ══════ -->
+<div class="comp">
+  <div class="comp-tag">10 Virtueller Rundgang</div>
+  <div class="comp-name">360° Tour Teaser-Block</div>
+  <div class="comp-info">Über-uns-Seite — Einladung zum virtuellen Rundgang</div>
+</div>
+<div class="tour-teaser">
+  <img src="https://i0.wp.com/www.erl-braeu.de/brauerei/wp-content/uploads/2021/10/gasthof.jpg?resize=1200%2C500&ssl=1" alt="Gasthof">
+  <div class="tour-content">
+    <div class="tour-icon"><i class="ph-thin ph-cube-transparent"></i></div>
+    <h3>360° Virtueller Rundgang</h3>
+    <p>Erkunden Sie unseren Brauereigasthof bequem von zu Hause</p>
+  </div>
+</div>
+
+<!-- ══════ 11. GUTSCHEIN ══════ -->
+<div class="comp">
+  <div class="comp-tag">11 Gutschein-Banner</div>
+  <div class="comp-name">Restaurantgutschein als Geschenk</div>
+  <div class="comp-info">Shop / Startseite — Gutscheine zum Verschenken</div>
+</div>
+<div class="gutschein-banner">
+  <div class="gutschein-visual">
+    <div class="gutschein-card-mock">
+      <h4>Erl-Bräu Brauereigasthof</h4>
+      <div class="amount">50 €</div>
+      <div class="for">Restaurantgutschein</div>
+    </div>
+  </div>
+  <div class="gutschein-text">
+    <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);margin-bottom:1rem;">Geschenkidee</div>
+    <h3>Verschenken Sie ein ERLebnis</h3>
+    <p>Restaurantgutscheine für unvergessliche Abende im Brauereigasthof — bayerische Schmankerl, hausgebrautes Bier und herzliche Gastlichkeit. Der perfekte Anlass für Geburtstage, Weihnachten oder einfach so.</p>
+    <a href="#" class="btn-green">Gutschein anfragen →</a>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;margin-top:3rem;">
+  Gasthof-Komponenten Teil 2 — Erl-Bräu Design System — Stand 2025
+</div>
+
+</body>
+</html>
