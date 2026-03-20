@@ -11,12 +11,27 @@
 # Payload v3 Projekt erstellen
 pnpm create payload-app erl-braeu-website
 # Template: "blank"
-# DB: "vercel-postgres"
+# DB: "postgres" (NICHT "vercel-postgres" — das ist sunset!)
 # Package Manager: pnpm
 
 cd erl-braeu-website
 git init
+
+# Neon Serverless Driver installieren
+pnpm add @neondatabase/serverless
+
+# shadcn/ui initialisieren
+pnpm dlx shadcn@latest init
+# Style: Default
+# Base color: Slate (wird durch eigene Farben ersetzt)
+# CSS variables: Yes
+
+# shadcn Components installieren (nur was wir brauchen)
+pnpm dlx shadcn@latest add button input textarea select label sheet dialog form toast separator badge
 ```
+
+**WICHTIG**: `@vercel/postgres` und `@payloadcms/db-vercel-postgres` sind **sunset**.
+Wir verwenden `@payloadcms/db-postgres` mit `@neondatabase/serverless` als Connection-Pool.
 
 ## 2. CLAUDE.md kopieren
 
@@ -37,7 +52,7 @@ Optional installieren:
 claude plugin install github:payloadcms/payload
 ```
 
-## 4. Vercel Setup
+## 4. Vercel + Neon Setup
 
 ```bash
 # Vercel CLI (falls nicht installiert)
@@ -47,11 +62,20 @@ npm i -g vercel@latest
 vercel link
 
 # Neon DB ueber Vercel Marketplace provisionieren
+# WICHTIG: @vercel/postgres ist sunset — Neon direkt verwenden!
 vercel integration add neon
 
-# Environment Variables ziehen
+# Resend fuer Email
+vercel integration add resend
+
+# Environment Variables ziehen (inkl. DATABASE_URL von Neon)
 vercel env pull .env.local
 ```
+
+**Neon provisioniert automatisch:**
+- `DATABASE_URL` — Connection String fuer Payload
+- `POSTGRES_URL` — Alternative Variable
+- Neon Dashboard: Branching, Auto-Scaling, Connection Pooling
 
 ## 5. Projekt-Struktur
 

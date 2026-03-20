@@ -8,10 +8,11 @@ Payload CMS v3 mit Next.js App Router, deployed auf Vercel.
 ## Tech Stack
 - **CMS**: Payload CMS v3 (native Next.js integration)
 - **Framework**: Next.js App Router (Server Components default)
-- **DB**: Neon Postgres via Vercel Marketplace (`@payloadcms/db-vercel-postgres`)
+- **DB**: Neon Postgres via Vercel Marketplace (`@payloadcms/db-postgres` + `@neondatabase/serverless`)
 - **Media**: Vercel Blob (`@payloadcms/storage-vercel-blob`)
 - **Rich Text**: Lexical (`@payloadcms/richtext-lexical`)
-- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui (selektiv) + Tailwind CSS
+- **Styling**: Tailwind CSS mit Custom Design Tokens
 - **Email**: Resend (`@payloadcms/email-resend`)
 - **Hosting**: Vercel
 - **i18n Content**: Payload Localization (de, en)
@@ -41,10 +42,18 @@ Payload CMS v3 mit Next.js App Router, deployed auf Vercel.
 - Media: image/* + PDF, 4 imageSizes (hero/card/thumb/og), focalPoint, required alt
 
 ## Design System
-- Farben: `--green: #026b30`, `--green-dark: #014d22`, `--gold: #c9a84c`, `--cream: #f5f0e8`, `--text-dark: #1a1208`
-- Fonts: Playfair Display (Headings), EB Garamond (Body), Lato (UI)
+- Farben: `green: #026b30`, `green-dark: #014d22`, `green-light: #038040`, `gold: #c9a84c`, `gold-light: #e8c97a`, `cream: #f5f0e8`, `cream-dark: #e8e0d0`, `text-dark: #1a1208`
+- Fonts: Playfair Display (Headings, font-display), EB Garamond (Body, font-body), Lato (UI/Nav/Buttons, font-ui)
 - Icons: Phosphor Icons (ph-thin variant)
 - Responsive Breakpoint: 900px
+
+## shadcn/ui (selektiv)
+Nur diese Components installieren — kein volles shadcn Setup:
+- **Installieren**: button, input, textarea, select, label, sheet (Mobile Nav), dialog (Lightbox), form (React Hook Form), toast (Feedback), separator, badge
+- **NICHT installieren**: table, data-table, command, popover, menubar, tabs, dropdown-menu
+- Button-Varianten: `gold` (CTA), `green` (Primary), `outline` (Secondary), `outlineWhite` (auf dunklem Hintergrund)
+- cn() Utility fuer Classname-Handling
+- Sheet Component fuer Mobile Hamburger Navigation (slide-in von rechts)
 
 ## Formulare
 Custom Server Actions + Resend. Kein Form Builder Plugin.
