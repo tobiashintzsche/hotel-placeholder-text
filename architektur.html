@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architektur & Projekt-Setup — Erl-Bräu & Geiselhöringer Hof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+  --blue: #1a6fb5; --purple: #7c3aed; --orange: #c2650a; --red: #dc2626;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+/* ── HEADER ── */
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+/* ── NAV ── */
+.toc { display: flex; gap: 1rem; padding: 1rem 4rem; background: var(--cream); border-bottom: 1px solid var(--cream-dark); flex-wrap: wrap; }
+.toc a { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-dark); text-decoration: none; padding: 0.3rem 0.8rem; border: 1px solid var(--cream-dark); transition: all 0.2s; }
+.toc a:hover { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+
+/* ── SECTION ── */
+.section { padding: 2.5rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.section-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+.section-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; }
+
+/* ── CARDS ── */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; }
+.card { border: 1px solid var(--cream-dark); background: var(--white); overflow: hidden; }
+.card-head { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--cream-dark); background: var(--cream); }
+.card-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--green-dark); font-weight: 700; }
+.card-slug { font-size: 0.6rem; font-family: monospace; color: #999; margin-top: 0.15rem; }
+.card-body { padding: 1rem 1.2rem; }
+
+/* ── BADGES ── */
+.badge { padding: 0.2rem 0.6rem; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); display: inline-block; }
+.badge-decided { background: var(--green); }
+.badge-open { background: var(--orange); }
+.badge-todo { background: var(--red); }
+.badge-info { background: var(--blue); }
+.badge-plugin { background: var(--purple); }
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+th { text-align: left; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-dark); padding: 0.6rem 0.8rem; border-bottom: 2px solid var(--cream-dark); background: var(--cream); }
+td { padding: 0.6rem 0.8rem; border-bottom: 1px solid rgba(0,0,0,0.05); vertical-align: top; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.mono { font-family: monospace; font-size: 0.68rem; color: var(--green); background: rgba(2,107,48,0.06); padding: 0.1rem 0.4rem; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; }
+.checklist li { padding: 0.4rem 0; font-size: 0.75rem; display: flex; align-items: baseline; gap: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.checklist li:last-child { border-bottom: none; }
+.check { width: 14px; height: 14px; border: 1.5px solid var(--cream-dark); display: inline-block; flex-shrink: 0; }
+.check.done { background: var(--green); border-color: var(--green); }
+
+/* ── FLOW ── */
+.flow { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+.flow-step { background: var(--cream); border: 1px solid var(--cream-dark); padding: 0.5rem 1rem; font-size: 0.72rem; font-weight: 700; }
+.flow-step.active { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+.flow-arrow { color: var(--gold); font-size: 1rem; }
+
+/* ── FOLDER TREE ── */
+.tree { font-family: monospace; font-size: 0.72rem; line-height: 1.8; background: var(--text-dark); color: #e0ddd5; padding: 1.5rem 2rem; overflow-x: auto; }
+.tree .folder { color: var(--gold-light); }
+.tree .file { color: #a0a0a0; }
+.tree .comment { color: #666; }
+
+/* ── PRINCIPLE ── */
+.principle { display: flex; gap: 1rem; margin-bottom: 1rem; padding: 1rem; background: var(--cream); border-left: 3px solid var(--gold); }
+.principle-letter { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--green-dark); line-height: 1; min-width: 2rem; }
+.principle-body h4 { font-size: 0.78rem; font-weight: 700; color: var(--green-dark); margin-bottom: 0.2rem; }
+.principle-body p { font-size: 0.72rem; color: #666; line-height: 1.5; }
+
+@media (max-width: 900px) { .section { padding: 2rem 1.5rem; } .toc { padding: 1rem 1.5rem; } .header { padding: 2rem 1.5rem; } }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════ -->
+<!-- HEADER                                  -->
+<!-- ════════════════════════════════════════ -->
+<div class="header">
+  <h1>Architektur & <span>Projekt-Setup</span></h1>
+  <p>Technische Entscheidungen, Tooling & Workflow für die CMS-Umsetzung</p>
+</div>
+
+<div class="toc">
+  <a href="#stack">Tech Stack</a>
+  <a href="#solid">SOLID & Patterns</a>
+  <a href="#struktur">Ordnerstruktur</a>
+  <a href="#plugins">Payload Plugins</a>
+  <a href="#tooling">Tooling & DX</a>
+  <a href="#claude">Claude Code Setup</a>
+  <a href="#figma">Figma → Code</a>
+  <a href="#deploy">Vercel Deploy</a>
+  <a href="#roadmap">Roadmap</a>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 1 · TECH STACK                          -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="stack">
+  <div class="section-tag">1 · Tech Stack — Entscheidungen</div>
+
+  <table>
+    <thead>
+      <tr><th>Bereich</th><th>Entscheidung</th><th>Paket / Service</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CMS</td>
+        <td>PayloadCMS v3 — installiert sich direkt in Next.js</td>
+        <td><span class="mono">payload</span> + <span class="mono">@payloadcms/next</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Framework</td>
+        <td>Next.js App Router (kommt mit Payload v3)</td>
+        <td><span class="mono">next</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Sprache</td>
+        <td>TypeScript strict mode</td>
+        <td><span class="mono">typescript</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Datenbank</td>
+        <td>Neon Postgres via Vercel Marketplace</td>
+        <td><span class="mono">@payloadcms/db-vercel-postgres</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Media Storage</td>
+        <td>Vercel Blob für alle Uploads (Bilder, PDFs)</td>
+        <td><span class="mono">@payloadcms/storage-vercel-blob</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Rich Text</td>
+        <td>Lexical Editor (Standard in Payload v3)</td>
+        <td><span class="mono">@payloadcms/richtext-lexical</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Styling</td>
+        <td>Tailwind CSS — Design-System-Tokens aus CSS-Variablen</td>
+        <td><span class="mono">tailwindcss</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>E-Mail</td>
+        <td>Resend als Payload-E-Mail-Adapter + React Email Templates</td>
+        <td><span class="mono">@payloadcms/email-resend</span> + <span class="mono">@react-email/*</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Hosting</td>
+        <td>Vercel (optimiert für Next.js + Payload)</td>
+        <td>Vercel Platform</td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>i18n (Content)</td>
+        <td>Payload Localization (de, en) — CMS-Content pro Feld übersetzbar, Admin wechselt Sprache im Panel</td>
+        <td>Payload <span class="mono">localization</span> Config</td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>i18n (Routing + UI)</td>
+        <td>next-intl — lokalisierte Routen (/de/zimmer, /en/rooms), UI-Strings, Datums-/Zahlenformatierung, Locale Detection</td>
+        <td><span class="mono">next-intl</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+      <tr>
+        <td>Package Manager</td>
+        <td>pnpm (schnell, disk-effizient, Workspace-Support)</td>
+        <td><span class="mono">pnpm</span></td>
+        <td><span class="badge badge-decided">Entschieden</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 2 · SOLID & PATTERNS                    -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="solid" style="background: var(--cream);">
+  <div class="section-tag">2 · Architekturprinzipien — SOLID & Co-Location</div>
+
+  <div class="principle">
+    <div class="principle-letter">S</div>
+    <div class="principle-body">
+      <h4>Single Responsibility</h4>
+      <p>Jeder Block, jede Collection, jeder Hook hat genau eine Aufgabe. Ein <span class="mono">beforeChange</span>-Hook generiert Slugs — er validiert nicht gleichzeitig Preise. Payload-Configs werden in einzelne Dateien aufgeteilt, nicht in eine Mega-Config.</p>
+    </div>
+  </div>
+
+  <div class="principle">
+    <div class="principle-letter">O</div>
+    <div class="principle-body">
+      <h4>Open/Closed</h4>
+      <p>Blocks sind erweiterbar ohne bestehende zu ändern. Neue Block-Typen werden hinzugefügt, indem man eine neue Datei erstellt und sie im Block-Array registriert. Der Block-Renderer resolved dynamisch — kein Switch-Statement das bei jedem Block wächst.</p>
+    </div>
+  </div>
+
+  <div class="principle">
+    <div class="principle-letter">L</div>
+    <div class="principle-body">
+      <h4>Liskov Substitution</h4>
+      <p>Alle Hero-Varianten (Cinematic, SplitInfo, Compact) implementieren das gleiche Basis-Interface. Der Page-Renderer kann jeden Hero rendern, ohne den konkreten Typ zu kennen.</p>
+    </div>
+  </div>
+
+  <div class="principle">
+    <div class="principle-letter">I</div>
+    <div class="principle-body">
+      <h4>Interface Segregation</h4>
+      <p>Schlanke Feld-Gruppen statt fetter Mega-Collections. Die <span class="mono">rooms</span>-Collection hat nur Zimmer-relevante Felder, nicht Hotel-weite Settings. Globals trennen: Navigation ≠ Footer ≠ SEO ≠ Contact.</p>
+    </div>
+  </div>
+
+  <div class="principle">
+    <div class="principle-letter">D</div>
+    <div class="principle-body">
+      <h4>Dependency Inversion</h4>
+      <p>Frontend-Komponenten hängen von TypeScript-Interfaces ab, nicht von Payload-internen Typen. Payload generiert Types (<span class="mono">payload-types.ts</span>) — das Frontend importiert diese, nicht die Config selbst.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 1rem;">Co-Location Pattern</h3>
+    <table>
+      <thead>
+        <tr><th>Regel</th><th>Umsetzung</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Block = Einheit</td>
+          <td>Jeder Block hat Config + Component + Types in einem Ordner: <span class="mono">blocks/hero-cinematic/</span> enthält <span class="mono">config.ts</span>, <span class="mono">Component.tsx</span>, <span class="mono">index.ts</span></td>
+        </tr>
+        <tr>
+          <td>Collection = Einheit</td>
+          <td><span class="mono">collections/rooms/</span> enthält <span class="mono">config.ts</span>, <span class="mono">hooks/</span>, <span class="mono">access/</span>, <span class="mono">components/</span> (Admin-UI-Overrides)</td>
+        </tr>
+        <tr>
+          <td>Shared nur wenn geteilt</td>
+          <td>Wiederverwendbare Feld-Gruppen (z.B. CTA-Group, Breadcrumb-Array) leben in <span class="mono">fields/</span> — nur dort, nicht kopiert</td>
+        </tr>
+        <tr>
+          <td>Page-Routen co-located</td>
+          <td>Next.js Route <span class="mono">app/(frontend)/[slug]/page.tsx</span> liegt neben <span class="mono">layout.tsx</span>, <span class="mono">loading.tsx</span> etc.</td>
+        </tr>
+        <tr>
+          <td>Tests neben Code</td>
+          <td><span class="mono">*.test.ts</span> im selben Ordner wie die Datei die getestet wird</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 3 · ORDNERSTRUKTUR                      -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="struktur">
+  <div class="section-tag">3 · Ordnerstruktur — Co-Located</div>
+
+  <div class="tree">
+<span class="folder">erl-braeu/</span>
+├── <span class="folder">src/</span>
+│   ├── <span class="file">payload.config.ts</span>              <span class="comment"># Haupt-Config (importiert alles)</span>
+│   │
+│   ├── <span class="folder">collections/</span>                  <span class="comment"># Payload Collections</span>
+│   │   ├── <span class="folder">pages/</span>
+│   │   │   ├── <span class="file">config.ts</span>              <span class="comment"># Pages Collection mit Layout-Builder</span>
+│   │   │   └── <span class="folder">hooks/</span>
+│   │   │       └── <span class="file">revalidate-page.ts</span> <span class="comment"># ISR Revalidation Hook</span>
+│   │   ├── <span class="folder">rooms/</span>
+│   │   │   ├── <span class="file">config.ts</span>
+│   │   │   └── <span class="folder">access/</span>
+│   │   ├── <span class="folder">beers/</span>
+│   │   ├── <span class="folder">events/</span>
+│   │   ├── <span class="folder">posts/</span>
+│   │   ├── <span class="folder">menu-categories/</span>
+│   │   ├── <span class="folder">weekly-menu/</span>
+│   │   ├── <span class="folder">dining-rooms/</span>
+│   │   ├── <span class="folder">testimonials/</span>
+│   │   ├── <span class="folder">drinks/</span>
+│   │   ├── <span class="folder">media/</span>
+│   │   │   └── <span class="file">config.ts</span>              <span class="comment"># Upload-Config + imageSizes</span>
+│   │   └── <span class="folder">users/</span>
+│   │       └── <span class="file">config.ts</span>              <span class="comment"># Auth-enabled Collection</span>
+│   │
+│   ├── <span class="folder">globals/</span>                      <span class="comment"># Payload Globals (7)</span>
+│   │   ├── <span class="folder">navigation/</span>
+│   │   │   └── <span class="file">config.ts</span>
+│   │   ├── <span class="folder">footer/</span>
+│   │   ├── <span class="folder">seo/</span>
+│   │   ├── <span class="folder">contact/</span>
+│   │   ├── <span class="folder">opening-hours/</span>
+│   │   ├── <span class="folder">sticky-cta/</span>
+│   │   └── <span class="file">index.ts</span>                   <span class="comment"># Re-export aller Globals</span>
+│   │
+│   ├── <span class="folder">blocks/</span>                       <span class="comment"># Payload Blocks (20) — CO-LOCATED</span>
+│   │   ├── <span class="folder">hero-cinematic/</span>
+│   │   │   ├── <span class="file">config.ts</span>              <span class="comment"># Payload Block-Config</span>
+│   │   │   ├── <span class="file">Component.tsx</span>          <span class="comment"># React Frontend-Komponente</span>
+│   │   │   └── <span class="file">index.ts</span>               <span class="comment"># Re-export</span>
+│   │   ├── <span class="folder">hero-split/</span>
+│   │   ├── <span class="folder">hero-split-info/</span>
+│   │   ├── <span class="folder">hero-compact/</span>
+│   │   ├── <span class="folder">intro-band/</span>
+│   │   ├── <span class="folder">welcome/</span>
+│   │   ├── <span class="folder">pillars/</span>
+│   │   ├── <span class="folder">gallery/</span>
+│   │   ├── <span class="folder">video-embed/</span>
+│   │   ├── <span class="folder">contact-split/</span>
+│   │   ├── <span class="folder">feature-banner/</span>
+│   │   ├── <span class="folder">feature-block/</span>
+│   │   ├── <span class="folder">team-block/</span>
+│   │   ├── <span class="folder">directions/</span>
+│   │   ├── <span class="folder">tour-teaser/</span>
+│   │   ├── <span class="folder">gift-card/</span>
+│   │   ├── <span class="folder">highlights/</span>
+│   │   ├── <span class="folder">stats-bar/</span>
+│   │   ├── <span class="folder">seo-block/</span>
+│   │   ├── <span class="file">RenderBlocks.tsx</span>           <span class="comment"># Dynamischer Block-Renderer</span>
+│   │   └── <span class="file">index.ts</span>                   <span class="comment"># Alle Block-Configs exportiert</span>
+│   │
+│   ├── <span class="folder">fields/</span>                       <span class="comment"># Wiederverwendbare Feld-Gruppen</span>
+│   │   ├── <span class="file">cta.ts</span>                     <span class="comment"># {label, url} — verwendet in 8+ Blocks</span>
+│   │   ├── <span class="file">breadcrumb.ts</span>              <span class="comment"># [{label, url}] — in allen Heroes</span>
+│   │   ├── <span class="file">section-label.ts</span>           <span class="comment"># Oberkategorie-Label</span>
+│   │   └── <span class="file">slug.ts</span>                    <span class="comment"># Auto-generierter Slug + Hook</span>
+│   │
+│   ├── <span class="folder">hooks/</span>                        <span class="comment"># Globale Payload Hooks</span>
+│   │   ├── <span class="file">generate-slug.ts</span>
+│   │   └── <span class="file">revalidate.ts</span>
+│   │
+│   ├── <span class="folder">access/</span>                       <span class="comment"># Globale Access Control</span>
+│   │   ├── <span class="file">is-admin.ts</span>
+│   │   └── <span class="file">is-admin-or-self.ts</span>
+│   │
+│   ├── <span class="folder">components/</span>                   <span class="comment"># Frontend-Komponenten (NICHT Blocks)</span>
+│   │   ├── <span class="folder">layout/</span>
+│   │   │   ├── <span class="file">Header.tsx</span>
+│   │   │   ├── <span class="file">Footer.tsx</span>
+│   │   │   └── <span class="file">Navigation.tsx</span>
+│   │   ├── <span class="folder">ui/</span>                       <span class="comment"># Basis-UI (Button, Card, etc.)</span>
+│   │   └── <span class="folder">shared/</span>                   <span class="comment"># Breadcrumb, CTA-Button etc.</span>
+│   │
+│   ├── <span class="folder">lib/</span>                          <span class="comment"># Utilities & Helpers</span>
+│   │   ├── <span class="file">payload.ts</span>                 <span class="comment"># getPayload() Helper</span>
+│   │   ├── <span class="file">utils.ts</span>                   <span class="comment"># cn(), formatDate() etc.</span>
+│   │   └── <span class="file">fonts.ts</span>                   <span class="comment"># Playfair, Lato, EB Garamond</span>
+│   │
+│   └── <span class="folder">emails/</span>                       <span class="comment"># React Email Templates</span>
+│       ├── <span class="file">booking-confirmation.tsx</span>
+│       └── <span class="file">contact-form.tsx</span>
+│
+├── <span class="folder">app/</span>                              <span class="comment"># Next.js App Router</span>
+│   ├── <span class="folder">(payload)/</span>                    <span class="comment"># Payload Admin Panel (auto-generiert)</span>
+│   │   └── <span class="folder">admin/</span>
+│   │       └── <span class="file">[[...segments]]/page.tsx</span>
+│   ├── <span class="folder">(frontend)/</span>                   <span class="comment"># Öffentliche Website</span>
+│   │   ├── <span class="file">layout.tsx</span>                 <span class="comment"># Header + Footer + Fonts</span>
+│   │   ├── <span class="file">page.tsx</span>                   <span class="comment"># Landing Page</span>
+│   │   ├── <span class="folder">[slug]/</span>
+│   │   │   └── <span class="file">page.tsx</span>               <span class="comment"># Dynamische Seiten</span>
+│   │   ├── <span class="folder">blog/</span>
+│   │   │   ├── <span class="file">page.tsx</span>               <span class="comment"># Blog-Übersicht</span>
+│   │   │   └── <span class="folder">[slug]/</span>
+│   │   │       └── <span class="file">page.tsx</span>
+│   │   ├── <span class="folder">zimmer/</span>
+│   │   └── <span class="folder">veranstaltungen/</span>
+│   └── <span class="folder">api/</span>
+│       └── <span class="folder">[...payload]/</span>             <span class="comment"># Payload REST API</span>
+│
+├── <span class="file">tailwind.config.ts</span>                <span class="comment"># Design-System-Tokens</span>
+├── <span class="file">next.config.ts</span>
+├── <span class="file">tsconfig.json</span>
+├── <span class="file">.eslintrc.cjs</span>
+├── <span class="file">.prettierrc</span>
+├── <span class="file">CLAUDE.md</span>                          <span class="comment"># Claude Code Kontext</span>
+└── <span class="file">package.json</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 4 · PAYLOAD PLUGINS                     -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="plugins" style="background: var(--cream);">
+  <div class="section-tag">4 · Offizielle Payload Plugins</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">SEO Plugin</div><div class="card-slug">@payloadcms/plugin-seo</div></div><span class="badge badge-decided">Verwenden</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Fügt automatisch meta-Felder (Title, Description, OG-Image) zu Pages, Posts und anderen Collections hinzu. Auto-Generate-Funktion im Admin Panel.</p>
+        <ul class="checklist">
+          <li><span class="check done"></span> Title + Description pro Seite</li>
+          <li><span class="check done"></span> OG-Image Upload</li>
+          <li><span class="check done"></span> Auto-Generate per Custom Function</li>
+          <li><span class="check done"></span> generateMetadata() Integration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Redirects Plugin</div><div class="card-slug">@payloadcms/plugin-redirects</div></div><span class="badge badge-decided">Verwenden</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Redirect-Collection im Admin Panel. Wichtig für SEO wenn URLs sich ändern — verhindert 404s und erhält Suchmaschinen-Rankings.</p>
+        <ul class="checklist">
+          <li><span class="check done"></span> 301/302 Redirects</li>
+          <li><span class="check done"></span> Admin-UI zum Verwalten</li>
+          <li><span class="check done"></span> proxy.ts Integration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Search Plugin</div><div class="card-slug">@payloadcms/plugin-search</div></div><span class="badge badge-info">Nachgelagert</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">SSR-fähige Suche über alle Collections. Brauchen wir initial nicht — kann später ergänzt werden wenn eine Gäste-Suche gewünscht ist.</p>
+        <ul class="checklist">
+          <li><span class="check"></span> Gäste-Suche auf der Website</li>
+          <li><span class="check"></span> Speisekarte durchsuchen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Eigene Formulare</div><div class="card-slug">Kein Plugin — Custom</div></div><span class="badge badge-decided">Entschieden</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Eigene Formulare statt Form Builder Plugin — mehr Kontrolle über Validierung, UX und Design. Server Actions für Submissions, Resend für Notifications.</p>
+        <ul class="checklist">
+          <li><span class="check done"></span> Kontaktformular (Server Action + Resend)</li>
+          <li><span class="check done"></span> Reservierungsanfrage (eigenes Schema)</li>
+          <li><span class="check done"></span> Volle Design-Kontrolle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Vercel Blob Storage</div><div class="card-slug">@payloadcms/storage-vercel-blob</div></div><span class="badge badge-decided">Verwenden</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Alle Media-Uploads (Bilder, PDFs) gehen direkt in Vercel Blob. CDN-optimiert, bis 5 TB.</p>
+        <ul class="checklist">
+          <li><span class="check done"></span> Hotel-Fotos</li>
+          <li><span class="check done"></span> Speisekarte als PDF</li>
+          <li><span class="check done"></span> OG-Images</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">E-Mail Resend</div><div class="card-slug">@payloadcms/email-resend</div></div><span class="badge badge-decided">Verwenden</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Resend als E-Mail-Provider für Payload. Kontaktformulare, Buchungsbestätigungen, Admin-Notifications.</p>
+        <ul class="checklist">
+          <li><span class="check done"></span> Kontaktformular-Mails</li>
+          <li><span class="check done"></span> Admin-Benachrichtigungen</li>
+          <li><span class="check"></span> Buchungsbestätigungen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 5 · TOOLING                             -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="tooling">
+  <div class="section-tag">5 · Tooling & Developer Experience</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">ESLint</div><div class="card-slug">Linting</div></div><span class="badge badge-info">DX</span></div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li><span class="check done"></span> <span class="mono">eslint</span> + <span class="mono">@next/eslint-plugin-next</span></li>
+          <li><span class="check done"></span> <span class="mono">@typescript-eslint/parser</span></li>
+          <li><span class="check done"></span> <span class="mono">eslint-plugin-import</span> — Import-Sortierung</li>
+          <li><span class="check done"></span> <span class="mono">eslint-config-prettier</span> — kein Konflikt mit Prettier</li>
+          <li><span class="check"></span> Custom Rules: no-unused-vars, consistent-type-imports</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Prettier</div><div class="card-slug">Formatierung</div></div><span class="badge badge-info">DX</span></div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li><span class="check done"></span> <span class="mono">prettier</span> + <span class="mono">prettier-plugin-tailwindcss</span></li>
+          <li><span class="check done"></span> Semi: false, Single Quotes, Trailing Commas</li>
+          <li><span class="check done"></span> Tailwind Class Sorting automatisch</li>
+          <li><span class="check done"></span> Format-on-Save in Editor</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Git Hooks</div><div class="card-slug">Pre-Commit</div></div><span class="badge badge-info">DX</span></div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li><span class="check done"></span> <span class="mono">husky</span> — Git Hook Manager</li>
+          <li><span class="check done"></span> <span class="mono">lint-staged</span> — Nur geänderte Files</li>
+          <li><span class="check done"></span> Pre-Commit: Lint + Format + Type-Check</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Type Generation</div><div class="card-slug">Payload Types</div></div><span class="badge badge-info">DX</span></div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li><span class="check done"></span> <span class="mono">payload generate:types</span></li>
+          <li><span class="check done"></span> Auto-generiertes <span class="mono">payload-types.ts</span></li>
+          <li><span class="check done"></span> Type-safe Frontend-Komponenten</li>
+          <li><span class="check done"></span> Type-safe Access Control & Hooks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 1rem;">NPM Scripts</h3>
+    <table>
+      <thead><tr><th>Befehl</th><th>Beschreibung</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">pnpm dev</span></td><td>Next.js Dev Server + Payload Admin Panel (localhost:3000)</td></tr>
+        <tr><td><span class="mono">pnpm build</span></td><td>Production Build (Next.js + Payload)</td></tr>
+        <tr><td><span class="mono">pnpm generate:types</span></td><td>Payload TypeScript Types regenerieren</td></tr>
+        <tr><td><span class="mono">pnpm lint</span></td><td>ESLint über alle Dateien</td></tr>
+        <tr><td><span class="mono">pnpm format</span></td><td>Prettier über alle Dateien</td></tr>
+        <tr><td><span class="mono">pnpm seed</span></td><td>Seed-Daten in die Datenbank laden</td></tr>
+        <tr><td><span class="mono">pnpm payload migrate:create</span></td><td>Neue Datenbank-Migration erstellen</td></tr>
+        <tr><td><span class="mono">pnpm payload migrate</span></td><td>Ausstehende Migrationen ausführen</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 6 · CLAUDE CODE SETUP                   -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="claude" style="background: var(--cream);">
+  <div class="section-tag">6 · Claude Code Setup</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Payload Claude Plugin</div><div class="card-slug">Offiziell von PayloadCMS</div></div><span class="badge badge-plugin">Plugin</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Offizielles Claude Code Skill direkt aus dem Payload-Monorepo. Aktiviert sich automatisch bei Payload-Dateien.</p>
+        <div style="background:var(--text-dark);color:#e0ddd5;padding:0.8rem 1rem;font-family:monospace;font-size:0.72rem;margin:0.5rem 0;">/plugin install github:payloadcms/payload</div>
+        <p style="font-size:0.65rem;color:#999;margin-top:0.3rem;">Enthält: FIELDS.md, COLLECTIONS.md, HOOKS.md, ACCESS-CONTROL.md, QUERIES.md, ADAPTERS.md, ADVANCED.md</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Vercel Skills</div><div class="card-slug">Automatisch via Vercel Plugin</div></div><span class="badge badge-plugin">Plugin</span></div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li><span class="check done"></span> <strong>vercel:nextjs</strong> — App Router, Server Components, Proxy</li>
+          <li><span class="check done"></span> <strong>vercel:cms</strong> — Headless CMS Patterns auf Vercel</li>
+          <li><span class="check done"></span> <strong>vercel:vercel-storage</strong> — Blob + Neon DB</li>
+          <li><span class="check done"></span> <strong>vercel:email</strong> — Resend Integration</li>
+          <li><span class="check done"></span> <strong>vercel:shadcn</strong> — UI-Komponenten</li>
+          <li><span class="check done"></span> <strong>vercel:observability</strong> — Analytics + Speed Insights</li>
+          <li><span class="check"></span> <strong>vercel:bootstrap</strong> — Projekt-Setup Orchestrierung</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Figma MCP Server</div><div class="card-slug">Offiziell von Figma</div></div><span class="badge badge-plugin">MCP</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Bereits konfiguriert. Ermöglicht Design-to-Code-Workflow: Figma-Designs lesen → Code generieren → an Projekt anpassen.</p>
+        <ul class="checklist">
+          <li><span class="check done"></span> get_design_context — Design lesen</li>
+          <li><span class="check done"></span> get_screenshot — Screenshots holen</li>
+          <li><span class="check done"></span> Code Connect Mappings</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">CLAUDE.md</div><div class="card-slug">Projekt-Root</div></div><span class="badge badge-todo">Zu erstellen</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Wird automatisch in jede Claude-Session geladen. Enthält alle Projekt-Konventionen.</p>
+        <ul class="checklist">
+          <li><span class="check"></span> Design-System-Tokens (Farben, Fonts)</li>
+          <li><span class="check"></span> Block-Schema-Referenz</li>
+          <li><span class="check"></span> Architektur-Entscheidungen</li>
+          <li><span class="check"></span> Naming Conventions</li>
+          <li><span class="check"></span> Befehle & Workflow</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Payload llms.txt</div><div class="card-slug">payloadcms.com/llms.txt</div></div><span class="badge badge-info">Referenz</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;">Payload bietet einen vollständigen Docs-Index unter llms.txt. Können wir on-demand fetchen wenn wir spezifische Payload-Doku brauchen (Felder, Hooks, Plugins etc.).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><div class="card-name">Next.js DevTools MCP</div><div class="card-slug">Offiziell von Vercel</div></div><span class="badge badge-decided">Verwenden</span></div>
+      <div class="card-body">
+        <p style="font-size:0.72rem;color:#666;">Offizieller MCP Server von Vercel für Next.js Dev Server. Gibt Claude Zugriff auf App-Internals zur Laufzeit — Routing, Components, Build-Errors.</p>
+        <div style="background:var(--text-dark);color:#e0ddd5;padding:0.8rem 1rem;font-family:monospace;font-size:0.68rem;margin-top:0.5rem;">npm i -D @vercel/next-devtools-mcp</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 7 · FIGMA → CODE WORKFLOW               -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="figma">
+  <div class="section-tag">7 · Figma → Payload Komponenten — Workflow</div>
+
+  <div class="flow">
+    <div class="flow-step active">1. Figma Design</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">2. get_design_context</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">3. Block Config</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">4. Component.tsx</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">5. Types generieren</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">6. Admin testen</div>
+  </div>
+
+  <table style="margin-top:1.5rem;">
+    <thead><tr><th>Schritt</th><th>Was passiert</th><th>Tool / Methode</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1. Design in Figma</td>
+        <td>Komponente wird in Figma designed (oder ist schon in unseren HTML-Prototypen definiert)</td>
+        <td>Figma / HTML-Referenz-Dateien</td>
+      </tr>
+      <tr>
+        <td>2. Design lesen</td>
+        <td>Claude holt sich Design-Kontext via Figma MCP — Screenshot, Code-Hints, Tokens</td>
+        <td><span class="mono">get_design_context</span> (Figma MCP)</td>
+      </tr>
+      <tr>
+        <td>3. Block Config</td>
+        <td>Payload Block-Config erstellen: Felder, Validierung, Labels. Referenz: <span class="mono">payload-blocks.html</span></td>
+        <td>Payload Claude Skill + payload-blocks.html</td>
+      </tr>
+      <tr>
+        <td>4. React Component</td>
+        <td>Frontend-Komponente mit Tailwind, basierend auf Design-System-Tokens und Figma-Output</td>
+        <td>Tailwind + Design-System-Variablen</td>
+      </tr>
+      <tr>
+        <td>5. Types</td>
+        <td><span class="mono">pnpm generate:types</span> — aktualisiert payload-types.ts</td>
+        <td>Payload CLI</td>
+      </tr>
+      <tr>
+        <td>6. Testen</td>
+        <td>Block im Admin Panel anlegen, Content eingeben, Frontend prüfen</td>
+        <td>Dev Server + Browser (Agent Browser MCP)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:2rem;padding:1.2rem;background:rgba(2,107,48,0.05);border:1px solid rgba(2,107,48,0.15);">
+    <h4 style="font-size:0.75rem;font-weight:700;color:var(--green-dark);margin-bottom:0.5rem;">Bestehendes Material nutzen</h4>
+    <table>
+      <thead><tr><th>Datei</th><th>Verwendung</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">payload-blocks.html</span></td><td>Vollständige Block-Schema-Spezifikation (35 Komponenten) — direkte Referenz für config.ts</td></tr>
+        <tr><td><span class="mono">design-system.html</span></td><td>Farben, Typografie, Spacing → tailwind.config.ts</td></tr>
+        <tr><td><span class="mono">hero-varianten.html</span> + <span class="mono">hero-v2.html</span></td><td>Hero-Designs → Block Components</td></tr>
+        <tr><td><span class="mono">footer-varianten.html</span></td><td>Footer-Varianten → Footer Global + Component</td></tr>
+        <tr><td><span class="mono">komponenten.html</span> + <span class="mono">gasthof-komponenten.html</span></td><td>Alle UI-Komponenten → Block Components</td></tr>
+        <tr><td><span class="mono">icons.html</span> + <span class="mono">icon-vergleich.html</span></td><td>Icon-Set-Entscheidung → Icon-System im Projekt</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 8 · VERCEL DEPLOY                       -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="deploy" style="background: var(--cream);">
+  <div class="section-tag">8 · Vercel Deployment</div>
+
+  <div class="flow">
+    <div class="flow-step active">vercel link</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Neon DB (Marketplace)</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Blob Storage (Marketplace)</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Resend (Marketplace)</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">vercel env pull</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Deploy</div>
+  </div>
+
+  <table style="margin-top:1.5rem;">
+    <thead><tr><th>Service</th><th>Vercel Integration</th><th>Env Vars (auto-provisioned)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Neon Postgres</td>
+        <td><span class="mono">vercel integration add neon</span></td>
+        <td><span class="mono">POSTGRES_URL</span>, <span class="mono">POSTGRES_URL_NON_POOLING</span></td>
+      </tr>
+      <tr>
+        <td>Vercel Blob</td>
+        <td>Automatisch bei Vercel-Projekten</td>
+        <td><span class="mono">BLOB_READ_WRITE_TOKEN</span></td>
+      </tr>
+      <tr>
+        <td>Resend</td>
+        <td><span class="mono">vercel integration add resend</span></td>
+        <td><span class="mono">RESEND_API_KEY</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:1.5rem;">
+    <h4 style="font-size:0.75rem;font-weight:700;color:var(--green-dark);margin-bottom:0.5rem;">Eigene Env Vars</h4>
+    <table>
+      <thead><tr><th>Variable</th><th>Beschreibung</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">PAYLOAD_SECRET</span></td><td>Encryption Key für Payload Auth (mind. 32 Zeichen)</td></tr>
+        <tr><td><span class="mono">NEXT_PUBLIC_SERVER_URL</span></td><td>Öffentliche URL (z.B. https://erl-braeu.de)</td></tr>
+        <tr><td><span class="mono">REVALIDATION_KEY</span></td><td>Secret für ISR Revalidation Webhooks</td></tr>
+        <tr><td><span class="mono">CRON_SECRET</span></td><td>Secret für Scheduled Publish Jobs</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 9 · ROADMAP                             -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="roadmap">
+  <div class="section-tag">9 · Roadmap — Setup-Reihenfolge</div>
+
+  <table>
+    <thead><tr><th style="width:40px;">#</th><th>Schritt</th><th>Details</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>Payload Plugin installieren</td>
+        <td><span class="mono">/plugin install github:payloadcms/payload</span> in Claude Code</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>Projekt scaffolden</td>
+        <td><span class="mono">npx create-payload-app</span> mit Vercel-Website Template</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>Vercel verlinken + Integrations</td>
+        <td><span class="mono">vercel link</span> → Neon + Blob + Resend via Marketplace</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>CLAUDE.md erstellen</td>
+        <td>Projekt-Kontext, Design-System, Konventionen</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td>Design-System → Tailwind</td>
+        <td>Farben, Fonts, Spacing aus design-system.html in tailwind.config.ts</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>6</strong></td>
+        <td>Tooling einrichten</td>
+        <td>ESLint + Prettier + Husky + lint-staged</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>7</strong></td>
+        <td>Shared Fields definieren</td>
+        <td>CTA, Breadcrumb, Section-Label, Slug — wiederverwendbar</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>8</strong></td>
+        <td>Globals implementieren (7)</td>
+        <td>Navigation, Footer, SEO, Contact, Opening Hours, Sticky CTA, Contact</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>9</strong></td>
+        <td>Collections implementieren (~10)</td>
+        <td>Pages, Rooms, Beers, Events, Posts, Menu etc.</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>10</strong></td>
+        <td>Erste 3 Blocks als Pattern</td>
+        <td>HeroCinematic + Welcome + Pillars — Template für alle weiteren</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>11</strong></td>
+        <td>Restliche 17 Blocks</td>
+        <td>Parallelisierbar — Figma → Config → Component</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>12</strong></td>
+        <td>Layout + Page Rendering</td>
+        <td>RenderBlocks, Header, Footer, [slug] Pages</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>13</strong></td>
+        <td>SEO + Redirects</td>
+        <td>Plugin-Konfiguration + generateMetadata()</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>14</strong></td>
+        <td>E-Mail Templates</td>
+        <td>React Email + Resend für Kontakt & Buchung</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>15</strong></td>
+        <td>Seed Data + Content</td>
+        <td>Beispiel-Content aus HTML-Prototypen extrahieren</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+      <tr>
+        <td><strong>16</strong></td>
+        <td>Production Deploy</td>
+        <td>Domain anbinden, Analytics, Speed Insights</td>
+        <td><span class="badge badge-todo">TODO</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- FOOTER                                  -->
+<!-- ════════════════════════════════════════ -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Architektur-Übersicht — Erl-Bräu & Geiselhöringer Hof · PayloadCMS v3 + Next.js + Vercel · Stand: März 2026
+</div>
+
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konzerte & Live-Musik — Geiselhöringer Hof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+/* ——— NAV VARIANTE D ——— */
+.nav-d {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+}
+.nav-d-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.05em; text-decoration: none;
+}
+.nav-d-logo span { color: var(--gold); }
+.nav-d-center { display: flex; gap: 2rem; list-style: none; }
+.nav-d-center a {
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.nav-d-center a:hover { opacity: 1; color: var(--gold-light); }
+.nav-d-right { display: flex; align-items: center; gap: 1rem; }
+.nav-d-cta {
+  display: inline-block; padding: 0.45rem 1.2rem;
+  background: var(--gold); color: var(--text-dark);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none; transition: background 0.2s;
+}
+.nav-d-cta:hover { background: var(--gold-light); }
+.nav-d-burger {
+  width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; cursor: pointer; transition: border-color 0.2s;
+}
+.nav-d-burger:hover { border-color: var(--gold); }
+.nav-d-burger span { width: 18px; height: 1.5px; background: var(--cream); transition: background 0.2s; }
+.nav-d-burger:hover span { background: var(--gold); }
+
+/* Hamburger Overlay — Cream */
+.nav-d-overlay {
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+  display: none; grid-template-columns: 1fr 1fr;
+  background: var(--cream); padding: 3rem 4rem; gap: 3rem;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+}
+.nav-d-overlay.open { display: grid; }
+.nav-d-overlay-col h4 {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-d-overlay-col h4::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; max-width: 40px; }
+.nav-d-overlay-col a {
+  display: block; padding: 0.5rem 0; color: #3a2e1e;
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; text-decoration: none;
+  transition: color 0.15s; border-bottom: 1px solid rgba(2,107,48,0.06);
+}
+.nav-d-overlay-col a:hover { color: var(--green); }
+.nav-d-overlay-contact {
+  grid-column: span 2; display: flex; gap: 2rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(2,107,48,0.1);
+}
+.nav-d-overlay-contact a {
+  display: flex; align-items: center; gap: 0.4rem;
+  color: #5a4e3e; font-size: 0.75rem; text-decoration: none;
+}
+.nav-d-overlay-contact a:hover { color: var(--green); }
+.nav-d-overlay-contact i { font-size: 1rem; color: var(--green); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .nav-d { padding: 0 1.5rem; }
+  .nav-d-center { display: none; }
+  .nav-d-overlay { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 1.5rem; }
+  .nav-d-overlay-contact { grid-column: span 1; flex-direction: column; gap: 0.8rem; }
+}
+
+
+
+/* ——— HERO A2 (Cinematic) ——— */
+.hero-a2 {
+  position: relative; min-height: 540px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: end;
+  margin-top: 60px;
+}
+.hero-a2-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-a2-bg img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.hero-a2-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(1,45,20,0.92) 0%, rgba(1,45,20,0.75) 45%, rgba(0,0,0,0.2) 100%);
+}
+.hero-a2-text {
+  position: relative; z-index: 2;
+  padding: 4rem;
+}
+.hero-a2-text .breadcrumb {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-a2-text .breadcrumb span { opacity: 0.5; }
+.hero-a2-text h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 900; line-height: 1.08; color: var(--white); margin-bottom: 1.2rem;
+}
+.hero-a2-text p {
+  font-family: 'EB Garamond', serif; font-size: 1.08rem;
+  color: rgba(255,255,255,0.85); max-width: 440px; line-height: 1.75; margin-bottom: 2rem;
+}
+.hero-a2-text .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-a2-meta {
+  position: relative; z-index: 2;
+  align-self: end; padding: 0 4rem 4rem 0;
+  display: flex; gap: 0; justify-self: end;
+}
+.hero-a2-meta-item {
+  text-align: center; padding: 1.2rem 2rem;
+  background: rgba(1,77,34,0.6); backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hero-a2-meta-item:last-child { border-right: none; }
+.hero-a2-meta-item .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); display: block; line-height: 1; }
+.hero-a2-meta-item .label { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.3rem; display: block; }
+
+/* ——— BUTTONS ——— */
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.8rem; background: var(--gold); color: var(--text-dark);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  border: none; cursor: pointer; text-decoration: none; transition: background 0.2s;
+}
+.btn-gold:hover { background: var(--gold-light); }
+.btn-outline-w {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.8rem; background: transparent; color: var(--white);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 2px solid rgba(255,255,255,0.4); cursor: pointer; text-decoration: none; transition: border-color 0.2s;
+}
+.btn-outline-w:hover { border-color: var(--white); }
+.btn-green {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.8rem; background: var(--green); color: var(--white);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  border: none; cursor: pointer; text-decoration: none; transition: background 0.2s;
+}
+.btn-green:hover { background: var(--green-light); }
+
+/* ——— CONTENT SECTIONS ——— */
+.section { padding: 5rem 4rem; }
+.section-tag {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 0.6rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.section-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.section-title {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 900; color: var(--green-dark); margin-bottom: 0.6rem; line-height: 1.15;
+}
+.section-subtitle {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; color: #5a4e3e;
+  line-height: 1.75; max-width: 680px; margin-bottom: 2rem;
+}
+
+/* Text Section */
+.text-section { background: var(--white); }
+.text-content { max-width: 740px; }
+.text-content p { font-size: 0.95rem; line-height: 1.85; color: #3a3226; margin-bottom: 1.2rem; }
+
+/* Timeline */
+.timeline { background: var(--cream); }
+.timeline-list { max-width: 740px; }
+.timeline-item {
+  display: grid; grid-template-columns: 140px 1fr; gap: 2rem;
+  padding: 2rem 0; border-bottom: 1px solid var(--cream-dark);
+  position: relative;
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-date {
+  font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+  color: var(--gold); padding-top: 0.2rem;
+}
+.timeline-content h4 {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--green-dark); margin-bottom: 0.5rem;
+}
+.timeline-content p { font-size: 0.9rem; line-height: 1.75; color: #5a4e3e; }
+.timeline-badge {
+  display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; background: var(--green); color: var(--white);
+  padding: 0.25rem 0.8rem; margin-bottom: 0.5rem;
+}
+
+/* Features */
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;
+}
+.feature-card {
+  background: var(--white); padding: 2rem; border: 1px solid var(--cream-dark);
+  text-align: center; transition: border-color 0.2s;
+}
+.feature-card:hover { border-color: var(--gold); }
+.feature-card i { font-size: 2rem; color: var(--green); margin-bottom: 1rem; display: block; }
+.feature-card h4 {
+  font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+  color: var(--green-dark); margin-bottom: 0.4rem;
+}
+.feature-card p { font-size: 0.82rem; line-height: 1.6; color: #5a4e3e; }
+
+/* Inquiry Form */
+.inquiry { background: var(--white); }
+.inquiry-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; }
+.inquiry-info h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+  color: var(--green-dark); margin-bottom: 1.5rem;
+}
+.inquiry-contact-item {
+  display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1.2rem;
+}
+.inquiry-contact-item i { font-size: 1.2rem; color: var(--green); margin-top: 0.15rem; }
+.inquiry-contact-item span { font-size: 0.88rem; color: #3a3226; line-height: 1.6; }
+.inquiry-contact-item a { color: var(--green); text-decoration: none; }
+.inquiry-contact-item a:hover { color: var(--gold); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--green-dark); margin-bottom: 0.4rem;
+}
+.form-group input, .form-group select, .form-group textarea {
+  padding: 0.75rem 1rem; border: 1px solid var(--cream-dark); background: var(--cream);
+  font-family: 'Lato', sans-serif; font-size: 0.88rem; color: var(--text-dark);
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--green);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+/* ——— FOOTER B ——— */
+.footer-b-cta {
+  background: var(--green); padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-b-cta-text h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.3rem; }
+.footer-b-cta-text p { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+.footer-b-cta-actions { display: flex; gap: 1rem; align-items: center; }
+.footer-b-cta-actions a {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.8rem; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; border: none;
+}
+.footer-b-cta-actions .cta-gold { background: var(--gold); color: var(--text-dark); }
+.footer-b-cta-actions .cta-w { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4); }
+
+.footer-b {
+  background: var(--text-dark); color: rgba(255,255,255,0.5);
+  padding: 2.5rem 4rem;
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: 3rem; align-items: center;
+}
+.footer-b-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+.footer-b-address { font-size: 0.78rem; line-height: 1.7; margin-top: 0.3rem; }
+.footer-b-links { display: flex; flex-direction: column; gap: 0.4rem; }
+.footer-b-links a { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-b-links a:hover { color: var(--gold-light); }
+.footer-b-social { display: flex; gap: 0.8rem; }
+.footer-b-social a {
+  width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.footer-b-social a i { font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+.footer-b-social a:hover { border-color: var(--gold); }
+.footer-b-social a:hover i { color: var(--gold); }
+.footer-b-bottom {
+  background: var(--text-dark); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 1.2rem 4rem; text-align: center;
+  font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.25);
+}
+
+/* ——— RESPONSIVE ——— */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .hero-a2 { grid-template-columns: 1fr; min-height: auto; }
+  .hero-a2-text { padding: 2.5rem 2rem; }
+  .hero-a2-meta { display: none; }
+  .section { padding: 3rem 2rem; }
+  .inquiry-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .footer-b-cta { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .footer-b { grid-template-columns: 1fr; text-align: center; }
+}
+</style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<!-- NAV — Variante D: Kompakt + Hamburger -->
+<nav class="nav-d">
+  <a href="index.html" class="nav-d-logo">Erl-Bräu & <span>Geiselhöringer Hof</span></a>
+  <ul class="nav-d-center">
+    <li><a href="gasthof-restaurant.html">Restaurant</a></li>
+    <li><a href="gasthof-hotel.html">Hotel</a></li>
+    <li><a href="hof-willkommen.html">Geiselhöringer Hof</a></li>
+    <li><a href="gasthof-kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="nav-d-right">
+    <a href="gasthof-kontakt.html" class="nav-d-cta">Reservierung</a>
+    <div class="nav-d-burger" onclick="document.querySelector('.nav-d-overlay').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- NAV OVERLAY -->
+<div class="nav-d-overlay">
+  <div class="nav-d-overlay-col">
+    <h4>Brauereigasthof Erl-Bräu</h4>
+    <a href="gasthof-willkommen.html">Willkommen & Über uns</a>
+    <a href="gasthof-restaurant.html">Restaurant & Speisekarte</a>
+    <a href="gasthof-hotel.html">Hotel & Zimmer</a>
+    <a href="gasthof-tagungen.html">Tagungen & Seminare</a>
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+    <a href="gasthof-360tour.html">360° Rundgang</a>
+  </div>
+  <div class="nav-d-overlay-col">
+    <h4>Geiselhöringer Hof</h4>
+    <a href="hof-willkommen.html">Willkommen</a>
+    <a href="hof-hochzeiten.html">Hochzeiten</a>
+    <a href="hof-geburtstag.html">Geburtstage</a>
+    <a href="hof-konzerte.html">Konzerte</a>
+    <a href="hof-galerie.html">Galerie</a>
+    <a href="hof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="nav-d-overlay-contact">
+    <a href="gasthof-kontakt.html"><i class="ph-thin ph-map-pin"></i> Stadtplatz 17, Geiselhöring</a>
+    <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="mailto:brauereigasthof-erl@t-online.de"><i class="ph-thin ph-envelope-simple"></i> E-Mail</a>
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i> Instagram</a>
+  </div>
+</div>
+
+<!-- ══════ HERO A2 — Cinematic ══════ -->
+<section class="hero-a2">
+  <div class="hero-a2-bg">
+    <img src="gasthof-erl-braeu/09-saal-veranstaltungen/saal-konzert-buehne-chor-orchester.jpg" alt="Konzert im Festsaal des Geiselhöringer Hofs">
+  </div>
+  <div class="hero-a2-text">
+    <div class="breadcrumb">Geiselhöringer Hof <span>&#9670;</span> Konzerte</div>
+    <h1>Konzerte &amp; Live-Musik</h1>
+    <p>Professionelle Bühne und einzigartige Akustik im historischen Festsaal für Konzerte, Chorauftritte und Kulturveranstaltungen.</p>
+    <div class="hero-actions">
+      <a href="#anfrage" class="btn-gold">Konzert anfragen</a>
+      <a href="hof-galerie.html" class="btn-outline-w">Galerie</a>
+    </div>
+  </div>
+  <div class="hero-a2-meta">
+    <div class="hero-a2-meta-item">
+      <span class="num">450</span>
+      <span class="label">Plätze</span>
+    </div>
+    <div class="hero-a2-meta-item">
+      <span class="num">1</span>
+      <span class="label">Bühne</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TEXT: Konzerte im Geiselhöringer Hof ══════ -->
+<section class="section text-section">
+  <div class="section-tag">Live-Musik & Kultur</div>
+  <h2 class="section-title">Der Festsaal als Konzertbühne</h2>
+  <div class="text-content">
+    <p>Der Geiselhöringer Hof ist weit mehr als ein Veranstaltungssaal — er ist eine Bühne für die Kultur der Region. Seit Jahrzehnten finden hier Konzerte statt, die Menschen aus der ganzen Umgebung zusammenbringen: von der traditionellen Blasmusik über Chorkonzerte bis hin zu modernen Liveacts.</p>
+    <p>Die hervorragende Akustik des historischen Saals, die großzügige Bühne und die flexible Bestuhlung machen den Geiselhöringer Hof zur idealen Location für Veranstaltungen jeder Größe. Ob Liedertafel, Blasmusikkonzert oder Choraufführung — der Saal bietet Platz für bis zu 450 Gäste und verfügt über eine professionelle technische Ausstattung.</p>
+    <p>Auf Wunsch übernehmen wir die komplette gastronomische Betreuung Ihrer Veranstaltung — von der Pause-Bewirtung bis zum festlichen Abendmenü. Sprechen Sie uns an, wir beraten Sie gerne persönlich.</p>
+  </div>
+</section>
+
+<!-- ══════ TIMELINE: Kommende Konzerte ══════ -->
+<section class="section timeline">
+  <div class="section-tag">Veranstaltungen</div>
+  <h2 class="section-title">Kommende Konzerte</h2>
+  <p class="section-subtitle">Aktuelle Termine und Vorschau auf kommende Veranstaltungen im Geiselhöringer Hof.</p>
+  <div class="timeline-list">
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-badge">Konzert</span><br>
+        Sa, 12. April 2026
+      </div>
+      <div class="timeline-content">
+        <h4>Frühjahrskonzert der Stadtkapelle Geiselhöring</h4>
+        <p>Die Stadtkapelle Geiselhöring lädt zum traditionellen Frühjahrskonzert ein. Ein Abend voller sinfonischer Blasmusik mit Werken von der Klassik bis zur Moderne. Einlass ab 19:00 Uhr, Beginn 20:00 Uhr.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-badge">Chorkonzert</span><br>
+        So, 17. Mai 2026
+      </div>
+      <div class="timeline-content">
+        <h4>Liedertafel Geiselhöring — Jubiläumskonzert</h4>
+        <p>Die Liedertafel feiert ihr Jubiläum mit einem großen Chorkonzert. Gastchöre aus der Region sorgen für ein abwechslungsreiches Programm. Beginn 18:00 Uhr, Eintritt frei — Spenden willkommen.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-badge">Live-Musik</span><br>
+        Fr, 19. Juni 2026
+      </div>
+      <div class="timeline-content">
+        <h4>Sommernacht der Blasmusik</h4>
+        <p>Ein Abend unter dem Motto „Musik verbindet": Drei Blaskapellen aus Niederbayern spielen auf — von böhmischer Polka bis zum konzertanten Marsch. Festliche Bewirtung durch den Brauereigasthof Erl-Bräu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FEATURES ══════ -->
+<section class="section" style="background: var(--white);">
+  <div class="section-tag">Ausstattung</div>
+  <h2 class="section-title">Alles für Ihre Veranstaltung</h2>
+  <p class="section-subtitle">Der Geiselhöringer Hof bietet professionelle Rahmenbedingungen für Konzerte und Kulturveranstaltungen jeder Größe.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <i class="ph-thin ph-microphone-stage"></i>
+      <h4>Bühne</h4>
+      <p>Großzügige Bühne mit professioneller Ausstattung für Bands, Chöre und Orchester.</p>
+    </div>
+    <div class="feature-card">
+      <i class="ph-thin ph-armchair"></i>
+      <h4>Bestuhlung flexibel</h4>
+      <p>Flexible Bestuhlung für bis zu 450 Gäste — Reihenbestuhlung, Tischgruppen oder Stehempfang.</p>
+    </div>
+    <div class="feature-card">
+      <i class="ph-thin ph-fork-knife"></i>
+      <h4>Gastronomie</h4>
+      <p>Bewirtung durch den Brauereigasthof Erl-Bräu — von der Pause bis zum Festmenü.</p>
+    </div>
+    <div class="feature-card">
+      <i class="ph-thin ph-coat-hanger"></i>
+      <h4>Garderobe</h4>
+      <p>Bewachte Garderobe im Eingangsbereich für Ihre Gäste.</p>
+    </div>
+    <div class="feature-card">
+      <i class="ph-thin ph-car"></i>
+      <h4>Parkplätze</h4>
+      <p>Ausreichend Parkplätze direkt am Geiselhöringer Hof und in unmittelbarer Nähe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ANFRAGE ══════ -->
+<section class="section inquiry" id="anfrage">
+  <div class="section-tag">Kontakt</div>
+  <h2 class="section-title">Konzert anfragen</h2>
+  <p class="section-subtitle">Planen Sie eine Veranstaltung im Geiselhöringer Hof? Wir beraten Sie gerne persönlich.</p>
+  <div class="inquiry-grid">
+    <div class="inquiry-info">
+      <h3>So erreichen Sie uns</h3>
+      <div class="inquiry-contact-item">
+        <i class="ph-thin ph-map-pin"></i>
+        <span>Stadtplatz 17<br>94333 Geiselhöring</span>
+      </div>
+      <div class="inquiry-contact-item">
+        <i class="ph-thin ph-phone"></i>
+        <span><a href="tel:09423902087">09423-902087</a></span>
+      </div>
+      <div class="inquiry-contact-item">
+        <i class="ph-thin ph-envelope-simple"></i>
+        <span><a href="mailto:brauereigasthof-erl@t-online.de">brauereigasthof-erl@t-online.de</a></span>
+      </div>
+      <div class="inquiry-contact-item">
+        <i class="ph-thin ph-info"></i>
+        <span>Der Geiselhöringer Hof wird vom Brauereigasthof Erl-Bräu bewirtschaftet.</span>
+      </div>
+    </div>
+    <div>
+      <form>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="org">Organisation / Verein</label>
+            <input type="text" id="org" placeholder="z. B. Stadtkapelle Geiselhöring">
+          </div>
+          <div class="form-group">
+            <label for="contact">Ansprechpartner</label>
+            <input type="text" id="contact" placeholder="Vor- und Nachname">
+          </div>
+          <div class="form-group">
+            <label for="email">E-Mail</label>
+            <input type="email" id="email" placeholder="ihre@email.de">
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefon</label>
+            <input type="tel" id="phone" placeholder="09423 ...">
+          </div>
+          <div class="form-group">
+            <label for="event-type">Art der Veranstaltung</label>
+            <select id="event-type">
+              <option value="">Bitte wählen</option>
+              <option>Konzert</option>
+              <option>Chorkonzert</option>
+              <option>Blasmusik</option>
+              <option>Theateraufführung</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Wunschtermin</label>
+            <input type="date" id="date">
+          </div>
+          <div class="form-group">
+            <label for="guests">Erwartete Besucher</label>
+            <input type="number" id="guests" placeholder="ca. 200">
+          </div>
+          <div class="form-group">
+            <label for="tech">Technische Anforderungen</label>
+            <input type="text" id="tech" placeholder="z. B. Mikrofone, Beleuchtung">
+          </div>
+          <div class="form-group full">
+            <label for="message">Nachricht</label>
+            <textarea id="message" placeholder="Erzählen Sie uns von Ihrer Veranstaltung..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn-green">Anfrage senden</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER B ══════ -->
+<div class="footer-b-cta">
+  <div class="footer-b-cta-text">
+    <h3>Veranstaltung anfragen?</h3>
+    <p>Wir beraten Sie persönlich — rufen Sie an oder schreiben Sie uns.</p>
+  </div>
+  <div class="footer-b-cta-actions">
+    <a href="hof-kontakt.html" class="cta-gold">Anfrage stellen</a>
+    <a href="tel:09423902087" class="cta-w">09423-902087</a>
+  </div>
+</div>
+<footer class="footer-b">
+  <div>
+    <div class="footer-b-brand">Geiselhöringer Hof</div>
+    <div class="footer-b-address">Stadtplatz 17 · 94333 Geiselhöring<br>Ein Haus des Brauereigasthof Erl-Bräu</div>
+  </div>
+  <div class="footer-b-links">
+    <a href="hof-hochzeiten.html">Hochzeiten</a>
+    <a href="hof-geburtstag.html">Geburtstage</a>
+    <a href="hof-konzerte.html">Konzerte</a>
+    <a href="hof-galerie.html">Galerie</a>
+  </div>
+  <div class="footer-b-links">
+    <a href="hof-kontakt.html">Kontakt / Impressum</a>
+    <a href="#">Instagram</a>
+    <a href="#">Datenschutz</a>
+  </div>
+  <div class="footer-b-social">
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+    <a href="#"><i class="ph-thin ph-facebook-logo"></i></a>
+  </div>
+</footer>
+<div class="footer-b-bottom">
+  &copy; 2026 Brauereigasthof Erl-Bräu &amp; Geiselhöringer Hof · Geiselhöring
+</div>
+
+</body>
+</html>

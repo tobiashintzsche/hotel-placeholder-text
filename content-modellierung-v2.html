@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content-Modellierung V2 (Generisch) — Hotel CMS Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+  --blue: #1a6fb5; --purple: #7c3aed; --orange: #c2650a; --red: #dc2626;
+  --teal: #0d9488;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); font-size: 14px; }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+.header .v2 { display: inline-block; background: var(--gold); color: var(--text-dark); font-family: 'Lato', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.2rem 0.6rem; margin-left: 0.5rem; vertical-align: middle; }
+
+.toc { display: flex; gap: 0.6rem; padding: 1rem 4rem; background: var(--cream); border-bottom: 1px solid var(--cream-dark); flex-wrap: wrap; }
+.toc a { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-dark); text-decoration: none; padding: 0.25rem 0.6rem; border: 1px solid var(--cream-dark); transition: all 0.2s; }
+.toc a:hover { background: var(--green-dark); color: var(--white); }
+
+.section { padding: 2rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.section-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; }
+.section-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; }
+
+.b { padding: 0.15rem 0.5rem; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); display: inline-block; vertical-align: middle; }
+.b-req { background: var(--red); }
+.b-opt { background: #999; }
+.b-loc { background: var(--blue); }
+.b-noloc { background: var(--text-dark); }
+.b-sidebar { background: var(--purple); }
+.b-shared { background: var(--teal); }
+.b-cond { background: var(--orange); }
+.b-auto { background: var(--green); }
+.b-new { background: var(--gold); color: var(--text-dark); }
+
+.legend { display: flex; gap: 1rem; padding: 0.8rem 4rem; background: rgba(2,107,48,0.03); border-bottom: 1px solid var(--cream-dark); flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 0.3rem; font-size: 0.62rem; }
+
+.comp { border: 1px solid var(--cream-dark); margin-bottom: 1.2rem; background: var(--white); }
+.comp-head { padding: 0.7rem 1rem; background: var(--cream); border-bottom: 1px solid var(--cream-dark); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.comp-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--green-dark); font-weight: 700; }
+.comp-slug { font-size: 0.58rem; font-family: monospace; color: #999; }
+.comp-body { padding: 0.8rem 1rem; }
+.comp-note { font-size: 0.7rem; color: #666; padding: 0.6rem 0.8rem; background: rgba(2,107,48,0.04); border-left: 3px solid var(--green); margin-bottom: 0.6rem; line-height: 1.5; }
+.comp-note.warn { border-left-color: var(--orange); background: rgba(194,101,10,0.04); }
+.comp-note.idea { border-left-color: var(--blue); background: rgba(26,111,181,0.04); }
+.comp-note.v2 { border-left-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+.ft { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+.ft th { text-align: left; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); padding: 0.4rem 0.5rem; border-bottom: 2px solid var(--cream-dark); background: var(--cream); }
+.ft td { padding: 0.35rem 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.04); vertical-align: top; }
+.ft tr:last-child td { border-bottom: none; }
+.mono { font-family: monospace; font-size: 0.65rem; color: var(--green); background: rgba(2,107,48,0.06); padding: 0.1rem 0.3rem; }
+.fname { font-family: monospace; font-weight: 700; font-size: 0.68rem; white-space: nowrap; }
+.old { text-decoration: line-through; color: #ccc; font-size: 0.6rem; }
+.arrow { color: var(--gold); margin: 0 0.3rem; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.dt { width: 100%; border-collapse: collapse; font-size: 0.7rem; margin-bottom: 0.8rem; }
+.dt th { text-align: left; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); padding: 0.4rem 0.5rem; border-bottom: 2px solid var(--cream-dark); background: var(--cream); }
+.dt td { padding: 0.4rem 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); vertical-align: top; }
+
+@media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } .section { padding: 1.5rem 1.5rem; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Content-Modellierung <span>V2</span> <span class="v2">Generisch / Wiederverwendbar</span></h1>
+  <p>Hotel CMS Template — generische Code-Namen, projektspezifische Admin-Labels</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="b b-new">V2-NEU</span> Geändert vs. V1</div>
+  <div class="legend-item"><span class="b b-req">REQ</span> Pflicht</div>
+  <div class="legend-item"><span class="b b-opt">OPT</span> Optional</div>
+  <div class="legend-item"><span class="b b-loc">i18n</span> Lokalisiert</div>
+  <div class="legend-item"><span class="b b-sidebar">SIDEBAR</span></div>
+  <div class="legend-item"><span class="b b-shared">SHARED</span></div>
+  <div class="legend-item"><span class="b b-cond">COND</span></div>
+</div>
+
+<div class="toc">
+  <a href="#prinzip">Prinzip</a>
+  <a href="#renames">Rename-Map</a>
+  <a href="#brands">Multi-Brand</a>
+  <a href="#globals">Globals</a>
+  <a href="#heroes">Heroes</a>
+  <a href="#blocks">Content Blocks</a>
+  <a href="#collections">Collections</a>
+  <a href="#shared">Shared Fields</a>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- PRINZIP                                  -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="prinzip">
+  <div class="section-tag">Kernprinzip — Generisch im Code, spezifisch im Admin</div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Wie es funktioniert</h3>
+      <div class="comp-note v2">
+        <strong>Code-Ebene:</strong> Alle Feldnamen sind generisch und wiederverwendbar.<br>
+        <span class="mono">linkGroups</span>, <span class="mono">brand</span><br><br>
+        <strong>Admin-Ebene:</strong> Payload <span class="mono">label</span> + <span class="mono">admin.description</span> machen es projektspezifisch.<br>
+        <span class="mono">label: "Gasthof-Links"</span>, <span class="mono">admin.description: "Navigation für den Brauereigasthof"</span><br><br>
+        <strong>Ergebnis:</strong> Redakteure sehen "Gasthof" als Gruppen-Titel, Code sagt <span class="mono">linkGroups[0].groupLabel</span>. Nächstes Hotel-Projekt ändert nur Labels.
+      </div>
+
+      <table class="dt">
+        <tr><th>Ebene</th><th>Generisch (Code)</th><th>Spezifisch (Admin)</th></tr>
+        <tr><td>Feldname</td><td><span class="mono">linkGroups</span></td><td><span class="mono">label: "Navigations-Gruppen"</span></td></tr>
+        <tr><td>Collection slug</td><td><span class="mono">dining-rooms</span></td><td><span class="mono">labels: { singular: "Gastraum", plural: "Gasträume" }</span></td></tr>
+        <tr><td>Select-Optionen</td><td><span class="mono">value: "primary"</span></td><td><span class="mono">label: "Brauereigasthof"</span></td></tr>
+        <tr><td>Global slug</td><td><span class="mono">navigation</span></td><td><span class="mono">label: "Hauptnavigation"</span></td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Was sich pro Projekt ändert</h3>
+      <table class="dt">
+        <tr><th>Anpassbar (Labels)</th><th>Fix (Code)</th></tr>
+        <tr><td>Collection Labels (singular/plural)</td><td>Collection slugs</td></tr>
+        <tr><td>Feld-Labels + Beschreibungen</td><td>Feldnamen</td></tr>
+        <tr><td>Select-Option Labels</td><td>Select-Option Values</td></tr>
+        <tr><td>Admin Gruppen-Titel</td><td>Feld-Typen + Validierung</td></tr>
+        <tr><td>Block-Labels + Thumbnails</td><td>Block-Slug + Feld-Struktur</td></tr>
+        <tr><td>Brand-Anzahl + Brand-Namen</td><td>Multi-Brand Architektur</td></tr>
+      </table>
+
+      <div class="comp-note">
+        <strong>Tipp:</strong> Projektspezifische Labels in eine zentrale Datei <span class="mono">src/config/labels.ts</span> auslagern. Dort werden alle Labels, Descriptions und Select-Option-Labels definiert. So reicht eine Datei zum Anpassen für ein neues Hotel.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- RENAME MAP                               -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="renames" style="background:var(--cream);">
+  <div class="section-tag">Vollständige Rename-Map — V1 → V2</div>
+
+  <table class="dt">
+    <tr><th>V1 (projektspezifisch)</th><th></th><th>V2 (generisch)</th><th>Payload Admin Label (Erl-Bräu)</th><th>Kontext</th></tr>
+    <tr>
+      <td class="old">gasthofLinks + hofLinks</td><td class="arrow">→</td>
+      <td><span class="mono">linkGroups[].links</span></td>
+      <td>Gruppen-Labels: "Gasthof", "Hof"</td>
+      <td>Navigation, Footer — unbegrenzte Gruppen + Links + Children</td>
+    </tr>
+    <tr>
+      <td class="old">site: gasthof | hof | shared</td><td class="arrow">→</td>
+      <td><span class="mono">brand</span> (relationship → brands)</td>
+      <td>label: "Marke"</td>
+      <td>Pages, Posts, Events</td>
+    </tr>
+    <tr>
+      <td class="old">leftTag "Brauereigasthof"</td><td class="arrow">→</td>
+      <td><span class="mono">primaryTag</span></td>
+      <td>label: "Linke Seite — Oberkategorie"</td>
+      <td>heroSplit</td>
+    </tr>
+    <tr>
+      <td class="old">leftTitle / leftImage / leftCta</td><td class="arrow">→</td>
+      <td><span class="mono">primaryTitle / primaryImage / primaryCta</span></td>
+      <td>label: "Linke Seite"</td>
+      <td>heroSplit</td>
+    </tr>
+    <tr>
+      <td class="old">rightTitle / rightImage / rightCta</td><td class="arrow">→</td>
+      <td><span class="mono">secondaryTitle / secondaryImage / secondaryCta</span></td>
+      <td>label: "Rechte Seite"</td>
+      <td>heroSplit</td>
+    </tr>
+    <tr>
+      <td class="old">location: gasthof | hof</td><td class="arrow">→</td>
+      <td><span class="mono">venue</span> (relationship → venues)</td>
+      <td>label: "Veranstaltungsort"</td>
+      <td>Events</td>
+    </tr>
+    <tr>
+      <td class="old">menuCategories</td><td class="arrow">→</td>
+      <td><span class="mono">menu-categories</span></td>
+      <td>labels: { singular: "Speisekarte-Kategorie", plural: "Speisekarte" }</td>
+      <td>Collection slug bleibt generisch</td>
+    </tr>
+    <tr>
+      <td class="old">diningRooms</td><td class="arrow">→</td>
+      <td><span class="mono">venues</span></td>
+      <td>labels: { singular: "Raum / Ort", plural: "Räume & Orte" }</td>
+      <td>Generalisiert: nicht nur Gasträume, auch Biergarten, Terrasse etc.</td>
+    </tr>
+    <tr>
+      <td class="old">beers</td><td class="arrow">→</td>
+      <td><span class="mono">specialties</span></td>
+      <td>labels: { singular: "Spezialität", plural: "Spezialitäten" }</td>
+      <td>Nicht jedes Hotel hat Bier — könnte Wein, Käse etc. sein</td>
+    </tr>
+    <tr>
+      <td class="old">seasons</td><td class="arrow">→</td>
+      <td><span class="mono">highlights</span></td>
+      <td>labels: { singular: "Highlight", plural: "Saisonale Highlights" }</td>
+      <td>Breiter als nur Saisons</td>
+    </tr>
+    <tr>
+      <td class="old">weeklyMenu</td><td class="arrow">→</td>
+      <td><span class="mono">featured-menus</span></td>
+      <td>labels: { singular: "Wochenkarte", plural: "Wochenkarten" }</td>
+      <td>Könnte auch Tagesangebot etc. sein</td>
+    </tr>
+    <tr>
+      <td class="old">drinks</td><td class="arrow">→</td>
+      <td><span class="mono">beverages</span></td>
+      <td>labels: { singular: "Getränk", plural: "Getränkekarte" }</td>
+      <td>Semantisch sauberer</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- MULTI-BRAND                              -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="brands">
+  <div class="section-tag">Multi-Brand Architektur — generisch statt hardcoded</div>
+
+  <div class="comp-note v2">
+    <strong>V2-Änderung:</strong> Statt <span class="mono">site: select('gasthof' | 'hof' | 'shared')</span> jetzt eine eigene <strong>Brands Collection</strong>. So können beliebig viele Marken hinzugefügt werden, ohne Code zu ändern.
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head">
+        <div><span class="comp-title">Brands</span> <span class="comp-slug">collection: brands</span></div>
+        <span class="b b-new">V2-NEU</span>
+      </div>
+      <div class="comp-body">
+        <div class="comp-note idea">Ersetzt den hardcoded <span class="mono">site: select</span>. Jedes Hotel-Projekt definiert seine Marken als Dokumente in dieser Collection.</div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+          <tr><td class="fname">name</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>useAsTitle. "Brauereigasthof Erl-Bräu"</td></tr>
+          <tr><td class="fname">slug</td><td>text</td><td><span class="b b-auto">AUTO</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>unique. "erl-braeu"</td></tr>
+          <tr><td class="fname">shortName</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Gasthof" — für Badges, Tags</td></tr>
+          <tr><td class="fname">logo</td><td>upload</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Brand-spezifisches Logo</td></tr>
+          <tr><td class="fname">colorAccent</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Hex-Farbe für Brand-Akzent</td></tr>
+          <tr><td class="fname">isDefault</td><td>checkbox</td><td></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>Wird als Fallback verwendet</td></tr>
+        </table>
+        <p style="font-size:0.65rem;color:#999;margin-top:0.5rem;"><strong>Erl-Bräu Beispiel:</strong> 3 Dokumente → "Brauereigasthof" (slug: gasthof), "Geiselhöringer Hof" (slug: hof), "Übergreifend" (slug: shared, isDefault: true)</p>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <div><span class="comp-title">Venues</span> <span class="comp-slug">collection: venues</span></div>
+        <span class="b b-new">V2-NEU</span>
+      </div>
+      <div class="comp-body">
+        <div class="comp-note idea">Ersetzt <span class="old">diningRooms</span>. Generisch: Gasträume, Biergarten, Tagungsräume, Terrasse, Kapelle etc.</div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+          <tr><td class="fname">name</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>useAsTitle</td></tr>
+          <tr><td class="fname">slug</td><td>text</td><td><span class="b b-auto">AUTO</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">type</td><td>select</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>indoor | outdoor | mixed</td></tr>
+          <tr><td class="fname">brand</td><td>relationship</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>→ brands</td></tr>
+          <tr><td class="fname">tag</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Biergarten" / "Beer Garden"</td></tr>
+          <tr><td class="fname">description</td><td>textarea</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+          <tr><td class="fname">image</td><td>upload</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td></td></tr>
+          <tr><td class="fname">capacity</td><td>number</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-note v2" style="margin-top:0.5rem;">
+    <strong>Brand-Referenz überall:</strong> Pages, Posts, Events, Rooms, Venues — alle bekommen ein <span class="mono">brand: relationship → brands</span> Feld (statt hardcoded select). Filtern im Frontend: <span class="mono">where: { brand: { equals: currentBrand.id } }</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- GLOBALS V2                               -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="globals" style="background:var(--cream);">
+  <div class="section-tag">Globals V2 — generische Feldnamen</div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Navigation</span> <span class="comp-slug">global: navigation</span></div>
+      <span class="b b-new">V2.1</span>
+    </div>
+    <div class="comp-body">
+      <div class="comp-note v2">
+        <strong>V2.1 — Flexible Link-Architektur:</strong> Statt <span class="old">primaryLinks + secondaryLinks</span> jetzt ein einzelnes <span class="mono">linkGroups</span>-Array. Jede Gruppe kann ein Label (als Gruppen-Titel) und beliebig viele Links haben. Links können selbst wieder Children haben (Mega-Menu). Unbegrenzte Anzahl an Gruppen und Links.
+      </div>
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+        <tr><td class="fname">logo</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        <tr><td class="fname">linkGroups</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td>Unbegrenzt. Jede Gruppe = eine Nav-Sektion</td></tr>
+        <tr><td class="fname">→ groupLabel</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>Gruppen-Titel, z.B. "Gasthof" oder "Hof". Leer = Links direkt in der Nav</td></tr>
+        <tr><td class="fname">→ brand</td><td>relationship</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>→ brands. Verknüpft Gruppe mit Marke (für Styling/Filterung)</td></tr>
+        <tr><td class="fname">→ links</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td>minRows: 1. Unbegrenzt.</td></tr>
+        <tr><td class="fname">&nbsp;&nbsp;→ label</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>"Speisekarte" / "Menu"</td></tr>
+        <tr><td class="fname">&nbsp;&nbsp;→ url</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>Leer = nur Titel (Dropdown-Trigger)</td></tr>
+        <tr><td class="fname">&nbsp;&nbsp;→ openInNewTab</td><td>checkbox</td><td></td><td><span class="b b-noloc">—</span></td><td>Für externe Links</td></tr>
+        <tr><td class="fname">&nbsp;&nbsp;→ children</td><td>array</td><td><span class="b b-opt">OPT</span></td><td></td><td>Sub-Links (Dropdown/Mega-Menu)</td></tr>
+        <tr><td class="fname">&nbsp;&nbsp;&nbsp;&nbsp;→ label</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        <tr><td class="fname">&nbsp;&nbsp;&nbsp;&nbsp;→ url</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        <tr><td class="fname">&nbsp;&nbsp;&nbsp;&nbsp;→ description</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>Kurzbeschreibung für Mega-Menu</td></tr>
+        <tr><td class="fname">cta</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+      </table>
+      <div class="comp-note idea" style="margin-top:0.5rem;">
+        <strong>Erl-Bräu Beispiel:</strong> 2 linkGroups — Gruppe 1: groupLabel="Gasthof", brand=gasthof, links=[Speisekarte, Biergarten, Gasträume...]. Gruppe 2: groupLabel="Hof", brand=hof, links=[Zimmer, Events...].<br>
+        <strong>Single-Brand Hotel:</strong> 1 linkGroup ohne groupLabel — Links erscheinen direkt in der Nav.
+      </div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Footer</span> <span class="comp-slug">global: footer</span></div>
+      <span class="b b-new">V2</span>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>V1</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+        <tr><td class="fname">variant</td><td>select</td><td></td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span> classic|compact|premium</td></tr>
+        <tr><td class="fname">linkGroups</td><td>array</td><td><span class="old">gasthofLinks + hofLinks</span></td><td><span class="b b-req">REQ</span></td><td></td><td>Gleiche Struktur wie Navigation.linkGroups</td></tr>
+        <tr><td class="fname">socialLinks</td><td>array {platform, url}</td><td></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        <tr><td class="fname">tagline</td><td>text</td><td><span class="old">motto</span></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>Generischer als "Motto"</td></tr>
+        <tr><td class="fname">ctaBand</td><td>group</td><td></td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-cond">COND</span> variant=premium</td></tr>
+        <tr><td class="fname">newsletter</td><td>group</td><td></td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-cond">COND</span> variant≠compact</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Contact</span> <span class="comp-slug">global: contact</span></div></div>
+      <div class="comp-body">
+        <p style="font-size:0.68rem;color:#999;margin-bottom:0.5rem;">Unverändert — war schon generisch.</p>
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th></tr>
+          <tr><td class="fname">address</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td></tr>
+          <tr><td class="fname">phone</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td></tr>
+          <tr><td class="fname">email</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td></tr>
+          <tr><td class="fname">directions</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td></tr>
+          <tr><td class="fname">parkingInfo</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Opening Hours / Sticky CTA / SEO</span></div></div>
+      <div class="comp-body">
+        <p style="font-size:0.68rem;color:#999;">Diese 3 Globals waren bereits generisch — keine Änderungen nötig. Siehe V1 für Details.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- HEROES V2                                -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="heroes">
+  <div class="section-tag">Heroes V2 — generische Feldnamen</div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Hero Split (Landing)</span> <span class="comp-slug">block: heroSplit</span></div>
+      <span class="b b-new">V2</span>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>V1</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+        <tr><td class="fname">primaryTag</td><td>text</td><td><span class="old">leftTag</span></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        <tr><td class="fname">primaryTitle</td><td>richText (min)</td><td><span class="old">leftTitle</span></td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        <tr><td class="fname">primarySubtitle</td><td>textarea</td><td><span class="old">leftSubtitle</span></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        <tr><td class="fname">primaryImage</td><td>upload</td><td><span class="old">leftImage</span></td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        <tr><td class="fname">primaryCta</td><td>group</td><td><span class="old">leftCta</span></td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        <tr><td class="fname">secondaryTag</td><td>text</td><td><span class="old">rightTag</span></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        <tr><td class="fname">secondaryTitle</td><td>richText (min)</td><td><span class="old">rightTitle</span></td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        <tr><td class="fname">secondarySubtitle</td><td>textarea</td><td><span class="old">rightSubtitle</span></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        <tr><td class="fname">secondaryImage</td><td>upload</td><td><span class="old">rightImage</span></td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        <tr><td class="fname">secondaryCta</td><td>group</td><td><span class="old">rightCta</span></td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        <tr><td class="fname">badge</td><td>group</td><td><span class="old">badgeMain + badgeSub</span></td><td><span class="b b-opt">OPT</span></td><td></td><td>Zusammengefasst in eine Gruppe</td></tr>
+        <tr><td class="fname">→ title</td><td>text</td><td></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Seit 1690"</td></tr>
+        <tr><td class="fname">→ subtitle</td><td>text</td><td></td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+      </table>
+      <div class="comp-note v2">
+        <strong>V2:</strong> left/right → primary/secondary. Badge als eigene Gruppe statt zwei lose Felder. Admin-Labels setzen: <span class="mono">primaryTitle.label: "Linke Seite — Titel"</span>.
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:0.72rem;color:#666;padding:0 0 0.5rem;">Hero Cinematic, Hero Split Info, Hero Compact — keine Änderungen nötig, waren bereits generisch (title, subtitle, image, ctas, breadcrumb, stats, infoboxRows).</p>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- CONTENT BLOCKS V2                        -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="blocks" style="background:var(--cream);">
+  <div class="section-tag">Content Blocks V2 — Änderungen</div>
+
+  <p style="font-size:0.72rem;color:#666;margin-bottom:1rem;">Die meisten Blocks waren bereits generisch. Nur folgende haben Änderungen:</p>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Feature Section</span> <span class="comp-slug">block: featureSection</span></div>
+      <span class="b b-new">V2</span>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>Feld</th><th>V1</th><th>V2</th><th>Begründung</th></tr>
+        <tr><td class="fname">seasonTag</td><td><span class="old">seasonTag</span></td><td><span class="mono">badge</span></td><td>Nicht nur Saison — könnte "Neu", "Beliebt", "Ausgezeichnet" sein</td></tr>
+      </table>
+      <p style="font-size:0.68rem;color:#999;margin-top:0.5rem;">Alle anderen Felder (sectionLabel, title, description, image, imagePosition, chips, checklist, cta) waren bereits generisch.</p>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Kontakt-Split</span> <span class="comp-slug">block: contactSection</span></div>
+      <span class="b b-new">V2</span>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>V1</th><th>V2</th><th>Begründung</th></tr>
+        <tr><td><span class="old">contactSplit</span></td><td><span class="mono">contactSection</span></td><td>"Split" ist ein Layout-Detail, nicht die Funktion</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <p style="font-size:0.72rem;color:#666;margin-top:1rem;"><strong>Unveränderte Blocks</strong> (waren bereits generisch): introBand, welcome, pillars, gallery, videoEmbed, seoBlock, giftCard, teamBlock, directions, tourTeaser, statsBar, heroCinematic, heroSplitInfo, heroCompact.</p>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- COLLECTIONS V2                           -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="collections">
+  <div class="section-tag">Collections V2 — generische Slugs + Brand-Referenz</div>
+
+  <table class="dt">
+    <tr><th>V1 Slug</th><th></th><th>V2 Slug</th><th>Admin Label (Erl-Bräu)</th><th>Brand-Feld</th><th>Begründung</th></tr>
+    <tr><td>pages</td><td class="arrow">→</td><td><span class="mono">pages</span></td><td>Seiten</td><td><span class="b b-req">REQ</span></td><td>Unverändert</td></tr>
+    <tr><td>posts</td><td class="arrow">→</td><td><span class="mono">posts</span></td><td>Blog / News</td><td><span class="b b-req">REQ</span></td><td>Unverändert</td></tr>
+    <tr><td>rooms</td><td class="arrow">→</td><td><span class="mono">rooms</span></td><td>Zimmer</td><td><span class="b b-opt">OPT</span></td><td>Unverändert — generisch genug</td></tr>
+    <tr><td>events</td><td class="arrow">→</td><td><span class="mono">events</span></td><td>Veranstaltungen</td><td><span class="b b-req">REQ</span></td><td>Unverändert</td></tr>
+    <tr><td>testimonials</td><td class="arrow">→</td><td><span class="mono">testimonials</span></td><td>Gästestimmen</td><td><span class="b b-opt">OPT</span></td><td>Unverändert</td></tr>
+    <tr><td class="old">beers</td><td class="arrow">→</td><td><span class="mono">specialties</span></td><td>Spezialitäten (Erl-Bräu: Biere)</td><td><span class="b b-opt">OPT</span></td><td>Nicht jedes Hotel braut Bier</td></tr>
+    <tr><td class="old">diningRooms</td><td class="arrow">→</td><td><span class="mono">venues</span></td><td>Räume & Orte</td><td><span class="b b-req">REQ</span></td><td>Generisch: Gasträume, Terrasse, Kapelle</td></tr>
+    <tr><td class="old">menuCategories</td><td class="arrow">→</td><td><span class="mono">menu-categories</span></td><td>Speisekarte</td><td>—</td><td>Slug mit Kebab-Case</td></tr>
+    <tr><td class="old">weeklyMenu</td><td class="arrow">→</td><td><span class="mono">featured-menus</span></td><td>Wochenkarte</td><td>—</td><td>Auch Tages-/Saisonkarte</td></tr>
+    <tr><td class="old">drinks</td><td class="arrow">→</td><td><span class="mono">beverages</span></td><td>Getränkekarte</td><td>—</td><td>Semantisch klarer</td></tr>
+    <tr><td class="old">seasons</td><td class="arrow">→</td><td><span class="mono">highlights</span></td><td>Saisonale Highlights</td><td>—</td><td>Breiter als nur Saisons</td></tr>
+    <tr><td>—</td><td class="arrow">→</td><td><span class="mono">brands</span></td><td>Marken</td><td>—</td><td><span class="b b-new">NEU</span></td></tr>
+    <tr><td>—</td><td class="arrow">→</td><td><span class="mono">categories</span></td><td>Kategorien</td><td>—</td><td>Für Posts</td></tr>
+    <tr><td>media</td><td class="arrow">→</td><td><span class="mono">media</span></td><td>Medien</td><td>—</td><td>Unverändert</td></tr>
+    <tr><td>users</td><td class="arrow">→</td><td><span class="mono">users</span></td><td>Benutzer</td><td>—</td><td>Unverändert</td></tr>
+  </table>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Specialties</span> <span class="comp-slug">collection: specialties</span></div>
+      <span class="b b-new">V2 — ersetzt beers</span>
+    </div>
+    <div class="comp-body">
+      <div class="comp-note v2">Generisch: Biere, Weine, Käsesorten, regionale Produkte — was auch immer das Hotel als Spezialität hat.</div>
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>V1-Name</th></tr>
+        <tr><td class="fname">name</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>useAsTitle. Eigenname</td></tr>
+        <tr><td class="fname">category</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td><span class="old">style</span> → breiter: "Helles" / "Rotwein" / "Hartkäse"</td></tr>
+        <tr><td class="fname">distinction</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td><span class="old">award</span> → Auszeichnung / Herkunft / Besonderheit</td></tr>
+        <tr><td class="fname">imagePrimary</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td><span class="old">imageFront</span></td></tr>
+        <tr><td class="fname">imageSecondary</td><td>upload</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td><span class="old">imageBack</span> → Rückseite, Detail etc.</td></tr>
+        <tr><td class="fname">details</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td><span class="old">abv</span> → generisch: "5,2%" / "750ml" / "12 Monate gereift"</td></tr>
+        <tr><td class="fname">brand</td><td>relationship</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>→ brands</td></tr>
+        <tr><td class="fname">sortOrder</td><td>number</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Events</span> <span class="comp-slug">collection: events</span></div>
+      <span class="b b-new">V2</span>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>Feld</th><th>V1</th><th>V2</th><th>Notizen</th></tr>
+        <tr><td class="fname">venue</td><td><span class="old">location: select(gasthof|hof)</span></td><td><span class="mono">venue: relationship → venues</span></td><td>Dynamisch statt hardcoded. Venue hat eigenes Brand-Feld.</td></tr>
+      </table>
+      <p style="font-size:0.68rem;color:#999;margin-top:0.5rem;">Alle anderen Felder (title, slug, description, date, image, brand) unverändert.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- SHARED FIELDS V2                         -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="shared" style="background:var(--cream);">
+  <div class="section-tag">Shared Fields V2 — erweitert</div>
+
+  <table class="dt">
+    <tr><th>Shared Field</th><th>Datei</th><th>V2-Änderung</th></tr>
+    <tr>
+      <td><strong>CTA Group</strong></td>
+      <td><span class="mono">fields/cta.ts</span></td>
+      <td>Unverändert — war generisch</td>
+    </tr>
+    <tr>
+      <td><strong>CTA Array</strong></td>
+      <td><span class="mono">fields/ctas.ts</span></td>
+      <td>Unverändert</td>
+    </tr>
+    <tr>
+      <td><strong>Breadcrumb</strong></td>
+      <td><span class="mono">fields/breadcrumb.ts</span></td>
+      <td>Unverändert</td>
+    </tr>
+    <tr>
+      <td><strong>Section Label</strong></td>
+      <td><span class="mono">fields/section-label.ts</span></td>
+      <td>Unverändert</td>
+    </tr>
+    <tr>
+      <td><strong>Slug</strong></td>
+      <td><span class="mono">fields/slug.ts</span></td>
+      <td>Unverändert</td>
+    </tr>
+    <tr>
+      <td><strong>Icon+Label</strong></td>
+      <td><span class="mono">fields/icon-label.ts</span></td>
+      <td>Unverändert</td>
+    </tr>
+    <tr>
+      <td><strong>Link Groups</strong></td>
+      <td><span class="mono">fields/link-groups.ts</span></td>
+      <td><span class="b b-new">NEU</span> — Array von Gruppen, jede mit optionalem Titel, Brand-Ref und unbegrenzten Links (mit Children). Für Navigation + Footer.</td>
+    </tr>
+    <tr>
+      <td><strong>Brand Ref</strong></td>
+      <td><span class="mono">fields/brand.ts</span></td>
+      <td><span class="b b-new">NEU</span> — Relationship → brands Collection. Sidebar-Position. Verwendet in Pages, Posts, Events, Rooms, Venues, Specialties.</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- LABELS CONFIG                            -->
+<!-- ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-tag">Projektspezifische Labels — zentrale Konfiguration</div>
+
+  <div class="comp-note v2">
+    <strong>Neue Datei: <span class="mono">src/config/labels.ts</span></strong><br>
+    Alle projektspezifischen Labels an einer Stelle. Beim nächsten Hotel-Projekt: nur diese Datei anpassen.
+  </div>
+
+  <div style="background:var(--text-dark);color:#e0ddd5;padding:1.2rem 1.5rem;font-family:monospace;font-size:0.68rem;line-height:1.8;overflow-x:auto;">
+<span style="color:#666;">// src/config/labels.ts — Erl-Bräu Beispiel</span><br>
+<br>
+<span style="color:var(--gold);">export const</span> labels = {<br>
+&nbsp;&nbsp;<span style="color:#aaa;">// Brands</span><br>
+&nbsp;&nbsp;brands: { singular: <span style="color:var(--gold-light);">'Marke'</span>, plural: <span style="color:var(--gold-light);">'Marken'</span> },<br>
+<br>
+&nbsp;&nbsp;<span style="color:#aaa;">// Navigation + Footer Link Groups</span><br>
+&nbsp;&nbsp;linkGroups: <span style="color:var(--gold-light);">'Navigations-Gruppen'</span>,<br>
+&nbsp;&nbsp;groupLabel: <span style="color:var(--gold-light);">'Gruppen-Titel'</span>,<br>
+<br>
+&nbsp;&nbsp;<span style="color:#aaa;">// Collections</span><br>
+&nbsp;&nbsp;specialties: { singular: <span style="color:var(--gold-light);">'Bier'</span>, plural: <span style="color:var(--gold-light);">'Biere'</span> },<br>
+&nbsp;&nbsp;venues: { singular: <span style="color:var(--gold-light);">'Gastraum'</span>, plural: <span style="color:var(--gold-light);">'Gasträume'</span> },<br>
+&nbsp;&nbsp;featuredMenus: { singular: <span style="color:var(--gold-light);">'Wochenkarte'</span>, plural: <span style="color:var(--gold-light);">'Wochenkarten'</span> },<br>
+&nbsp;&nbsp;beverages: { singular: <span style="color:var(--gold-light);">'Getränk'</span>, plural: <span style="color:var(--gold-light);">'Getränkekarte'</span> },<br>
+&nbsp;&nbsp;highlights: { singular: <span style="color:var(--gold-light);">'Saison-Highlight'</span>, plural: <span style="color:var(--gold-light);">'Saisonale Highlights'</span> },<br>
+<br>
+&nbsp;&nbsp;<span style="color:#aaa;">// Hero Split</span><br>
+&nbsp;&nbsp;heroSplit: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;primaryTag: <span style="color:var(--gold-light);">'Linke Seite — Oberkategorie'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;primaryTitle: <span style="color:var(--gold-light);">'Linke Seite — Titel'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;secondaryTag: <span style="color:var(--gold-light);">'Rechte Seite — Oberkategorie'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;secondaryTitle: <span style="color:var(--gold-light);">'Rechte Seite — Titel'</span>,<br>
+&nbsp;&nbsp;},<br>
+<br>
+&nbsp;&nbsp;<span style="color:#aaa;">// Specialty fields (Erl-Bräu = Bier)</span><br>
+&nbsp;&nbsp;specialty: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;category: <span style="color:var(--gold-light);">'Bierstil'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distinction: <span style="color:var(--gold-light);">'Auszeichnung'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;details: <span style="color:var(--gold-light);">'Alkoholgehalt'</span>,<br>
+&nbsp;&nbsp;},<br>
+} <span style="color:var(--gold);">as const</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- ZUSAMMENFASSUNG                          -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" style="background:var(--green-dark);color:var(--cream);">
+  <div class="section-tag" style="color:var(--gold);">V2 Zusammenfassung — Alle Änderungen</div>
+
+  <div class="two-col" style="gap:2rem;">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:0.8rem;">Renamed (12 Felder/Collections)</h3>
+      <ul style="font-size:0.72rem;line-height:2;color:var(--cream-dark);list-style:none;">
+        <li><span class="old" style="color:#888;">gasthofLinks + hofLinks</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">linkGroups[].links</span> (unbegrenzt)</li>
+        <li><span class="old" style="color:#888;">leftTitle/Image/Cta</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">primaryTitle/Image/Cta</span></li>
+        <li><span class="old" style="color:#888;">rightTitle/Image/Cta</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">secondaryTitle/Image/Cta</span></li>
+        <li><span class="old" style="color:#888;">site: select</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">brand: relationship</span></li>
+        <li><span class="old" style="color:#888;">beers</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">specialties</span></li>
+        <li><span class="old" style="color:#888;">diningRooms</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">venues</span></li>
+        <li><span class="old" style="color:#888;">weeklyMenu</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">featured-menus</span></li>
+        <li><span class="old" style="color:#888;">drinks</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">beverages</span></li>
+        <li><span class="old" style="color:#888;">seasons</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">highlights</span></li>
+        <li><span class="old" style="color:#888;">motto</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">tagline</span></li>
+        <li><span class="old" style="color:#888;">seasonTag</span> <span style="color:var(--gold);">→</span> <span class="mono" style="background:rgba(255,255,255,0.1);">badge</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:0.8rem;">Neu hinzugefügt</h3>
+      <ul style="font-size:0.72rem;line-height:2;color:var(--cream-dark);list-style:none;">
+        <li><span style="color:var(--gold);">+</span> Collection <span class="mono" style="background:rgba(255,255,255,0.1);">brands</span> (Multi-Brand-Architektur)</li>
+        <li><span style="color:var(--gold);">+</span> Shared Field <span class="mono" style="background:rgba(255,255,255,0.1);">fields/brand.ts</span></li>
+        <li><span style="color:var(--gold);">+</span> Shared Field <span class="mono" style="background:rgba(255,255,255,0.1);">fields/link-groups.ts</span></li>
+        <li><span style="color:var(--gold);">+</span> Config <span class="mono" style="background:rgba(255,255,255,0.1);">config/labels.ts</span> (zentrale Labels)</li>
+      </ul>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin:1.5rem 0 0.8rem;">Ergebnis</h3>
+      <ul style="font-size:0.72rem;line-height:2;color:var(--cream-dark);list-style:none;">
+        <li><strong style="color:var(--gold);">18 Blocks</strong> — alle generisch benannt</li>
+        <li><strong style="color:var(--gold);">14 Collections</strong> — +brands, generische Slugs</li>
+        <li><strong style="color:var(--gold);">7 Globals</strong> — linkGroups (unbegrenzt, verschachtelt)</li>
+        <li><strong style="color:var(--gold);">8 Shared Fields</strong> — +navLinks, +brand</li>
+        <li><strong style="color:var(--gold);">1 Labels-Config</strong> — einzige Datei die pro Projekt angepasst wird</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Content-Modellierung V2 (Generisch) — Hotel CMS Template · Stand: März 2026
+</div>
+
+</body>
+</html>

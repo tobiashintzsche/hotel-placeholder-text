@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content-Modellierung — Erl-Bräu & Geiselhöringer Hof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+  --blue: #1a6fb5; --purple: #7c3aed; --orange: #c2650a; --red: #dc2626;
+  --teal: #0d9488;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); font-size: 14px; }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.toc { display: flex; gap: 0.6rem; padding: 1rem 4rem; background: var(--cream); border-bottom: 1px solid var(--cream-dark); flex-wrap: wrap; }
+.toc a { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-dark); text-decoration: none; padding: 0.25rem 0.6rem; border: 1px solid var(--cream-dark); transition: all 0.2s; }
+.toc a:hover { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+
+.section { padding: 2rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.section-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; }
+.section-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; }
+
+/* Badges */
+.b { padding: 0.15rem 0.5rem; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); display: inline-block; vertical-align: middle; }
+.b-req { background: var(--red); }
+.b-opt { background: #999; }
+.b-loc { background: var(--blue); }
+.b-noloc { background: var(--text-dark); }
+.b-sidebar { background: var(--purple); }
+.b-shared { background: var(--teal); }
+.b-cond { background: var(--orange); }
+.b-auto { background: var(--green); }
+.b-merge { background: var(--gold); color: var(--text-dark); }
+
+/* Legend */
+.legend { display: flex; gap: 1.2rem; padding: 1rem 4rem; background: rgba(2,107,48,0.03); border-bottom: 1px solid var(--cream-dark); flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; }
+
+/* Component Card */
+.comp { border: 1px solid var(--cream-dark); margin-bottom: 1.5rem; background: var(--white); }
+.comp-head { padding: 0.8rem 1.2rem; background: var(--cream); border-bottom: 1px solid var(--cream-dark); display: flex; justify-content: space-between; align-items: center; }
+.comp-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-dark); font-weight: 700; }
+.comp-slug { font-size: 0.6rem; font-family: monospace; color: #999; }
+.comp-badges { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.comp-body { padding: 1rem 1.2rem; }
+.comp-note { font-size: 0.72rem; color: #666; padding: 0.8rem 1rem; background: rgba(2,107,48,0.04); border-left: 3px solid var(--green); margin-bottom: 0.8rem; line-height: 1.5; }
+.comp-warn { border-left-color: var(--orange); background: rgba(194,101,10,0.04); }
+.comp-idea { border-left-color: var(--blue); background: rgba(26,111,181,0.04); }
+
+/* Field table */
+.ft { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+.ft th { text-align: left; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-dark); padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--cream-dark); background: var(--cream); }
+.ft td { padding: 0.45rem 0.6rem; border-bottom: 1px solid rgba(0,0,0,0.04); vertical-align: top; }
+.ft tr:last-child td { border-bottom: none; }
+.mono { font-family: monospace; font-size: 0.68rem; color: var(--green); background: rgba(2,107,48,0.06); padding: 0.1rem 0.35rem; }
+.ft .fname { font-family: monospace; font-weight: 700; font-size: 0.7rem; white-space: nowrap; }
+
+/* Two-column layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } .section { padding: 1.5rem 1.5rem; } .legend { padding: 0.8rem 1.5rem; } }
+
+/* Decision table */
+.dt { width: 100%; border-collapse: collapse; font-size: 0.72rem; margin-bottom: 1rem; }
+.dt th { text-align: left; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--cream-dark); background: var(--cream); }
+.dt td { padding: 0.5rem 0.6rem; border-bottom: 1px solid rgba(0,0,0,0.05); vertical-align: top; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Content-<span>Modellierung</span></h1>
+  <p>Feld-Analyse für alle 35 Komponenten — Required/Optional, Lokalisierung, Sidebar, Shared Fields, Admin-UX</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="b b-req">REQ</span> Pflichtfeld</div>
+  <div class="legend-item"><span class="b b-opt">OPT</span> Optional</div>
+  <div class="legend-item"><span class="b b-loc">i18n</span> Lokalisiert</div>
+  <div class="legend-item"><span class="b b-noloc">NO-i18n</span> Nicht lokalisiert</div>
+  <div class="legend-item"><span class="b b-sidebar">SIDEBAR</span> Im Sidebar</div>
+  <div class="legend-item"><span class="b b-shared">SHARED</span> Wiederverwendbares Feld</div>
+  <div class="legend-item"><span class="b b-cond">COND</span> Conditional</div>
+  <div class="legend-item"><span class="b b-auto">AUTO</span> Auto-generiert</div>
+  <div class="legend-item"><span class="b b-merge">MERGE</span> Zusammenführbar</div>
+</div>
+
+<div class="toc">
+  <a href="#prinzipien">Prinzipien</a>
+  <a href="#shared">Shared Fields</a>
+  <a href="#loc-strategie">i18n-Strategie</a>
+  <a href="#globals">Globals (7)</a>
+  <a href="#heroes">Heroes (4)</a>
+  <a href="#content-blocks">Content Blocks</a>
+  <a href="#gasthof">Gasthof-Blocks</a>
+  <a href="#collections">Collections (10+)</a>
+  <a href="#richtext">Rich Text Strategie</a>
+  <a href="#admin-ux">Admin UX</a>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- PRINZIPIEN                               -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="prinzipien">
+  <div class="section-tag">Grundprinzipien der Content-Modellierung</div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Required vs. Optional — Faustregel</h3>
+      <table class="dt">
+        <tr><th>Regel</th><th>Begründung</th></tr>
+        <tr><td><strong>Titel ist immer required</strong></td><td>Ohne Titel kein sinnvoller Content — Admin-Liste wäre leer</td></tr>
+        <tr><td><strong>Bilder: required bei Hero-Blocks, optional bei Content-Blocks</strong></td><td>Ein Hero ohne Bild ist kaputt, ein Feature-Block kann auch ohne funktionieren</td></tr>
+        <tr><td><strong>CTAs sind immer optional</strong></td><td>Nicht jede Section braucht einen Button — Component rendert den CTA-Bereich einfach nicht</td></tr>
+        <tr><td><strong>sectionLabel ist immer optional</strong></td><td>Ist ein Design-Element ("Unsere Küche"), nicht Content — manche Seiten brauchen es nicht</td></tr>
+        <tr><td><strong>Subtitle/Description: optional</strong></td><td>Kurztext der fehlen darf — Component passt Layout an</td></tr>
+        <tr><td><strong>Arrays: min 1 wenn strukturell nötig</strong></td><td>z.B. Pillars ohne Items macht keinen Sinn → minRows: 1</td></tr>
+        <tr><td><strong>Select-Felder: required mit Default</strong></td><td>Immer einen Default-Wert setzen, nie "leere Auswahl" erlauben</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Lokalisierung — Faustregel</h3>
+      <table class="dt">
+        <tr><th>Lokalisieren</th><th>NICHT lokalisieren</th></tr>
+        <tr><td>Titel, Subtitel, Beschreibungen</td><td>Bilder (gleiche Fotos in DE + EN)</td></tr>
+        <tr><td>CTA Labels ("Jetzt buchen" / "Book now")</td><td>URLs (gleiche Ziel-Seite)</td></tr>
+        <tr><td>Rich Text Body</td><td>Preise, Zahlen (€ ist €)</td></tr>
+        <tr><td>Menü-Item-Namen & Beschreibungen</td><td>Sortierung (sortOrder)</td></tr>
+        <tr><td>Alt-Texte von Bildern</td><td>Icons, Selects (technische Werte)</td></tr>
+        <tr><td>Section Labels</td><td>Telefon, E-Mail, Koordinaten</td></tr>
+        <tr><td>Allergen-Hinweise</td><td>Datum/Uhrzeit (formatiert via next-intl)</td></tr>
+        <tr><td>Opening Hours "note" Feld</td><td>Kapazitäten (Zahlen)</td></tr>
+      </table>
+      <div class="comp-note" style="margin-top:0.8rem;">
+        <strong>Payload-Tipp:</strong> Lokalisierung auf Feld-Ebene, nicht auf Block-Ebene. Wenn der gesamte Block lokalisiert wird, muss der Redakteur das Layout in beiden Sprachen separat pflegen — das ist Fehlerquelle #1.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- SHARED FIELDS                           -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="shared" style="background:var(--cream);">
+  <div class="section-tag">Shared Fields — Wiederverwendbare Feld-Gruppen</div>
+
+  <p style="font-size:0.75rem;color:#666;margin-bottom:1.2rem;">Diese Felder tauchen in 3+ Komponenten auf und werden als wiederverwendbare Funktionen in <span class="mono">src/fields/</span> definiert.</p>
+
+  <table class="dt">
+    <tr><th>Shared Field</th><th>Datei</th><th>Felder</th><th>Verwendet in</th><th>Lokalisiert</th></tr>
+    <tr>
+      <td><strong>CTA Group</strong></td>
+      <td><span class="mono">fields/cta.ts</span></td>
+      <td><span class="mono">label</span> (text, i18n) + <span class="mono">url</span> (text) + <span class="mono">style</span> (select: primary|secondary|ghost)</td>
+      <td>heroSplit, heroCinematic, heroSplitInfo, heroCompact, videoEmbed, featureBanner, featureBlock, giftCard, footer.ctaBand — <strong>9+ Blocks</strong></td>
+      <td><span class="b b-loc">i18n</span> nur label</td>
+    </tr>
+    <tr>
+      <td><strong>CTA Array</strong></td>
+      <td><span class="mono">fields/ctas.ts</span></td>
+      <td>Array von CTA Groups, maxRows: 2</td>
+      <td>heroCinematic, heroSplitInfo, heroCompact — alle Sub-Page-Heroes</td>
+      <td><span class="b b-loc">i18n</span> pro label</td>
+    </tr>
+    <tr>
+      <td><strong>Breadcrumb</strong></td>
+      <td><span class="mono">fields/breadcrumb.ts</span></td>
+      <td>Array von <span class="mono">{label, url}</span></td>
+      <td>heroCinematic, heroSplitInfo, heroCompact — alle Sub-Page-Heroes</td>
+      <td><span class="b b-loc">i18n</span> pro label</td>
+    </tr>
+    <tr>
+      <td><strong>Section Label</strong></td>
+      <td><span class="mono">fields/section-label.ts</span></td>
+      <td><span class="mono">sectionLabel</span> (text, optional, i18n)</td>
+      <td>welcome, videoEmbed, featureBanner, featureBlock — <strong>4+ Blocks</strong></td>
+      <td><span class="b b-loc">i18n</span></td>
+    </tr>
+    <tr>
+      <td><strong>Slug</strong></td>
+      <td><span class="mono">fields/slug.ts</span></td>
+      <td><span class="mono">slug</span> (text, unique, auto-generated from title via beforeChange hook)</td>
+      <td>pages, posts, rooms, events, beers — <strong>alle Collections mit URLs</strong></td>
+      <td><span class="b b-noloc">NO-i18n</span> — ein Slug, lokalisierte Routen via next-intl</td>
+    </tr>
+    <tr>
+      <td><strong>Icon+Label Chip</strong></td>
+      <td><span class="mono">fields/icon-label.ts</span></td>
+      <td><span class="mono">{icon: select, label: text (i18n)}</span></td>
+      <td>featureBlock.chips, rooms.features, directions.rows, pillars.items</td>
+      <td><span class="b b-loc">i18n</span> nur label</td>
+    </tr>
+  </table>
+
+  <div class="comp-note" style="margin-top:1rem;">
+    <strong>Slug-Strategie:</strong> Payload v3 hat ein eingebautes <span class="mono">slugField()</span> mit Admin-UI (Lock/Unlock, Re-Generate). Nutzen wir statt eigener Hook-Implementierung. Der Slug ist NICHT lokalisiert — <span class="mono">/de/zimmer/komfort-doppel</span> und <span class="mono">/en/rooms/komfort-doppel</span> teilen denselben Slug. next-intl macht das Routing.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- i18n STRATEGIE                          -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="loc-strategie">
+  <div class="section-tag">Lokalisierungs-Strategie im Detail</div>
+
+  <div class="comp-note comp-warn">
+    <strong>Wichtig:</strong> Payload lokalisiert auf Feld-Ebene, nicht Dokument-Ebene. Wenn ein <span class="mono">blocks</span>-Feld als Ganzes lokalisiert wird, muss das gesamte Layout pro Sprache separat gepflegt werden. <strong>Besser:</strong> Nur die Text-Felder INNERHALB der Blocks lokalisieren — so bleibt das Layout identisch, nur die Texte wechseln.
+  </div>
+
+  <table class="dt">
+    <tr><th>Komponente</th><th>Lokalisierungsstrategie</th><th>Begründung</th></tr>
+    <tr>
+      <td><strong>Pages (Layout Builder)</strong></td>
+      <td>Blocks-Feld <strong>NICHT</strong> lokalisieren. Stattdessen: Felder innerhalb der Blocks einzeln lokalisieren.</td>
+      <td>Gleiche Seitenstruktur in DE + EN. Redakteur ändert nur Texte, nicht das Layout.</td>
+    </tr>
+    <tr>
+      <td><strong>Posts (Blog)</strong></td>
+      <td>title, excerpt, body → lokalisiert. image, publishedAt, category → nicht.</td>
+      <td>Blog-Artikel werden komplett übersetzt, aber Bild und Datum bleiben gleich.</td>
+    </tr>
+    <tr>
+      <td><strong>Speisekarte</strong></td>
+      <td>items[].name, items[].desc → lokalisiert. items[].price, items[].allergens → nicht.</td>
+      <td>"Schweinshaxe / Pork Knuckle" braucht Übersetzung, 14,90€ nicht.</td>
+    </tr>
+    <tr>
+      <td><strong>Rooms</strong></td>
+      <td>name, description → lokalisiert. type, priceFrom, features[].label → lokalisiert. image → nicht.</td>
+      <td>Zimmerbeschreibung muss übersetzt werden, Foto bleibt gleich.</td>
+    </tr>
+    <tr>
+      <td><strong>Beers</strong></td>
+      <td>award → lokalisiert (z.B. "Goldmedaille" / "Gold Medal"). name, abv, style → NICHT (Biernamen sind Eigennamen).</td>
+      <td>Biernamen bleiben auf Deutsch — "Erl-Bräu Helles" ist "Erl-Bräu Helles" auch auf Englisch.</td>
+    </tr>
+    <tr>
+      <td><strong>Navigation (Global)</strong></td>
+      <td>gasthofLinks[].label, hofLinks[].label, ctaLabel → lokalisiert. URLs → nicht.</td>
+      <td>"Speisekarte" → "Menu", aber /speisekarte bleibt /speisekarte (next-intl Routing)</td>
+    </tr>
+    <tr>
+      <td><strong>Opening Hours (Global)</strong></td>
+      <td>rows[].day → lokalisiert ("Montag" / "Monday"). rows[].time → NICHT ("11:00–22:00"). note → lokalisiert.</td>
+      <td>Wochentage übersetzen, Uhrzeiten sind universell.</td>
+    </tr>
+    <tr>
+      <td><strong>Footer (Global)</strong></td>
+      <td>motto, ctaBand.title, ctaBand.subtitle, newsletter.title → lokalisiert. socialLinks → nicht.</td>
+      <td>Social-Media-URLs sind global, Texte brauchen Übersetzung.</td>
+    </tr>
+    <tr>
+      <td><strong>Testimonials</strong></td>
+      <td>text → lokalisiert. author, source, rating → NICHT.</td>
+      <td>Bewertungstext kann übersetzt werden, Autorenname und Quelle bleiben original.</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- GLOBALS                                  -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="globals" style="background:var(--cream);">
+  <div class="section-tag">Globals — Detaillierte Feld-Analyse (7)</div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Navigation</span> <span class="comp-slug">global: navigation</span></div>
+      <div class="comp-badges"><span class="b b-shared">SHARED: CTA</span></div>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+        <tr><td class="fname">logo</td><td>upload (media)</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Gleiches Logo für DE + EN</td></tr>
+        <tr><td class="fname">gasthofLinks</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td></td><td>Array-Ebene NICHT lokalisiert</td></tr>
+        <tr><td class="fname">→ label</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Speisekarte" / "Menu"</td></tr>
+        <tr><td class="fname">→ url</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Interne URL, next-intl routet</td></tr>
+        <tr><td class="fname">→ children[]</td><td>array</td><td><span class="b b-opt">OPT</span></td><td></td><td></td><td>Dropdown-Items, gleiche Struktur</td></tr>
+        <tr><td class="fname">hofLinks</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td></td><td>Gleiche Struktur wie gasthofLinks</td></tr>
+        <tr><td class="fname">ctaLabel</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Tisch reservieren" / "Reserve a table"</td></tr>
+        <tr><td class="fname">ctaUrl</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td></td></tr>
+      </table>
+      <div class="comp-note comp-idea">
+        <strong>Überlegung:</strong> gasthofLinks und hofLinks haben identische Struktur. → Shared Field <span class="mono">fields/nav-links.ts</span> mit <span class="mono">{label (i18n), url, children[]}</span>. Beide verwenden dieselbe Definition.
+      </div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Footer</span> <span class="comp-slug">global: footer</span></div>
+      <div class="comp-badges"><span class="b b-cond">COND: variant</span> <span class="b b-shared">SHARED: CTA</span></div>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+        <tr><td class="fname">variant</td><td>select</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>Default: "klassisch". Steuert welche Felder sichtbar sind</td></tr>
+        <tr><td class="fname">gasthofLinks</td><td>array {label, url}</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span> label</td><td></td><td></td></tr>
+        <tr><td class="fname">hofLinks</td><td>array {label, url}</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span> label</td><td></td><td></td></tr>
+        <tr><td class="fname">socialLinks</td><td>array {platform, url}</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td>platform: select (facebook|instagram|google)</td></tr>
+        <tr><td class="fname">motto</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Tradition seit 1690" / "Tradition since 1690"</td></tr>
+        <tr><td class="fname">ctaBand</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-cond">COND</span></td><td>Nur sichtbar wenn variant = "premium"</td></tr>
+        <tr><td class="fname">→ title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+        <tr><td class="fname">→ subtitle</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+        <tr><td class="fname">→ phone</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Aus Global "contact" ziehen? → Relationship</td></tr>
+        <tr><td class="fname">→ cta</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        <tr><td class="fname">newsletter</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-cond">COND</span></td><td>Nur wenn variant = "premium" oder "klassisch"</td></tr>
+        <tr><td class="fname">→ title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+        <tr><td class="fname">→ subtitle</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+      </table>
+      <div class="comp-note">
+        <strong>admin.condition Pattern:</strong> <span class="mono">ctaBand</span> und <span class="mono">newsletter</span> werden mit <span class="mono">admin: { condition: (_, siblingData) => siblingData.variant === 'premium' }</span> ein-/ausgeblendet. So sieht der Redakteur nur relevante Felder.
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Öffnungszeiten</span> <span class="comp-slug">global: openingHours</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">rows</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td>minRows: 1</td></tr>
+          <tr><td class="fname">→ day</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>"Montag–Freitag"</td></tr>
+          <tr><td class="fname">→ time</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>"11:00–22:00"</td></tr>
+          <tr><td class="fname">note</td><td>textarea</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Ruhetag: Dienstag"</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Kontaktdaten</span> <span class="comp-slug">global: contact</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">address</td><td>textarea</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Straße ändert sich nicht</td></tr>
+          <tr><td class="fname">phone</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">email</td><td>email</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">directions</td><td>richText</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>Anfahrtsbeschreibung</td></tr>
+          <tr><td class="fname">parkingInfo</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"50 Parkplätze"</td></tr>
+        </table>
+        <div class="comp-note comp-idea">
+          <strong>Idee:</strong> Footer und contactSplit-Block könnten Telefon/E-Mail aus diesem Global ziehen statt eigene Felder zu haben. → Weniger Pflege, ein Single Source of Truth.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Sticky CTA</span> <span class="comp-slug">global: stickyCta</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">subtitle</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">phone</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Könnte aus Global contact kommen</td></tr>
+          <tr><td class="fname">cta</td><td>group</td><td><span class="b b-req">REQ</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">SEO / Meta</span> <span class="comp-slug">global: seo</span></div></div>
+      <div class="comp-body">
+        <div class="comp-note comp-warn">
+          <strong>Achtung:</strong> Dieses Global wird durch <span class="mono">@payloadcms/plugin-seo</span> weitgehend ersetzt. Das Plugin fügt automatisch meta-Felder zu Pages + Posts hinzu. Dieses Global brauchen wir nur für site-weite Defaults.
+        </div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">siteName</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>Fallback für OG-Title</td></tr>
+          <tr><td class="fname">defaultDescription</td><td>textarea</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>Fallback wenn Seite keine eigene hat</td></tr>
+          <tr><td class="fname">ogImage</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Default-OG wenn Seite keins hat</td></tr>
+          <tr><td class="fname">favicon</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- HEROES                                   -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="heroes">
+  <div class="section-tag">Hero Blocks — Analyse & Zusammenführung</div>
+
+  <div class="comp-note comp-idea">
+    <strong>Zusammenführungs-Frage:</strong> Wir haben 4 Heroes (Split, Cinematic, SplitInfo, Compact). <strong>Option A:</strong> 4 separate Blocks. <strong>Option B:</strong> 1 Hero-Block mit <span class="mono">variant</span>-Select und Conditional Fields. <br><br>
+    <strong>Empfehlung: Option A (separate Blocks)</strong> — die Felder sind zu unterschiedlich. heroSplit hat Left/Right-Struktur, heroCinematic hat Stats, heroSplitInfo hat Infobox. Ein Mega-Block mit 20+ bedingten Feldern wäre im Admin unübersichtlich. Lieber 4 klar getrennte Blocks mit sprechendem <span class="mono">imageURL</span> als Preview im Block-Selector.
+  </div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Hero Split (Landing)</span> <span class="comp-slug">block: heroSplit</span></div>
+      <div class="comp-badges"><span class="b b-shared">SHARED: CTA</span></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-note">Nur für die Landing Page — zwei Seiten (Gasthof + Hof) mit Hover-Effekt. Einzigartige Struktur.</div>
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+        <tr><td class="fname">leftTag</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Brauereigasthof"</td></tr>
+        <tr><td class="fname">leftTitle</td><td>richText</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>Minimal: nur Bold + Linebreaks</td></tr>
+        <tr><td class="fname">leftSubtitle</td><td>textarea</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+        <tr><td class="fname">leftImage</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Hero ohne Bild = kaputt</td></tr>
+        <tr><td class="fname">leftCta</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        <tr><td class="fname">rightTag</td><td colspan="5">— gleiche Struktur wie left* —</td></tr>
+        <tr><td class="fname">rightTitle</td><td colspan="5"></td></tr>
+        <tr><td class="fname">rightSubtitle</td><td colspan="5"></td></tr>
+        <tr><td class="fname">rightImage</td><td colspan="5"></td></tr>
+        <tr><td class="fname">rightCta</td><td colspan="5"></td></tr>
+        <tr><td class="fname">badgeMain</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Seit 1690" — schwebendes Badge</td></tr>
+        <tr><td class="fname">badgeSub</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+      </table>
+      <div class="comp-note comp-idea">
+        <strong>Admin-Tipp:</strong> Left/Right als <span class="mono">tabs</span>-Layout im Admin (Payload unterstützt <span class="mono">admin: { components: { ... } }</span>). Oder als zwei <span class="mono">group</span>-Felder mit <span class="mono">admin.description</span> für Klarheit. Badge-Felder in einem eigenen Collapsible-Bereich.
+      </div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Hero Cinematic (A)</span> <span class="comp-slug">block: heroCinematic</span></div>
+      <div class="comp-badges"><span class="b b-shared">SHARED: CTA, Breadcrumb</span></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-note">Fullscreen-Hero mit großem Bild, Stats-Leiste, und optionalen CTAs. Für Hauptseiten.</div>
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+        <tr><td class="fname">breadcrumb</td><td>array</td><td><span class="b b-opt">OPT</span></td><td></td><td></td><td><span class="b b-shared">SHARED: Breadcrumb</span></td></tr>
+        <tr><td class="fname">title</td><td>richText</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>Minimal: Bold + Linebreaks</td></tr>
+        <tr><td class="fname">subtitle</td><td>textarea</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td></td></tr>
+        <tr><td class="fname">image</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td></td></tr>
+        <tr><td class="fname">ctas</td><td>array</td><td><span class="b b-opt">OPT</span></td><td></td><td></td><td><span class="b b-shared">SHARED: CTA Array</span> maxRows: 2</td></tr>
+        <tr><td class="fname">stats</td><td>array</td><td><span class="b b-opt">OPT</span></td><td></td><td></td><td>maxRows: 4</td></tr>
+        <tr><td class="fname">→ value</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>"350+" — Zahl/Wert</td></tr>
+        <tr><td class="fname">→ label</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>"Sitzplätze" / "Seats"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Hero Split Info (B)</span> <span class="comp-slug">block: heroSplitInfo</span></div></div>
+      <div class="comp-body">
+        <div class="comp-note">Hero mit Infobox (Key-Value Paare) — z.B. Zimmer-Detailseite mit Ausstattung.</div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">breadcrumb</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">title</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">subtitle</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">image</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">ctas</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA Array</span></td></tr>
+          <tr><td class="fname">infoboxLabel</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Auf einen Blick"</td></tr>
+          <tr><td class="fname">infoboxRows</td><td><span class="b b-opt">OPT</span></td><td></td><td></td></tr>
+          <tr><td class="fname">→ key</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>"Fläche" / "Area"</td></tr>
+          <tr><td class="fname">→ value</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>"45 m²"</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Hero Compact (C)</span> <span class="comp-slug">block: heroCompact</span></div></div>
+      <div class="comp-body">
+        <div class="comp-note">Schmalerer Hero für Unterseiten — minimal, kein Extra-Content.</div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">breadcrumb</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">title</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">subtitle</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">image</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">ctas</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA Array</span></td></tr>
+        </table>
+        <div class="comp-note comp-idea">
+          <strong>Zusammenführung B+C?</strong> heroCompact ist ein heroSplitInfo ohne Infobox. Man könnte B+C zusammenführen und die Infobox optional machen. <strong>Dagegen:</strong> Die visuelle Struktur ist unterschiedlich (Split vs. Full-Width). Separate Blocks geben bessere Admin-Preview-Bilder.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- CONTENT BLOCKS                           -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="content-blocks" style="background:var(--cream);">
+  <div class="section-tag">Content Blocks — Feld-Analyse</div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Willkommen (Drop-Cap)</span> <span class="comp-slug">block: welcome</span></div>
+      <div class="comp-badges"><span class="b b-shared">SHARED: sectionLabel</span></div>
+    </div>
+    <div class="comp-body">
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+        <tr><td class="fname">sectionLabel</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td><span class="b b-shared">SHARED</span> "Willkommen"</td></tr>
+        <tr><td class="fname">body</td><td>richText</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>Drop-Cap Styling via CSS :first-letter, nicht im Content</td></tr>
+        <tr><td class="fname">signature</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Familie Hösl" — oder Bild-Upload?</td></tr>
+        <tr><td class="fname">mainImage</td><td>upload</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        <tr><td class="fname">thumbnails</td><td>array [upload]</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>maxRows: 4</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Intro-Band</span> <span class="comp-slug">block: introBand</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">quote</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>Kurzes Zitat / Claim</td></tr>
+          <tr><td class="fname">subtitle</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+        </table>
+        <div class="comp-note comp-idea">Einfachster Block — könnte als <strong>Lexical Inline Block</strong> im Rich Text funktionieren statt als separater Layout-Block. Dann könnte ein Redakteur das Band direkt im Fließtext eines Welcome-Blocks einsetzen.</div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Drei-Säulen / USPs</span> <span class="comp-slug">block: pillars</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">items</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td>minRows: 1, maxRows: 3</td></tr>
+          <tr><td class="fname">→ icon</td><td>select</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Phosphor Icons Set</td></tr>
+          <tr><td class="fname">→ title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">→ desc</td><td>textarea</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">→ cta</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Masonry-Galerie</span> <span class="comp-slug">block: gallery</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">images</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td>minRows: 1</td></tr>
+          <tr><td class="fname">→ image</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">→ label</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>Overlay-Text</td></tr>
+          <tr><td class="fname">→ size</td><td>select</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Default: normal. Optionen: normal|tall|wide</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Video-Embed</span> <span class="comp-slug">block: videoEmbed</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">sectionLabel</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">description</td><td>richText</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">videoUrl</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>YouTube/Vimeo URL. Validate mit Regex</td></tr>
+          <tr><td class="fname">thumbnail</td><td>upload</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>Custom Thumbnail statt YouTube-Auto</td></tr>
+          <tr><td class="fname">cta</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head">
+        <div><span class="comp-title">Kontakt-Split</span> <span class="comp-slug">block: contactSplit</span></div>
+      </div>
+      <div class="comp-body">
+        <div class="comp-note comp-idea">
+          <strong>Single Source of Truth:</strong> phone + email könnten aus Global "contact" gezogen werden statt hier nochmal gepflegt zu werden. Dann hat der Block nur title + address + formFields. Oder: ganz ohne eigene Kontaktdaten, Component liest Global automatisch.
+        </div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">useGlobalContact</td><td>checkbox</td><td></td><td><span class="b b-noloc">—</span></td><td><span class="b b-auto">AUTO</span> Default: true. Wenn true → phone/email/address aus Global</td></tr>
+          <tr><td class="fname">address</td><td>richText</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td><span class="b b-cond">COND</span> nur wenn useGlobalContact = false</td></tr>
+          <tr><td class="fname">phone</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-cond">COND</span></td></tr>
+          <tr><td class="fname">email</td><td>email</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-cond">COND</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <div><span class="comp-title">Slow Food Banner</span> <span class="comp-slug">block: featureBanner</span></div>
+        <div class="comp-badges"><span class="b b-merge">≈ featureBlock</span></div>
+      </div>
+      <div class="comp-body">
+        <div class="comp-note comp-warn">
+          <strong>Zusammenführen mit featureBlock?</strong> featureBanner (Slow Food) und featureBlock (Biergarten) haben fast identische Felder. Unterschied: featureBanner hat checklist, featureBlock hat seasonTag + chips. → <strong>Empfehlung: Zusammenführen</strong> zu einem generischen "Feature Section" Block mit optionaler Checklist UND optionalen Chips.
+        </div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">sectionLabel</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">description</td><td>richText</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">image</td><td>upload</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">imagePosition</td><td>select</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span> left|right. Default: left</td></tr>
+          <tr><td class="fname">seasonTag</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Biergarten-Saison"</td></tr>
+          <tr><td class="fname">chips</td><td>array</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: IconLabel</span></td></tr>
+          <tr><td class="fname">checklist</td><td>array {text}</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span> text</td><td>Checkmark-Liste</td></tr>
+          <tr><td class="fname">cta</td><td>group</td><td><span class="b b-opt">OPT</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">SEO-Block</span> <span class="comp-slug">block: seoBlock</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">text</td><td>richText</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>Für SEO-relevanten Text am Seitenende</td></tr>
+        </table>
+        <div class="comp-note comp-idea">Könnte auch ein <strong>Lexical Block</strong> innerhalb von richText sein statt ein eigener Layout-Block. Alternativ: einfach ein generischer "Content Block" (richText + optionalem Titel) der wiederverwendbar ist.</div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Gutschein-Banner</span> <span class="comp-slug">block: giftCard</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">description</td><td>richText</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">amount</td><td>number</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>Default-Betrag, z.B. 50</td></tr>
+          <tr><td class="fname">cta</td><td>group</td><td><span class="b b-req">REQ</span></td><td></td><td><span class="b b-shared">SHARED: CTA</span> — hier REQ weil man kaufen können muss</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- GASTHOF BLOCKS                           -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="gasthof">
+  <div class="section-tag">Gasthof-spezifische Blocks</div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Team / Familie</span> <span class="comp-slug">block: teamBlock</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">description</td><td>richText</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">image</td><td>upload</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>Familien-/Teamfoto</td></tr>
+          <tr><td class="fname">members</td><td>array</td><td><span class="b b-opt">OPT</span></td><td></td><td></td></tr>
+          <tr><td class="fname">→ name</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Eigenname, keine Übersetzung</td></tr>
+          <tr><td class="fname">→ role</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Küchenchef" / "Head Chef"</td></tr>
+          <tr><td class="fname">→ icon</td><td>select</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Anfahrt</span> <span class="comp-slug">block: directions</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">rows</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td>minRows: 1</td></tr>
+          <tr><td class="fname">→ icon</td><td>select</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">→ label</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>"Mit dem Auto" / "By car"</td></tr>
+          <tr><td class="fname">→ text</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">mapEmbed</td><td>textarea</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>Google Maps Embed HTML</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">360° Tour</span> <span class="comp-slug">block: tourTeaser</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">subtitle</td><td>text</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td></tr>
+          <tr><td class="fname">image</td><td>upload</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Preview-Bild der Tour</td></tr>
+          <tr><td class="fname">tourUrl</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>Externer Link zur 360°-Tour</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Highlights-Leiste / Stats-Bar</span> <span class="comp-slug">block: statsBar</span></div>
+        <div class="comp-badges"><span class="b b-merge">MERGE highlights</span></div>
+      </div>
+      <div class="comp-body">
+        <div class="comp-note comp-warn">
+          <strong>Zusammenführen:</strong> highlights ({value, label}) und statsBar ({icon, value, label}) sind fast identisch. → <strong>Ein Block</strong> mit optionalem Icon-Feld.
+        </div>
+        <table class="ft">
+          <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">items</td><td>array</td><td><span class="b b-req">REQ</span></td><td></td><td>minRows: 1, maxRows: 4</td></tr>
+          <tr><td class="fname">→ icon</td><td>select</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>Wenn leer → reiner Text wie "highlights"</td></tr>
+          <tr><td class="fname">→ value</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>"350+" — Zahlenwerte</td></tr>
+          <tr><td class="fname">→ label</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>"Sitzplätze" / "Seats"</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- COLLECTIONS                              -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="collections">
+  <div class="section-tag">Collections — Feld-Analyse (10+)</div>
+
+  <div class="comp">
+    <div class="comp-head">
+      <div><span class="comp-title">Pages</span> <span class="comp-slug">collection: pages</span></div>
+      <div class="comp-badges"><span class="b b-auto">AUTO: slug</span> <span class="b b-sidebar">SIDEBAR</span></div>
+    </div>
+    <div class="comp-body">
+      <div class="comp-note">Die zentrale Collection. Jede Seite hat einen Layout-Builder (Blocks-Feld) und SEO-Metadaten via Plugin.</div>
+      <table class="ft">
+        <tr><th>Feld</th><th>Typ</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+        <tr><td class="fname">title</td><td>text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>useAsTitle</td></tr>
+        <tr><td class="fname">slug</td><td>text</td><td><span class="b b-auto">AUTO</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td><span class="b b-shared">SHARED: slugField()</span> aus title</td></tr>
+        <tr><td class="fname">site</td><td>select</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>gasthof | hof | shared. Welcher Marke gehört die Seite?</td></tr>
+        <tr><td class="fname">layout</td><td>blocks</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td><strong>NICHT lokalisiert</strong> — Felder innerhalb der Blocks sind einzeln lokalisiert</td></tr>
+        <tr><td class="fname">publishedAt</td><td>date</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>Für Scheduled Publishing</td></tr>
+        <tr><td class="fname">meta (SEO)</td><td>—</td><td></td><td><span class="b b-loc">i18n</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>Auto via @payloadcms/plugin-seo</td></tr>
+      </table>
+      <div class="comp-note comp-warn">
+        <strong>Zwei-Marken-Discriminator:</strong> Das <span class="mono">site</span> Feld ist entscheidend. Damit können wir im Frontend filtern welche Seiten zu welcher Marke gehören. "shared" für übergreifende Seiten wie Impressum/Datenschutz.
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Posts (Blog)</span> <span class="comp-slug">collection: posts</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>useAsTitle</td></tr>
+          <tr><td class="fname">slug</td><td><span class="b b-auto">AUTO</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">excerpt</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>Teaser für Übersichtsseite</td></tr>
+          <tr><td class="fname">body</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>richText mit Inline-Blocks (Galerie, Video)</td></tr>
+          <tr><td class="fname">image</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Hero-Bild</td></tr>
+          <tr><td class="fname">publishedAt</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td></td></tr>
+          <tr><td class="fname">category</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>relationship → categories</td></tr>
+          <tr><td class="fname">site</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>gasthof | hof | shared</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Rooms</span> <span class="comp-slug">collection: rooms</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+          <tr><td class="fname">name</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>useAsTitle</td></tr>
+          <tr><td class="fname">slug</td><td><span class="b b-auto">AUTO</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">type</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>standard|komfort|premium. Default: standard</td></tr>
+          <tr><td class="fname">description</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>richText</td></tr>
+          <tr><td class="fname">image</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Hauptbild</td></tr>
+          <tr><td class="fname">features</td><td><span class="b b-opt">OPT</span></td><td></td><td></td><td><span class="b b-shared">SHARED: IconLabel</span></td></tr>
+          <tr><td class="fname">priceFrom</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>number — Preis ändert sich nicht per Sprache</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Speisekarte</span> <span class="comp-slug">collection: menuCategories</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">name</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>useAsTitle. "Vorspeisen" / "Starters"</td></tr>
+          <tr><td class="fname">icon</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>select: Phosphor Icons</td></tr>
+          <tr><td class="fname">items</td><td><span class="b b-req">REQ</span></td><td></td><td>minRows: 1</td></tr>
+          <tr><td class="fname">→ name</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td>"Schweinshaxe" / "Pork Knuckle"</td></tr>
+          <tr><td class="fname">→ desc</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>Kurze Beschreibung</td></tr>
+          <tr><td class="fname">→ price</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>number — €</td></tr>
+          <tr><td class="fname">→ allergens</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>text — "A, C, G" oder lokalisierte Beschreibung</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Beers</span> <span class="comp-slug">collection: beers</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Notizen</th></tr>
+          <tr><td class="fname">name</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td>useAsTitle. Eigenname!</td></tr>
+          <tr><td class="fname">award</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Goldmedaille" / "Gold Medal"</td></tr>
+          <tr><td class="fname">imageFront</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td></tr>
+          <tr><td class="fname">imageBack</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>Flip-Animation</td></tr>
+          <tr><td class="fname">abv</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td>"5,2%" — universell</td></tr>
+          <tr><td class="fname">style</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td>"Helles" / "Pale Lager"</td></tr>
+          <tr><td class="fname">sortOrder</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span> number</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Events</span> <span class="comp-slug">collection: events</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+          <tr><td class="fname">title</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>useAsTitle</td></tr>
+          <tr><td class="fname">slug</td><td><span class="b b-auto">AUTO</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td><span class="b b-shared">SHARED</span></td></tr>
+          <tr><td class="fname">description</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>richText</td></tr>
+          <tr><td class="fname">date</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>Formatiert via next-intl</td></tr>
+          <tr><td class="fname">location</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>select: gasthof|hof</td></tr>
+          <tr><td class="fname">image</td><td><span class="b b-opt">OPT</span></td><td><span class="b b-noloc">—</span></td><td></td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head"><div><span class="comp-title">Testimonials</span> <span class="comp-slug">collection: testimonials</span></div></div>
+      <div class="comp-body">
+        <table class="ft">
+          <tr><th>Feld</th><th>Req</th><th>i18n</th><th>Admin</th><th>Notizen</th></tr>
+          <tr><td class="fname">text</td><td><span class="b b-req">REQ</span></td><td><span class="b b-loc">i18n</span></td><td></td><td>textarea</td></tr>
+          <tr><td class="fname">author</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td></td><td>Eigenname</td></tr>
+          <tr><td class="fname">source</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>select: google|tripadvisor|booking</td></tr>
+          <tr><td class="fname">rating</td><td><span class="b b-req">REQ</span></td><td><span class="b b-noloc">—</span></td><td><span class="b b-sidebar">SIDEBAR</span></td><td>number, min: 1, max: 5</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- RICH TEXT STRATEGIE                       -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="richtext" style="background:var(--cream);">
+  <div class="section-tag">Rich Text Strategie — Lexical Config</div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Zwei Rich-Text-Profile</h3>
+      <table class="dt">
+        <tr><th>Profil</th><th>Features</th><th>Verwendet in</th></tr>
+        <tr>
+          <td><strong>Minimal</strong></td>
+          <td>Bold, Italic, Linebreak. Kein Heading, kein Link, kein Bild.</td>
+          <td>Hero-Titel (heroCinematic.title, heroSplit.leftTitle). Nur Textformatierung, keine Struktur.</td>
+        </tr>
+        <tr>
+          <td><strong>Full</strong></td>
+          <td>Headings (H2-H4), Bold, Italic, Links, Lists, Blockquote, Inline-Code, Upload (Bild im Text), Inline Blocks</td>
+          <td>welcome.body, posts.body, rooms.description, featureBanner.description, seoBlock.text</td>
+        </tr>
+      </table>
+
+      <div class="comp-note" style="margin-top:1rem;">
+        <strong>Pattern:</strong> <span class="mono">lib/richtext.ts</span> exportiert <span class="mono">minimalEditor()</span> und <span class="mono">fullEditor()</span> — beide basieren auf <span class="mono">lexicalEditor()</span> mit unterschiedlichen Features.
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Lexical Inline Blocks</h3>
+      <p style="font-size:0.72rem;color:#666;margin-bottom:0.8rem;">Folgende Blocks könnten als <strong>Inline Blocks im Rich Text</strong> verfügbar sein (innerhalb von posts.body oder welcome.body):</p>
+      <table class="dt">
+        <tr><th>Inline Block</th><th>Kontext</th></tr>
+        <tr><td>Galerie (mini)</td><td>2-3 Bilder inline im Blog-Post</td></tr>
+        <tr><td>Video Embed</td><td>YouTube-Video mitten im Text</td></tr>
+        <tr><td>Intro-Band / Zitat</td><td>Hervorgehobenes Zitat im Fließtext</td></tr>
+        <tr><td>CTA Banner</td><td>"Jetzt reservieren" inline im Blog</td></tr>
+      </table>
+      <div class="comp-note comp-warn" style="margin-top:0.8rem;">
+        <strong>Vorsicht:</strong> Inline Blocks in Lexical sind mächtig, aber erhöhen die Komplexität. Besser: erst mit Layout-Blocks starten, Inline Blocks nachlagern wenn Redakteure es brauchen.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- ADMIN UX                                 -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="admin-ux">
+  <div class="section-tag">Admin UX — Sidebar, Conditions, Previews</div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Sidebar-Felder (admin.position: 'sidebar')</h3>
+      <p style="font-size:0.72rem;color:#666;margin-bottom:0.8rem;">Metadaten, die nicht zum Haupt-Content gehören, kommen in die Sidebar des Admin Panels:</p>
+      <table class="dt">
+        <tr><th>Collection/Global</th><th>Sidebar-Felder</th></tr>
+        <tr><td>Pages</td><td>slug, site, publishedAt, SEO meta</td></tr>
+        <tr><td>Posts</td><td>slug, publishedAt, category, site</td></tr>
+        <tr><td>Rooms</td><td>slug, type, priceFrom</td></tr>
+        <tr><td>Events</td><td>slug, date, location</td></tr>
+        <tr><td>Beers</td><td>sortOrder</td></tr>
+        <tr><td>Testimonials</td><td>source, rating</td></tr>
+        <tr><td>Footer</td><td>variant</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Conditional Fields (admin.condition)</h3>
+      <table class="dt">
+        <tr><th>Feld</th><th>Condition</th></tr>
+        <tr><td>Footer: ctaBand</td><td><span class="mono">variant === 'premium'</span></td></tr>
+        <tr><td>Footer: newsletter</td><td><span class="mono">variant !== 'kompakt'</span></td></tr>
+        <tr><td>contactSplit: address/phone/email</td><td><span class="mono">useGlobalContact === false</span></td></tr>
+      </table>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin:1.5rem 0 0.8rem;">Block Previews im Admin</h3>
+      <p style="font-size:0.72rem;color:#666;margin-bottom:0.5rem;">Payload v3 Blocks unterstützen <span class="mono">imageURL</span> und <span class="mono">imageAltText</span> — ein Thumbnail das im Block-Selektor angezeigt wird. Für jeden Block ein Preview-Bild erstellen!</p>
+      <p style="font-size:0.72rem;color:#666;">→ Screenshots aus unseren HTML-Prototypen als Block-Previews verwenden.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;">
+    <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Helper Functions / Auto-Generiertes</h3>
+    <table class="dt">
+      <tr><th>Helper</th><th>Datei</th><th>Beschreibung</th></tr>
+      <tr><td><strong>slugField()</strong></td><td><span class="mono">fields/slug.ts</span></td><td>Payload built-in: Auto-Slug aus title, Admin UI mit Lock/Unlock, unique Validation</td></tr>
+      <tr><td><strong>revalidatePage()</strong></td><td><span class="mono">hooks/revalidate.ts</span></td><td>afterChange Hook: ruft <span class="mono">revalidatePath()</span> auf für ISR</td></tr>
+      <tr><td><strong>populatePublishedAt()</strong></td><td><span class="mono">hooks/populate-published-at.ts</span></td><td>beforeChange Hook: setzt publishedAt auf now() wenn leer bei Erstveröffentlichung</td></tr>
+      <tr><td><strong>formatPreviewURL()</strong></td><td><span class="mono">lib/preview.ts</span></td><td>Generiert Live-Preview-URL aus Collection + Slug</td></tr>
+      <tr><td><strong>minimalEditor()</strong></td><td><span class="mono">lib/richtext.ts</span></td><td>Lexical-Editor mit nur Bold/Italic/Linebreak</td></tr>
+      <tr><td><strong>fullEditor()</strong></td><td><span class="mono">lib/richtext.ts</span></td><td>Lexical-Editor mit allen Features + Inline Blocks</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- ZUSAMMENFASSSUNG                         -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" style="background:var(--green-dark);color:var(--cream);">
+  <div class="section-tag" style="color:var(--gold);">Zusammenfassung — Entscheidungen</div>
+
+  <div class="two-col" style="gap:2rem;">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:0.8rem;">Zusammenführen (3 Merges)</h3>
+      <ul style="font-size:0.75rem;line-height:2;color:var(--cream-dark);list-style:none;">
+        <li>→ <strong style="color:var(--gold);">featureBanner + featureBlock</strong> = ein generischer "Feature Section" Block</li>
+        <li>→ <strong style="color:var(--gold);">highlights + statsBar</strong> = ein "Stats Bar" Block mit optionalem Icon</li>
+        <li>→ <strong style="color:var(--gold);">contactSplit</strong> zieht Kontaktdaten aus Global "contact" (Single Source of Truth)</li>
+      </ul>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin:1.5rem 0 0.8rem;">NICHT zusammenführen</h3>
+      <ul style="font-size:0.75rem;line-height:2;color:var(--cream-dark);list-style:none;">
+        <li>→ <strong style="color:var(--cream);">4 Hero-Varianten</strong> bleiben separate Blocks (zu unterschiedliche Strukturen)</li>
+        <li>→ <strong style="color:var(--cream);">seoBlock</strong> bleibt eigenständig (könnte später Inline Block werden)</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:0.8rem;">Ergebnis nach Merges</h3>
+      <ul style="font-size:0.75rem;line-height:2;color:var(--cream-dark);list-style:none;">
+        <li>Vorher: 20 Blocks + 8 Collections + 7 Globals = <strong style="color:var(--cream);">35 total</strong></li>
+        <li>Nachher: <strong style="color:var(--gold);">18 Blocks</strong> + 10 Collections (+ pages, users, media, categories) + 7 Globals</li>
+        <li>Shared Fields: <strong style="color:var(--gold);">6 wiederverwendbare</strong> (CTA, CTAs, Breadcrumb, SectionLabel, Slug, IconLabel)</li>
+        <li>Helper Functions: <strong style="color:var(--gold);">6</strong> (slugField, revalidate, publishedAt, preview, minimalEditor, fullEditor)</li>
+        <li>Sidebar-Felder: in <strong style="color:var(--gold);">7 Collections/Globals</strong> definiert</li>
+        <li>Conditional Fields: in <strong style="color:var(--gold);">2 Komponenten</strong> (Footer, contactSplit)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Content-Modellierung — Erl-Bräu & Geiselhöringer Hof · Stand: März 2026
+</div>
+
+</body>
+</html>

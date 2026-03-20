@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigation-Varianten — Erl-Bräu Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 2.5rem 4rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--white); margin-bottom: 0.3rem; }
+.header h1 span { color: var(--gold); }
+.header p { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.comp { padding: 3rem 4rem; border-bottom: 1px solid var(--cream-dark); }
+.comp-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem; }
+.comp-tag::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+.comp-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 0.3rem; font-weight: 700; }
+.comp-info { font-family: 'EB Garamond', serif; font-size: 0.88rem; color: #999; margin-bottom: 2rem; }
+
+/* ══════════════════════════════════════════════════ */
+/* VARIANTE A — Dual-Brand Tabs                      */
+/* Zwei Tab-Zeilen: Brand-Switcher oben, Seiten unten */
+/* ══════════════════════════════════════════════════ */
+.nav-a { position: relative; }
+.nav-a-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 44px;
+  background: var(--text-dark);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-a-brands { display: flex; gap: 0; }
+.nav-a-brand {
+  padding: 0 1.2rem; height: 44px; display: flex; align-items: center;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.2s;
+  text-decoration: none; border-bottom: 2px solid transparent;
+}
+.nav-a-brand:hover { color: rgba(255,255,255,0.7); }
+.nav-a-brand.active { color: var(--gold); border-bottom-color: var(--gold); }
+.nav-a-contact { display: flex; gap: 1rem; align-items: center; }
+.nav-a-contact a {
+  font-size: 0.65rem; color: rgba(255,255,255,0.4); text-decoration: none;
+  display: flex; align-items: center; gap: 0.3rem;
+}
+.nav-a-contact a:hover { color: var(--gold-light); }
+.nav-a-contact i { font-size: 0.85rem; }
+
+.nav-a-main {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 56px;
+  background: var(--green-dark);
+  border-bottom: 2px solid var(--gold);
+}
+.nav-a-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.05em; text-decoration: none;
+}
+.nav-a-logo span { color: var(--gold); }
+.nav-a-links { display: flex; gap: 0; list-style: none; }
+.nav-a-links a {
+  padding: 0 1rem; height: 56px; display: flex; align-items: center;
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s, color 0.2s;
+}
+.nav-a-links a:hover { opacity: 1; color: var(--gold-light); }
+.nav-a-links a.active { opacity: 1; color: var(--gold); }
+.nav-a-cta {
+  padding: 0.5rem 1.2rem; background: var(--gold); color: var(--text-dark);
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s;
+}
+.nav-a-cta:hover { background: var(--gold-light); }
+
+/* ══════════════════════════════════════════════════ */
+/* VARIANTE B — Mega-Menu mit Dropdown                */
+/* Eine Zeile, Dropdowns fuer Unterkategorien          */
+/* ══════════════════════════════════════════════════ */
+.nav-b {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 64px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+  position: relative;
+}
+.nav-b-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700;
+  color: var(--cream); text-decoration: none; display: flex; align-items: center; gap: 0.8rem;
+}
+.nav-b-logo-icon {
+  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 0.85rem; color: var(--gold); font-weight: 900;
+}
+.nav-b-links { display: flex; gap: 0; list-style: none; }
+.nav-b-item { position: relative; }
+.nav-b-item > a {
+  padding: 0 1rem; height: 64px; display: flex; align-items: center; gap: 0.3rem;
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.75; transition: opacity 0.2s;
+}
+.nav-b-item > a:hover { opacity: 1; }
+.nav-b-item > a i { font-size: 0.7rem; opacity: 0.5; }
+.nav-b-dropdown {
+  display: none; position: absolute; top: 64px; left: 0;
+  background: var(--text-dark); border-top: 2px solid var(--gold);
+  min-width: 240px; z-index: 100; padding: 0.8rem 0;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.nav-b-item:hover .nav-b-dropdown { display: block; }
+.nav-b-dropdown a {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.6rem 1.5rem; color: rgba(255,255,255,0.6);
+  font-size: 0.75rem; text-decoration: none; transition: all 0.15s;
+}
+.nav-b-dropdown a:hover { color: var(--gold-light); background: rgba(255,255,255,0.04); }
+.nav-b-dropdown a i { font-size: 1rem; color: var(--gold); opacity: 0.5; }
+.nav-b-dropdown .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 1.5rem; }
+.nav-b-right { display: flex; align-items: center; gap: 1rem; }
+.nav-b-phone { color: var(--gold-light); font-size: 0.75rem; text-decoration: none; display: flex; align-items: center; gap: 0.3rem; }
+.nav-b-phone i { font-size: 1rem; }
+
+/* ══════════════════════════════════════════════════ */
+/* VARIANTE C — Sidebar / Off-Canvas (immer sichtbar) */
+/* Vertikale Navigation links, Content rechts          */
+/* ══════════════════════════════════════════════════ */
+.nav-c-wrapper { display: grid; grid-template-columns: 260px 1fr; min-height: 500px; }
+.nav-c-sidebar {
+  background: var(--green-dark); padding: 2rem 0; display: flex; flex-direction: column;
+  border-right: 2px solid var(--gold);
+}
+.nav-c-logo {
+  font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+  color: var(--cream); padding: 0 1.5rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+  text-decoration: none; display: block;
+}
+.nav-c-logo span { color: var(--gold); display: block; font-size: 0.8rem; font-weight: 400; margin-top: 0.2rem; }
+.nav-c-section {
+  font-size: 0.55rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); padding: 1.5rem 1.5rem 0.6rem; opacity: 0.7;
+}
+.nav-c-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 1.5rem; color: rgba(255,255,255,0.55);
+  font-size: 0.78rem; text-decoration: none; transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+.nav-c-link:hover { color: var(--cream); background: rgba(255,255,255,0.04); border-left-color: rgba(201,168,76,0.3); }
+.nav-c-link.active { color: var(--gold); background: rgba(201,168,76,0.08); border-left-color: var(--gold); }
+.nav-c-link i { font-size: 1rem; width: 20px; text-align: center; }
+.nav-c-contact {
+  margin-top: auto; padding: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.nav-c-contact a {
+  display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;
+  color: rgba(255,255,255,0.4); font-size: 0.72rem; text-decoration: none;
+}
+.nav-c-contact a:hover { color: var(--gold-light); }
+.nav-c-contact i { font-size: 0.9rem; color: var(--gold); opacity: 0.5; }
+.nav-c-content {
+  background: var(--cream); padding: 3rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'EB Garamond', serif; font-size: 1rem; color: #999;
+}
+
+/* ══════════════════════════════════════════════════ */
+/* VARIANTE D — Kompakt + Hamburger (Hybrid)          */
+/* Wenige Top-Links + Hamburger fuer alles             */
+/* ══════════════════════════════════════════════════ */
+.nav-d {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+}
+.nav-d-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); text-decoration: none;
+}
+.nav-d-logo span { color: var(--gold); }
+.nav-d-center { display: flex; gap: 2rem; list-style: none; }
+.nav-d-center a {
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.nav-d-center a:hover { opacity: 1; color: var(--gold-light); }
+.nav-d-right { display: flex; align-items: center; gap: 1rem; }
+.nav-d-burger {
+  width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; cursor: pointer; transition: border-color 0.2s;
+}
+.nav-d-burger:hover { border-color: var(--gold); }
+.nav-d-burger span { width: 18px; height: 1.5px; background: var(--cream); transition: background 0.2s; }
+.nav-d-burger:hover span { background: var(--gold); }
+
+/* Hamburger Overlay (simuliert) — Cream-Variante */
+.nav-d-overlay {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--cream); padding: 3rem 4rem; gap: 3rem;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+}
+.nav-d-overlay-col h4 {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-d-overlay-col h4::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; max-width: 40px; }
+.nav-d-overlay-col a {
+  display: block; padding: 0.5rem 0; color: #3a2e1e;
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; text-decoration: none;
+  transition: color 0.15s; border-bottom: 1px solid rgba(2,107,48,0.06);
+}
+.nav-d-overlay-col a:hover { color: var(--green); }
+.nav-d-overlay-contact {
+  grid-column: span 2; display: flex; gap: 2rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(2,107,48,0.1);
+}
+.nav-d-overlay-contact a {
+  display: flex; align-items: center; gap: 0.4rem;
+  color: #5a4e3e; font-size: 0.75rem; text-decoration: none;
+}
+.nav-d-overlay-contact a:hover { color: var(--green); }
+.nav-d-overlay-contact i { font-size: 1rem; color: var(--green); opacity: 0.5; }
+
+/* ══════════════════════════════════════════════════ */
+/* MOBILE VARIANTE 1 — Bottom-Tab-Bar                 */
+/* iOS-Style Tab-Bar mit 5 Hauptbereichen              */
+/* ══════════════════════════════════════════════════ */
+.mobile-frame { width: 375px; margin: 0 auto; border: 2px solid var(--cream-dark); border-radius: 20px; overflow: hidden; position: relative; background: var(--cream); }
+.mobile-status { height: 44px; background: var(--green-dark); display: flex; align-items: center; justify-content: center; }
+.mobile-status span { font-size: 0.7rem; color: rgba(255,255,255,0.5); font-weight: 700; }
+
+.mob1-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.2rem; height: 50px; background: var(--green-dark);
+  border-bottom: 2px solid var(--gold);
+}
+.mob1-header .logo { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--cream); font-weight: 700; }
+.mob1-header .logo span { color: var(--gold); }
+.mob1-header .burger {
+  width: 32px; height: 32px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+}
+.mob1-header .burger span { width: 16px; height: 1.5px; background: var(--cream); }
+
+.mob1-content { height: 500px; background: var(--cream); display: flex; align-items: center; justify-content: center; }
+.mob1-content span { font-family: 'EB Garamond', serif; color: #aaa; font-size: 0.9rem; }
+
+.mob1-tabbar {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--green-dark); border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 0.4rem 0 0.6rem;
+}
+.mob1-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  text-decoration: none; padding: 0.3rem 0;
+}
+.mob1-tab i { font-size: 1.3rem; color: rgba(255,255,255,0.4); }
+.mob1-tab span { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.05em; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+.mob1-tab.active i { color: var(--gold); }
+.mob1-tab.active span { color: var(--gold); }
+
+/* ══════════════════════════════════════════════════ */
+/* MOBILE VARIANTE 2 — Fullscreen Overlay              */
+/* Vollbild-Menu mit Brand-Sections                    */
+/* ══════════════════════════════════════════════════ */
+.mob2-overlay {
+  width: 375px; margin: 0 auto; border: 2px solid var(--cream-dark);
+  border-radius: 20px; overflow: hidden; background: var(--cream);
+}
+.mob2-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.2rem; height: 50px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+}
+.mob2-header .logo { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--cream); font-weight: 700; }
+.mob2-header .close {
+  width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.mob2-header .close i { font-size: 1rem; color: var(--cream); }
+
+.mob2-content { padding: 1.5rem; }
+.mob2-section-label {
+  font-size: 0.55rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 0.6rem; margin-top: 1.5rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.mob2-section-label:first-child { margin-top: 0; }
+.mob2-section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; }
+.mob2-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 0; border-bottom: 1px solid rgba(2,107,48,0.08);
+  text-decoration: none;
+}
+.mob2-link-left { display: flex; align-items: center; gap: 0.6rem; }
+.mob2-link-left i { font-size: 1.1rem; color: var(--green); opacity: 0.5; width: 22px; text-align: center; }
+.mob2-link-left span { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: #3a2e1e; }
+.mob2-link .arrow { font-size: 0.7rem; color: rgba(2,107,48,0.25); }
+.mob2-link:hover .mob2-link-left span { color: var(--green); }
+
+.mob2-cta-bar {
+  margin-top: 1.5rem; padding: 1.2rem 0 0;
+  border-top: 1px solid rgba(2,107,48,0.1);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+}
+.mob2-cta {
+  padding: 0.7rem; text-align: center; font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+}
+.mob2-cta-gold { background: var(--gold); color: var(--text-dark); }
+.mob2-cta-outline { border: 1px solid var(--green); color: var(--green); }
+
+.mob2-footer {
+  padding: 1rem 1.5rem; border-top: 1px solid rgba(2,107,48,0.08);
+  background: var(--cream-dark);
+  display: flex; justify-content: center; gap: 1.5rem;
+}
+.mob2-footer a { color: #5a4e3e; text-decoration: none; }
+.mob2-footer a i { font-size: 1.3rem; }
+.mob2-footer a:hover i { color: var(--green); }
+
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<div class="header">
+  <h1>Navigation-Varianten <span>Erl-Bräu</span></h1>
+  <p>4 Desktop-Varianten + 2 Mobile-Varianten fuer die Dual-Brand-Navigation (Brauereigasthof + Geiselhoeringer Hof)</p>
+</div>
+
+<!-- ══════ NAV A — DUAL-BRAND TABS ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante A — Desktop</div>
+  <div class="comp-name">Dual-Brand Tabs</div>
+  <div class="comp-info">Zwei Zeilen: Top-Bar mit Brand-Switcher (Gasthof / Hof) + Kontakt-Info, darunter Hauptnavigation mit Seiten-Links. CTA-Button rechts. Vorteil: Klare Trennung der zwei Marken, Nutzer kann zwischen Gasthof und Hof wechseln.</div>
+</div>
+
+<div class="nav-a">
+  <div class="nav-a-top">
+    <div class="nav-a-brands">
+      <a href="gasthof-willkommen.html" class="nav-a-brand active">Brauereigasthof Erl-Bräu</a>
+      <a href="hof-willkommen.html" class="nav-a-brand">Geiselhöringer Hof</a>
+    </div>
+    <div class="nav-a-contact">
+      <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+      <a href="mailto:brauereigasthof-erl@t-online.de"><i class="ph-thin ph-envelope-simple"></i> E-Mail</a>
+      <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+    </div>
+  </div>
+  <div class="nav-a-main">
+    <a href="index.html" class="nav-a-logo">Erl-Bräu <span>& Geiselhöringer Hof</span></a>
+    <ul class="nav-a-links">
+      <li><a href="gasthof-willkommen.html" class="active">Willkommen</a></li>
+      <li><a href="gasthof-restaurant.html">Restaurant</a></li>
+      <li><a href="gasthof-hotel.html">Hotel</a></li>
+      <li><a href="gasthof-tagungen.html">Tagungen</a></li>
+      <li><a href="gasthof-veranstaltungen.html">Veranstaltungen</a></li>
+      <li><a href="gasthof-onlineshop.html">Shop</a></li>
+      <li><a href="gasthof-geschichte.html">Geschichte</a></li>
+    </ul>
+    <a href="gasthof-kontakt.html" class="nav-a-cta">Reservierung</a>
+  </div>
+</div>
+
+<!-- ══════ NAV B — MEGA MENU ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante B — Desktop</div>
+  <div class="comp-name">Mega-Menu mit Dropdown</div>
+  <div class="comp-info">Eine Zeile mit Logo, Hauptkategorien und Dropdown-Menus fuer Unterkategorien. Beide Marken als Top-Level-Dropdown. Kompakter, moderner Look. Vorteil: Alles in einer Zeile, uebersichtliche Dropdowns.</div>
+</div>
+
+<div class="nav-b">
+  <a href="index.html" class="nav-b-logo">
+    <div class="nav-b-logo-icon">EB</div>
+    Erl-Bräu
+  </a>
+  <ul class="nav-b-links">
+    <li class="nav-b-item">
+      <a href="gasthof-willkommen.html">Brauereigasthof <i class="ph-thin ph-caret-down"></i></a>
+      <div class="nav-b-dropdown">
+        <a href="gasthof-willkommen.html"><i class="ph-thin ph-house"></i> Willkommen</a>
+        <a href="gasthof-restaurant.html"><i class="ph-thin ph-fork-knife"></i> Restaurant</a>
+        <a href="gasthof-hotel.html"><i class="ph-thin ph-bed"></i> Hotel & Zimmer</a>
+        <a href="gasthof-tagungen.html"><i class="ph-thin ph-projector-screen"></i> Tagungen</a>
+        <div class="divider"></div>
+        <a href="gasthof-veranstaltungen.html"><i class="ph-thin ph-calendar-blank"></i> Veranstaltungen</a>
+        <a href="gasthof-onlineshop.html"><i class="ph-thin ph-shopping-bag"></i> Onlineshop</a>
+        <a href="gasthof-360tour.html"><i class="ph-thin ph-cube-transparent"></i> 360° Tour</a>
+      </div>
+    </li>
+    <li class="nav-b-item">
+      <a href="hof-willkommen.html">Geiselhöringer Hof <i class="ph-thin ph-caret-down"></i></a>
+      <div class="nav-b-dropdown">
+        <a href="hof-willkommen.html"><i class="ph-thin ph-house"></i> Willkommen</a>
+        <a href="hof-hochzeiten.html"><i class="ph-thin ph-heart"></i> Hochzeiten</a>
+        <a href="hof-geburtstag.html"><i class="ph-thin ph-gift"></i> Geburtstage</a>
+        <a href="hof-konzerte.html"><i class="ph-thin ph-microphone-stage"></i> Konzerte</a>
+        <div class="divider"></div>
+        <a href="hof-galerie.html"><i class="ph-thin ph-images"></i> Galerie</a>
+      </div>
+    </li>
+    <li class="nav-b-item"><a href="gasthof-geschichte.html">Geschichte</a></li>
+    <li class="nav-b-item"><a href="gasthof-kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="nav-b-right">
+    <a href="tel:09423-902087" class="nav-b-phone"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="gasthof-kontakt.html" class="nav-a-cta">Reservierung</a>
+  </div>
+</div>
+
+<!-- ══════ NAV C — SIDEBAR ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante C — Desktop</div>
+  <div class="comp-name">Vertikale Sidebar-Navigation</div>
+  <div class="comp-info">Permanente linke Sidebar mit allen Seiten beider Marken. Content rechts. Vorteil: Alle Links immer sichtbar, keine Klicks noetig. Nachteil: Nimmt horizontalen Platz weg — besser fuer breite Bildschirme.</div>
+</div>
+
+<div class="nav-c-wrapper">
+  <nav class="nav-c-sidebar">
+    <a href="index.html" class="nav-c-logo">Erl-Bräu<span>& Geiselhöringer Hof</span></a>
+
+    <div class="nav-c-section">Brauereigasthof</div>
+    <a href="gasthof-willkommen.html" class="nav-c-link active"><i class="ph-thin ph-house"></i> Willkommen</a>
+    <a href="gasthof-restaurant.html" class="nav-c-link"><i class="ph-thin ph-fork-knife"></i> Restaurant</a>
+    <a href="gasthof-hotel.html" class="nav-c-link"><i class="ph-thin ph-bed"></i> Hotel & Zimmer</a>
+    <a href="gasthof-tagungen.html" class="nav-c-link"><i class="ph-thin ph-projector-screen"></i> Tagungen</a>
+    <a href="gasthof-veranstaltungen.html" class="nav-c-link"><i class="ph-thin ph-calendar-blank"></i> Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html" class="nav-c-link"><i class="ph-thin ph-shopping-bag"></i> Onlineshop</a>
+    <a href="gasthof-geschichte.html" class="nav-c-link"><i class="ph-thin ph-scroll"></i> Geschichte</a>
+    <a href="gasthof-360tour.html" class="nav-c-link"><i class="ph-thin ph-cube-transparent"></i> 360° Tour</a>
+
+    <div class="nav-c-section">Geiselhöringer Hof</div>
+    <a href="hof-willkommen.html" class="nav-c-link"><i class="ph-thin ph-house"></i> Willkommen</a>
+    <a href="hof-hochzeiten.html" class="nav-c-link"><i class="ph-thin ph-heart"></i> Hochzeiten</a>
+    <a href="hof-geburtstag.html" class="nav-c-link"><i class="ph-thin ph-gift"></i> Geburtstage</a>
+    <a href="hof-konzerte.html" class="nav-c-link"><i class="ph-thin ph-microphone-stage"></i> Konzerte</a>
+    <a href="hof-galerie.html" class="nav-c-link"><i class="ph-thin ph-images"></i> Galerie</a>
+    <a href="hof-geschichte.html" class="nav-c-link"><i class="ph-thin ph-scroll"></i> Geschichte</a>
+
+    <div class="nav-c-contact">
+      <a href="gasthof-kontakt.html"><i class="ph-thin ph-envelope-simple"></i> Kontakt / Impressum</a>
+      <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+      <a href="#"><i class="ph-thin ph-instagram-logo"></i> Instagram</a>
+    </div>
+  </nav>
+  <div class="nav-c-content">
+    <span>← Seiten-Inhalt erscheint hier</span>
+  </div>
+</div>
+
+<!-- ══════ NAV D — KOMPAKT + HAMBURGER ══════ -->
+<div class="comp">
+  <div class="comp-tag">Variante D — Desktop</div>
+  <div class="comp-name">Kompakt mit Hamburger-Overlay</div>
+  <div class="comp-info">Schlanke Top-Bar mit Logo, 3-4 Haupt-Links und Hamburger-Button. Klick auf Hamburger oeffnet Fullscreen-Overlay mit allen Links beider Marken. Vorteil: Cleaner Look, funktioniert auf allen Breiten. Aehnlich wie aktuelle index.html aber mit vollstaendigem Overlay.</div>
+</div>
+
+<div class="nav-d">
+  <a href="index.html" class="nav-d-logo">Erl-Bräu & <span>Geiselhöringer Hof</span></a>
+  <ul class="nav-d-center">
+    <li><a href="gasthof-restaurant.html">Restaurant</a></li>
+    <li><a href="gasthof-hotel.html">Hotel</a></li>
+    <li><a href="hof-willkommen.html">Geiselhöringer Hof</a></li>
+    <li><a href="gasthof-kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="nav-d-right">
+    <a href="gasthof-kontakt.html" class="nav-a-cta">Reservierung</a>
+    <div class="nav-d-burger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay (immer sichtbar als Demo) -->
+<div class="nav-d-overlay">
+  <div class="nav-d-overlay-col">
+    <h4>Brauereigasthof Erl-Bräu</h4>
+    <a href="gasthof-willkommen.html">Willkommen & Ueber uns</a>
+    <a href="gasthof-restaurant.html">Restaurant & Speisekarte</a>
+    <a href="gasthof-hotel.html">Hotel & Zimmer</a>
+    <a href="gasthof-tagungen.html">Tagungen & Seminare</a>
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+    <a href="gasthof-360tour.html">360° Rundgang</a>
+  </div>
+  <div class="nav-d-overlay-col">
+    <h4>Geiselhöringer Hof</h4>
+    <a href="hof-willkommen.html">Willkommen</a>
+    <a href="hof-hochzeiten.html">Hochzeiten</a>
+    <a href="hof-geburtstag.html">Geburtstage</a>
+    <a href="hof-konzerte.html">Konzerte</a>
+    <a href="hof-galerie.html">Galerie</a>
+    <a href="hof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="nav-d-overlay-contact">
+    <a href="gasthof-kontakt.html"><i class="ph-thin ph-map-pin"></i> Stadtplatz 17, Geiselhöring</a>
+    <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="mailto:brauereigasthof-erl@t-online.de"><i class="ph-thin ph-envelope-simple"></i> E-Mail</a>
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i> Instagram</a>
+  </div>
+</div>
+
+<!-- ══════ MOBILE VARIANTEN ══════ -->
+<div class="comp">
+  <div class="comp-tag">Mobile Variante 1</div>
+  <div class="comp-name">Bottom-Tab-Bar (iOS-Style)</div>
+  <div class="comp-info">5 Haupt-Tabs am unteren Bildschirmrand — immer erreichbar mit einem Daumen. Burger oben rechts fuer alle weiteren Seiten. Vorteil: Schnellster Zugang zu den wichtigsten Bereichen, gewoehnte UX von Apps.</div>
+</div>
+
+<div style="display:grid;grid-template-columns:375px 375px;gap:3rem;padding:0 4rem 3rem;justify-content:center;">
+
+<!-- Mobile 1: Tab Bar -->
+<div class="mobile-frame">
+  <div class="mobile-status"><span>9:41</span></div>
+  <div class="mob1-header">
+    <div class="logo">Erl-Bräu <span>GH</span></div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mob1-content"><span>Seiten-Inhalt</span></div>
+  <div class="mob1-tabbar">
+    <a href="index.html" class="mob1-tab active"><i class="ph-thin ph-house"></i><span>Start</span></a>
+    <a href="gasthof-restaurant.html" class="mob1-tab"><i class="ph-thin ph-fork-knife"></i><span>Speisen</span></a>
+    <a href="gasthof-hotel.html" class="mob1-tab"><i class="ph-thin ph-bed"></i><span>Hotel</span></a>
+    <a href="hof-willkommen.html" class="mob1-tab"><i class="ph-thin ph-buildings"></i><span>Hof</span></a>
+    <a href="gasthof-kontakt.html" class="mob1-tab"><i class="ph-thin ph-phone"></i><span>Kontakt</span></a>
+  </div>
+</div>
+
+<!-- Mobile 2: Fullscreen Overlay -->
+<div>
+  <div class="comp" style="padding:0 0 1.5rem;border:none;">
+    <div class="comp-tag">Mobile Variante 2</div>
+    <div class="comp-name">Fullscreen-Overlay mit Brand-Sections</div>
+    <div class="comp-info">Hamburger oeffnet Vollbild-Menu mit beiden Marken als Sektionen, Icons, und CTA-Buttons unten. Vorteil: Alle Seiten auf einen Blick, klare Trennung Gasthof / Hof.</div>
+  </div>
+
+  <div class="mob2-overlay">
+    <div class="mob2-header">
+      <div class="logo" style="font-family:'Playfair Display',serif;font-size:0.9rem;color:var(--cream);font-weight:700;">Erl-Bräu</div>
+      <div class="close"><i class="ph-thin ph-x"></i></div>
+    </div>
+    <div class="mob2-content">
+      <div class="mob2-section-label">Brauereigasthof</div>
+      <a href="gasthof-willkommen.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-house"></i><span>Willkommen</span></div><span class="arrow">›</span></a>
+      <a href="gasthof-restaurant.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-fork-knife"></i><span>Restaurant</span></div><span class="arrow">›</span></a>
+      <a href="gasthof-hotel.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-bed"></i><span>Hotel & Zimmer</span></div><span class="arrow">›</span></a>
+      <a href="gasthof-tagungen.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-projector-screen"></i><span>Tagungen</span></div><span class="arrow">›</span></a>
+      <a href="gasthof-onlineshop.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-shopping-bag"></i><span>Onlineshop</span></div><span class="arrow">›</span></a>
+
+      <div class="mob2-section-label">Geiselhöringer Hof</div>
+      <a href="hof-willkommen.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-house"></i><span>Willkommen</span></div><span class="arrow">›</span></a>
+      <a href="hof-hochzeiten.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-heart"></i><span>Hochzeiten</span></div><span class="arrow">›</span></a>
+      <a href="hof-geburtstag.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-gift"></i><span>Geburtstage</span></div><span class="arrow">›</span></a>
+      <a href="hof-konzerte.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-microphone-stage"></i><span>Konzerte</span></div><span class="arrow">›</span></a>
+      <a href="hof-galerie.html" class="mob2-link"><div class="mob2-link-left"><i class="ph-thin ph-images"></i><span>Galerie</span></div><span class="arrow">›</span></a>
+
+      <div class="mob2-cta-bar">
+        <a href="gasthof-kontakt.html" class="mob2-cta mob2-cta-gold">Reservierung</a>
+        <a href="tel:09423-902087" class="mob2-cta mob2-cta-outline">Anrufen</a>
+      </div>
+    </div>
+    <div class="mob2-footer">
+      <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+      <a href="#"><i class="ph-thin ph-facebook-logo"></i></a>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════ EMPFEHLUNG ══════ -->
+<div class="comp" style="background:var(--cream);">
+  <div class="comp-tag">Empfehlung</div>
+  <div class="comp-name">Welche Kombination?</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;">
+    <div style="padding:1.5rem;background:var(--white);border:2px solid var(--gold);position:relative;">
+      <div style="position:absolute;top:-0.6rem;left:1rem;background:var(--gold);color:var(--text-dark);font-size:0.55rem;font-weight:700;letter-spacing:0.12em;padding:0.15rem 0.6rem;">EMPFEHLUNG DESKTOP</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.6rem;font-weight:700;">B: Mega-Menu oder D: Kompakt + Hamburger</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;"><strong>B</strong> wenn die Navigation prominent und alle Links sofort erreichbar sein sollen. <strong>D</strong> wenn ein cleaner, minimaler Look wichtiger ist. Beide funktionieren gut mit der Dual-Brand-Struktur.</div>
+    </div>
+    <div style="padding:1.5rem;background:var(--white);border:2px solid var(--gold);position:relative;">
+      <div style="position:absolute;top:-0.6rem;left:1rem;background:var(--gold);color:var(--text-dark);font-size:0.55rem;font-weight:700;letter-spacing:0.12em;padding:0.15rem 0.6rem;">EMPFEHLUNG MOBILE</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.6rem;font-weight:700;">Mobile 2: Fullscreen-Overlay</div>
+      <div style="font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.7;color:#5a4e3e;">Das Fullscreen-Overlay mit Brand-Sections ist am uebersichtlichsten fuer die vielen Seiten. Die Bottom-Tab-Bar ist zwar schneller, aber 5 Tabs reichen nicht fuer alle Bereiche — es braucht trotzdem noch einen Burger.</div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Navigation-Varianten — Erl-Bräu Design System — Stand Maerz 2026
+</div>
+
+</body>
+</html>

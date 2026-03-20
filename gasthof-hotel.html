@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel & Zimmer — Brauereigasthof Erl-Bräu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+/* ——— NAV VARIANTE D ——— */
+.nav-d {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+}
+.nav-d-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.05em; text-decoration: none;
+}
+.nav-d-logo span { color: var(--gold); }
+.nav-d-center { display: flex; gap: 2rem; list-style: none; }
+.nav-d-center a {
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.nav-d-center a:hover { opacity: 1; color: var(--gold-light); }
+.nav-d-right { display: flex; align-items: center; gap: 1rem; }
+.nav-d-cta {
+  display: inline-block; padding: 0.45rem 1.2rem;
+  background: var(--gold); color: var(--text-dark);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none; transition: background 0.2s;
+}
+.nav-d-cta:hover { background: var(--gold-light); }
+.nav-d-burger {
+  width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; cursor: pointer; transition: border-color 0.2s;
+}
+.nav-d-burger:hover { border-color: var(--gold); }
+.nav-d-burger span { width: 18px; height: 1.5px; background: var(--cream); transition: background 0.2s; }
+.nav-d-burger:hover span { background: var(--gold); }
+
+/* Hamburger Overlay — Cream */
+.nav-d-overlay {
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+  display: none; grid-template-columns: 1fr 1fr;
+  background: var(--cream); padding: 3rem 4rem; gap: 3rem;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+}
+.nav-d-overlay.open { display: grid; }
+.nav-d-overlay-col h4 {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-d-overlay-col h4::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; max-width: 40px; }
+.nav-d-overlay-col a {
+  display: block; padding: 0.5rem 0; color: #3a2e1e;
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; text-decoration: none;
+  transition: color 0.15s; border-bottom: 1px solid rgba(2,107,48,0.06);
+}
+.nav-d-overlay-col a:hover { color: var(--green); }
+.nav-d-overlay-contact {
+  grid-column: span 2; display: flex; gap: 2rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(2,107,48,0.1);
+}
+.nav-d-overlay-contact a {
+  display: flex; align-items: center; gap: 0.4rem;
+  color: #5a4e3e; font-size: 0.75rem; text-decoration: none;
+}
+.nav-d-overlay-contact a:hover { color: var(--green); }
+.nav-d-overlay-contact i { font-size: 1rem; color: var(--green); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .nav-d { padding: 0 1.5rem; }
+  .nav-d-center { display: none; }
+  .nav-d-overlay { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 1.5rem; }
+  .nav-d-overlay-contact { grid-column: span 1; flex-direction: column; gap: 0.8rem; }
+}
+
+
+
+/* ——— BUTTONS ——— */
+.btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: var(--gold); color: var(--text-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-outline-w { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: transparent; color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; text-decoration: none; transition: border-color 0.2s; }
+.btn-outline-w:hover { border-color: var(--white); }
+.btn-green { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: var(--green); color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+.btn-green:hover { background: var(--green-light); }
+
+/* ——— HERO B2 — SPLIT SOLID ——— */
+.hero-b2 { display: grid; grid-template-columns: 1fr 1.15fr; min-height: 500px; margin-top: 60px; }
+.hero-b2-text {
+  padding: 4rem; background: var(--green-dark); color: var(--cream);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.hero-b2-text::after {
+  content: ''; position: absolute; right: -30px; top: 0; bottom: 0; width: 60px;
+  background: linear-gradient(90deg, var(--green-dark), transparent);
+  z-index: 3;
+}
+.hero-b2-accent {
+  position: absolute; left: 0; top: 3rem; bottom: 3rem; width: 3px;
+  background: var(--gold); opacity: 0.4;
+}
+.hero-b2-text .breadcrumb {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-b2-text .breadcrumb span { opacity: 0.4; }
+.hero-b2-text h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900; line-height: 1.1; color: var(--white); margin-bottom: 1.2rem;
+}
+.hero-b2-text p {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.8;
+  color: rgba(255,255,255,0.75); max-width: 420px; margin-bottom: 2rem;
+}
+.hero-b2-text .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-b2-img { position: relative; overflow: hidden; }
+.hero-b2-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-b2-infobox {
+  position: absolute; bottom: 0; right: 0;
+  background: rgba(26,18,8,0.9); backdrop-filter: blur(6px);
+  padding: 1.5rem 1.8rem; max-width: 280px;
+  border-top: 2px solid var(--gold);
+}
+.hero-b2-infobox .label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.hero-b2-infobox table { width: 100%; border-collapse: collapse; }
+.hero-b2-infobox td { padding: 0.4rem 0; font-size: 0.8rem; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.hero-b2-infobox td:first-child { color: var(--gold-light); font-weight: 700; width: 45%; }
+
+/* ——— ZIMMER CARDS ——— */
+.zimmer-section {
+  padding: 4rem 4rem 2rem; text-align: center;
+}
+.zimmer-section .section-label {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--green); margin-bottom: 0.8rem;
+}
+.zimmer-section h2 {
+  font-family: 'Playfair Display', serif; font-size: 2rem;
+  color: var(--green-dark); font-weight: 700; margin-bottom: 0.5rem;
+}
+.zimmer-section > p {
+  font-family: 'EB Garamond', serif; font-size: 1rem;
+  color: #5a4e3e; font-style: italic; margin-bottom: 3rem;
+}
+.zimmer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.zimmer-card {
+  background: var(--white); border-right: 1px solid var(--cream-dark);
+  overflow: hidden; transition: transform 0.3s;
+}
+.zimmer-card:last-child { border-right: none; }
+.zimmer-card:hover { transform: translateY(-4px); }
+.zimmer-card-img {
+  position: relative; height: 220px; overflow: hidden;
+}
+.zimmer-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.zimmer-card:hover .zimmer-card-img img { transform: scale(1.05); }
+.zimmer-card-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--green); color: var(--gold-light);
+  font-size: 0.55rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+}
+.zimmer-card-content { padding: 2rem; }
+.zimmer-card-type {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem;
+}
+.zimmer-card-name {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem;
+  color: var(--green-dark); font-weight: 700; margin-bottom: 0.8rem;
+}
+.zimmer-card-price {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem;
+  color: var(--gold); font-weight: 900; margin-bottom: 0.3rem;
+}
+.zimmer-card-price span {
+  font-size: 0.78rem; font-weight: 400; color: #888;
+  font-family: 'Lato', sans-serif;
+}
+.zimmer-features {
+  list-style: none; margin-top: 1.2rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--cream-dark);
+}
+.zimmer-features li {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0; font-size: 0.82rem; color: #3a2e1e;
+}
+.zimmer-features li i { font-size: 0.95rem; color: var(--green); }
+.zimmer-card-cta { margin-top: 1.5rem; }
+
+/* ——— INFO SECTION ——— */
+.hotel-info {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+}
+.hotel-info-text {
+  padding: 3.5rem 4rem; background: var(--cream-dark);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hotel-info-text .section-label {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--green); margin-bottom: 1rem;
+}
+.hotel-info-text h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.6rem;
+  color: var(--green-dark); margin-bottom: 1.2rem; line-height: 1.2;
+}
+.hotel-info-text p {
+  font-family: 'EB Garamond', serif; font-size: 1rem;
+  line-height: 1.8; color: #3a2e1e; margin-bottom: 1rem;
+}
+.info-highlights {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-top: 1.5rem;
+}
+.info-highlight {
+  display: flex; align-items: flex-start; gap: 0.8rem;
+}
+.info-highlight-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--green-dark); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.info-highlight-icon i { font-size: 1rem; color: var(--gold); }
+.info-highlight-text .title { font-size: 0.75rem; font-weight: 700; color: var(--green-dark); margin-bottom: 0.15rem; }
+.info-highlight-text .desc { font-size: 0.72rem; color: #888; }
+
+.hotel-info-visual {
+  position: relative; overflow: hidden; min-height: 380px;
+}
+.hotel-info-visual img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+
+/* ——— CONTACT SPLIT ——— */
+.contact-split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 0; }
+.contact-info-col {
+  padding: 3.5rem; background: var(--green-dark); color: var(--cream);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.contact-info-col h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem;
+  color: var(--white); margin-bottom: 1.5rem;
+}
+.contact-row {
+  display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1.2rem;
+}
+.contact-row i { font-size: 1.1rem; color: var(--gold); margin-top: 0.15rem; }
+.contact-row div { font-size: 0.88rem; line-height: 1.7; }
+.contact-row strong {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold-light); display: block; margin-bottom: 0.2rem;
+}
+.contact-form-col {
+  padding: 3.5rem; background: var(--white);
+}
+.contact-form-col h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem;
+  color: var(--green-dark); margin-bottom: 1.5rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+.form-group.full { grid-column: span 2; }
+.form-group label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--green-dark);
+}
+.form-group input, .form-group select, .form-group textarea {
+  padding: 0.7rem 1rem; border: 1px solid var(--cream-dark); background: var(--cream);
+  font-family: 'Lato', sans-serif; font-size: 0.85rem; color: var(--text-dark);
+  outline: none; transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--green);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* ——— FOOTER B ——— */
+.footer-b-cta {
+  background: var(--green); padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-b-cta-text h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.3rem; }
+.footer-b-cta-text p { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+.footer-b-cta-actions { display: flex; gap: 1rem; align-items: center; }
+.footer-b-cta-actions .btn-w {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.8rem; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+  background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4);
+}
+.footer-b {
+  background: var(--text-dark); color: rgba(255,255,255,0.5);
+  padding: 2.5rem 4rem;
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: 3rem; align-items: center;
+}
+.footer-b-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+.footer-b-address { font-size: 0.78rem; line-height: 1.7; margin-top: 0.3rem; }
+.footer-b-links { display: flex; flex-direction: column; gap: 0.4rem; }
+.footer-b-links a { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-b-links a:hover { color: var(--gold-light); }
+.footer-b-social { display: flex; gap: 0.8rem; }
+.footer-b-social a { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.footer-b-social a i { font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+.footer-b-social a:hover { border-color: var(--gold); }
+.footer-b-social a:hover i { color: var(--gold); }
+.footer-b-bottom {
+  background: var(--text-dark); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 1.2rem 4rem; text-align: center;
+  font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.25);
+}
+
+/* ——— ANIMATIONS ——— */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-b2-text > *:not(.hero-b2-accent) { animation: fadeInUp 0.8s ease both; }
+.hero-b2-text .breadcrumb { animation-delay: 0.2s; }
+.hero-b2-text h1 { animation-delay: 0.35s; }
+.hero-b2-text p { animation-delay: 0.5s; }
+.hero-b2-text .hero-actions { animation-delay: 0.65s; }
+
+/* ——— RESPONSIVE ——— */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .hero-b2 { grid-template-columns: 1fr; }
+  .hero-b2-text { padding: 3rem 2rem; }
+  .hero-b2-text::after { display: none; }
+  .zimmer-grid { grid-template-columns: 1fr; }
+  .zimmer-card { border-right: none; border-bottom: 1px solid var(--cream-dark); }
+  .hotel-info { grid-template-columns: 1fr; }
+  .contact-split { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: span 1; }
+  .info-highlights { grid-template-columns: 1fr; }
+  .footer-b-cta { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .footer-b { grid-template-columns: 1fr; text-align: center; }
+}
+</style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+
+<!-- NAV -->
+<!-- NAV — Variante D: Kompakt + Hamburger -->
+<nav class="nav-d">
+  <a href="index.html" class="nav-d-logo">Erl-Bräu & <span>Geiselhöringer Hof</span></a>
+  <ul class="nav-d-center">
+    <li><a href="gasthof-restaurant.html">Restaurant</a></li>
+    <li><a href="gasthof-hotel.html">Hotel</a></li>
+    <li><a href="hof-willkommen.html">Geiselhöringer Hof</a></li>
+    <li><a href="gasthof-kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="nav-d-right">
+    <a href="gasthof-kontakt.html" class="nav-d-cta">Reservierung</a>
+    <div class="nav-d-burger" onclick="document.querySelector('.nav-d-overlay').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- NAV OVERLAY -->
+<div class="nav-d-overlay">
+  <div class="nav-d-overlay-col">
+    <h4>Brauereigasthof Erl-Bräu</h4>
+    <a href="gasthof-willkommen.html">Willkommen & Über uns</a>
+    <a href="gasthof-restaurant.html">Restaurant & Speisekarte</a>
+    <a href="gasthof-hotel.html">Hotel & Zimmer</a>
+    <a href="gasthof-tagungen.html">Tagungen & Seminare</a>
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+    <a href="gasthof-360tour.html">360° Rundgang</a>
+  </div>
+  <div class="nav-d-overlay-col">
+    <h4>Geiselhöringer Hof</h4>
+    <a href="hof-willkommen.html">Willkommen</a>
+    <a href="hof-hochzeiten.html">Hochzeiten</a>
+    <a href="hof-geburtstag.html">Geburtstage</a>
+    <a href="hof-konzerte.html">Konzerte</a>
+    <a href="hof-galerie.html">Galerie</a>
+    <a href="hof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="nav-d-overlay-contact">
+    <a href="gasthof-kontakt.html"><i class="ph-thin ph-map-pin"></i> Stadtplatz 17, Geiselhöring</a>
+    <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="mailto:brauereigasthof-erl@t-online.de"><i class="ph-thin ph-envelope-simple"></i> E-Mail</a>
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i> Instagram</a>
+  </div>
+</div>
+
+<!-- HERO B2 — SPLIT SOLID -->
+<section class="hero-b2">
+  <div class="hero-b2-text">
+    <div class="hero-b2-accent"></div>
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Hotel</div>
+    <h1>Hotel &<br>Zimmer</h1>
+    <p>Übernachten im historischen Brauereigasthof — warme Farben, Holz und Charakter.</p>
+    <div class="hero-actions">
+      <a href="#anfrage" class="btn-gold">Zimmer anfragen</a>
+      <a href="#zimmer" class="btn-outline-w">Preise & Ausstattung</a>
+    </div>
+  </div>
+  <div class="hero-b2-img">
+    <img src="gasthof-erl-braeu/05-zimmer-hotel/doppelzimmer-modern-renoviert.jpg" alt="Doppelzimmer">
+    <div class="hero-b2-infobox">
+      <div class="label">Zimmerpreise ab</div>
+      <table>
+        <tr><td>Einzelzimmer</td><td>ab 59 €</td></tr>
+        <tr><td>Doppelzimmer</td><td>ab 89 €</td></tr>
+        <tr><td>Erlkönig-Suite</td><td>ab 119 €</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ZIMMER CARDS -->
+<section class="zimmer-section" id="zimmer">
+  <div class="section-label">Unsere Zimmer</div>
+  <h2>Komfortabel übernachten</h2>
+  <p>Drei Zimmerkategorien — modern renoviert mit traditionellem Charme</p>
+  <div class="zimmer-grid">
+    <!-- Einzelzimmer -->
+    <div class="zimmer-card">
+      <div class="zimmer-card-img">
+        <img src="gasthof-erl-braeu/05-zimmer-hotel/doppelzimmer-modern-renoviert.jpg" alt="Einzelzimmer">
+        <div class="zimmer-card-badge">Standard</div>
+      </div>
+      <div class="zimmer-card-content">
+        <div class="zimmer-card-type">Einzelzimmer</div>
+        <div class="zimmer-card-name">Gemütlich & Funktional</div>
+        <div class="zimmer-card-price">59 € <span>/ Nacht</span></div>
+        <ul class="zimmer-features">
+          <li><i class="ph-thin ph-wifi-high"></i> Kostenloses WLAN</li>
+          <li><i class="ph-thin ph-television-simple"></i> TV</li>
+          <li><i class="ph-thin ph-shower"></i> Dusche</li>
+        </ul>
+        <div class="zimmer-card-cta">
+          <a href="#anfrage" class="btn-green">Anfragen</a>
+        </div>
+      </div>
+    </div>
+    <!-- Doppelzimmer -->
+    <div class="zimmer-card">
+      <div class="zimmer-card-img">
+        <img src="gasthof-erl-braeu/05-zimmer-hotel/doppelzimmer-modern-renoviert.jpg" alt="Doppelzimmer">
+        <div class="zimmer-card-badge">Komfort</div>
+      </div>
+      <div class="zimmer-card-content">
+        <div class="zimmer-card-type">Doppelzimmer</div>
+        <div class="zimmer-card-name">Geräumig & Komfortabel</div>
+        <div class="zimmer-card-price">89 € <span>/ Nacht</span></div>
+        <ul class="zimmer-features">
+          <li><i class="ph-thin ph-wifi-high"></i> Kostenloses WLAN</li>
+          <li><i class="ph-thin ph-television-simple"></i> TV</li>
+          <li><i class="ph-thin ph-bathtub"></i> Bad mit Dusche</li>
+          <li><i class="ph-thin ph-coffee"></i> Frühstück inklusive</li>
+        </ul>
+        <div class="zimmer-card-cta">
+          <a href="#anfrage" class="btn-green">Anfragen</a>
+        </div>
+      </div>
+    </div>
+    <!-- Erlkönig-Suite -->
+    <div class="zimmer-card">
+      <div class="zimmer-card-img">
+        <img src="gasthof-erl-braeu/03-gebaeude-aussen/hotel-eingang-blumen.jpg" alt="Erlkönig-Suite">
+        <div class="zimmer-card-badge">Premium</div>
+      </div>
+      <div class="zimmer-card-content">
+        <div class="zimmer-card-type">Erlkönig-Suite</div>
+        <div class="zimmer-card-name">Großzügig & Exklusiv</div>
+        <div class="zimmer-card-price">119 € <span>/ Nacht</span></div>
+        <ul class="zimmer-features">
+          <li><i class="ph-thin ph-wifi-high"></i> Kostenloses WLAN</li>
+          <li><i class="ph-thin ph-monitor"></i> LCD-TV</li>
+          <li><i class="ph-thin ph-bathtub"></i> Separates Bad</li>
+          <li><i class="ph-thin ph-armchair"></i> Wohnbereich</li>
+        </ul>
+        <div class="zimmer-card-cta">
+          <a href="#anfrage" class="btn-green">Anfragen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTEL INFO -->
+<section class="hotel-info">
+  <div class="hotel-info-text">
+    <div class="section-label">Ihr Aufenthalt</div>
+    <h3>Übernachten mit Charakter</h3>
+    <p>Unsere Zimmer verbinden den historischen Charme des Brauereigasthofs mit modernem Komfort. Warme Farben, natürliche Materialien und liebevolle Details sorgen dafür, dass Sie sich sofort wohlfühlen.</p>
+    <p>Am Morgen erwartet Sie ein reichhaltiges Frühstücksbuffet mit regionalen Produkten — und natürlich frisch gebackenem Brot vom Bäcker nebenan.</p>
+    <div class="info-highlights">
+      <div class="info-highlight">
+        <div class="info-highlight-icon"><i class="ph-thin ph-coffee"></i></div>
+        <div class="info-highlight-text">
+          <div class="title">Frühstück</div>
+          <div class="desc">Reichhaltiges Buffet mit regionalen Produkten</div>
+        </div>
+      </div>
+      <div class="info-highlight">
+        <div class="info-highlight-icon"><i class="ph-thin ph-car"></i></div>
+        <div class="info-highlight-text">
+          <div class="title">Parkplätze</div>
+          <div class="desc">Kostenlos hinter dem Haus</div>
+        </div>
+      </div>
+      <div class="info-highlight">
+        <div class="info-highlight-icon"><i class="ph-thin ph-wifi-high"></i></div>
+        <div class="info-highlight-text">
+          <div class="title">WLAN</div>
+          <div class="desc">Kostenlos in allen Zimmern</div>
+        </div>
+      </div>
+      <div class="info-highlight">
+        <div class="info-highlight-icon"><i class="ph-thin ph-cooking-pot"></i></div>
+        <div class="info-highlight-text">
+          <div class="title">Restaurant</div>
+          <div class="desc">Bayerische Küche im Haus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hotel-info-visual">
+    <img src="gasthof-erl-braeu/03-gebaeude-aussen/hotel-eingang-blumen.jpg" alt="Hotel Eingang">
+  </div>
+</section>
+
+<!-- KONTAKT / ZIMMERANFRAGE -->
+<section class="contact-split" id="anfrage">
+  <div class="contact-info-col">
+    <h3>Kontakt & Zimmeranfrage</h3>
+    <div class="contact-row">
+      <i class="ph-thin ph-map-pin"></i>
+      <div><strong>Adresse</strong>Stadtplatz 17<br>94333 Geiselhöring</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-phone"></i>
+      <div><strong>Telefon</strong>09423-902087</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-envelope-simple"></i>
+      <div><strong>E-Mail</strong>brauereigasthof-erl@t-online.de</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-clock"></i>
+      <div><strong>Check-in / Check-out</strong>Check-in ab 14:00 Uhr<br>Check-out bis 11:00 Uhr</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-car"></i>
+      <div><strong>Anfahrt</strong>A92 Ausfahrt Dingolfing<br>Parkplätze hinter dem Haus</div>
+    </div>
+  </div>
+  <div class="contact-form-col">
+    <h3>Zimmeranfrage</h3>
+    <form>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Ihr vollständiger Name">
+        </div>
+        <div class="form-group">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" placeholder="ihre@email.de">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="checkin">Check-in</label>
+          <input type="date" id="checkin">
+        </div>
+        <div class="form-group">
+          <label for="checkout">Check-out</label>
+          <input type="date" id="checkout">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="roomtype">Zimmertyp</label>
+          <select id="roomtype">
+            <option>Einzelzimmer (ab 59 €)</option>
+            <option selected>Doppelzimmer (ab 89 €)</option>
+            <option>Erlkönig-Suite (ab 119 €)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="persons">Personen</label>
+          <select id="persons">
+            <option>1 Person</option>
+            <option selected>2 Personen</option>
+            <option>3 Personen</option>
+            <option>4 Personen</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="message">Nachricht</label>
+          <textarea id="message" placeholder="Besondere Wünsche, Anlass, Allergien..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-gold" style="margin-top:0.5rem;">Anfrage senden</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER B -->
+<div class="footer-b-cta">
+  <div class="footer-b-cta-text">
+    <h3>Tisch reservieren oder Anfrage stellen?</h3>
+    <p>Wir freuen uns auf Ihren Besuch — Familie Erl berät Sie persönlich.</p>
+  </div>
+  <div class="footer-b-cta-actions">
+    <a href="tel:09423902087" class="btn-w"><i class="ph-thin ph-phone" style="font-size:1rem;"></i> 09423-902087</a>
+    <a href="#anfrage" class="btn-gold">Online anfragen</a>
+  </div>
+</div>
+<div class="footer-b">
+  <div>
+    <div class="footer-b-brand">Erl-Bräu & Geiselhöringer Hof</div>
+    <div class="footer-b-address">Stadtplatz 17 · 94333 Geiselhöring · Tel. 09423-902087</div>
+  </div>
+  <div class="footer-b-links">
+    <a href="gasthof-restaurant.html">Restaurant</a>
+    <a href="gasthof-hotel.html">Hotel</a>
+    <a href="gasthof-tagungen.html">Tagungen</a>
+  </div>
+  <div class="footer-b-links">
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="footer-b-links">
+    <a href="gasthof-kontakt.html">Kontakt / Impressum</a>
+    <a href="#">Instagram</a>
+    <a href="#">Datenschutz</a>
+  </div>
+  <div class="footer-b-social">
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+    <a href="#"><i class="ph-thin ph-facebook-logo"></i></a>
+  </div>
+</div>
+<div class="footer-b-bottom">© 2025 Brauereigasthof Erl-Bräu & Geiselhöringer Hof · Geiselhöring · Alle Rechte vorbehalten</div>
+
+</body>
+</html>

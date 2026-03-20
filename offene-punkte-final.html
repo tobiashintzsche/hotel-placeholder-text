@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finale Entscheidungen — Hotel CMS Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --green:#026b30;--green-dark:#014d22;--cream:#f5f0e8;--cream-dark:#e8e0d0;--gold:#c9a84c;--gold-light:#e8c97a;--white:#fff;--text-dark:#1a1208;--blue:#1a6fb5;--purple:#7c3aed;--orange:#c2650a;--red:#dc2626;--teal:#0d9488; }
+body { font-family:'Lato',sans-serif; background:var(--white); color:var(--text-dark); font-size:14px; }
+.header { background:var(--green-dark); border-bottom:3px solid var(--gold); padding:2.5rem 4rem; }
+.header h1 { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--white); }
+.header h1 span { color:var(--gold); }
+.header p { font-family:'EB Garamond',serif; font-style:italic; font-size:1rem; color:rgba(255,255,255,0.6); margin-top:0.3rem; }
+.section { padding:2rem 4rem; border-bottom:1px solid var(--cream-dark); }
+.section-tag { font-size:0.58rem; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; color:var(--green); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.8rem; }
+.section-tag::after { content:''; flex:1; height:1px; background:var(--green); opacity:0.15; }
+.b { padding:0.15rem 0.5rem; font-size:0.5rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--white); display:inline-block; }
+.b-yes { background:var(--green); } .b-no { background:var(--red); } .b-info { background:var(--blue); }
+table { width:100%; border-collapse:collapse; font-size:0.72rem; margin-bottom:1rem; }
+th { text-align:left; font-size:0.52rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--green-dark); padding:0.45rem 0.6rem; border-bottom:2px solid var(--cream-dark); background:var(--cream); }
+td { padding:0.45rem 0.6rem; border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top; }
+.mono { font-family:monospace; font-size:0.65rem; color:var(--green); background:rgba(2,107,48,0.06); padding:0.1rem 0.3rem; }
+.fname { font-family:monospace; font-weight:700; font-size:0.68rem; }
+.note { font-size:0.7rem; color:#666; padding:0.6rem 0.8rem; border-left:3px solid var(--green); background:rgba(2,107,48,0.04); margin-bottom:0.8rem; line-height:1.5; }
+.note.warn { border-left-color:var(--orange); background:rgba(194,101,10,0.04); }
+.note.idea { border-left-color:var(--blue); background:rgba(26,111,181,0.04); }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.code { background:var(--text-dark); color:#e0ddd5; padding:1rem 1.2rem; font-family:monospace; font-size:0.68rem; line-height:1.7; overflow-x:auto; margin:0.8rem 0; }
+.code .c { color:#666; } .code .k { color:var(--gold-light); } .code .s { color:#8bc34a; }
+.wire { border:2px solid var(--cream-dark); padding:1.5rem; text-align:center; font-size:0.75rem; color:#666; margin:1rem 0; background:var(--cream); }
+.wire .icon { font-size:2rem; margin-bottom:0.5rem; }
+.wire .btn { display:inline-block; background:var(--green); color:var(--white); padding:0.4rem 1.2rem; font-size:0.7rem; font-weight:700; margin-top:0.8rem; letter-spacing:0.05em; }
+.wire .check { font-size:0.6rem; color:#999; margin-top:0.4rem; }
+@media(max-width:1000px) { .two-col{grid-template-columns:1fr;} .section{padding:1.5rem;} }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Finale <span>Entscheidungen</span></h1>
+  <p>Letzte offene Punkte vor dem Scaffolding — Lexical Blocks, Videos, Media, Cookie Consent</p>
+</div>
+
+<!-- 1. LEXICAL -->
+<div class="section">
+  <div class="section-tag">1 · Lexical Rich Text — Custom Blocks</div>
+  <div class="note idea"><strong>Entscheidung:</strong> <span class="mono">fullEditor()</span> bekommt 4 Custom Blocks via <span class="mono">BlocksFeature</span>. Diese sind INNERHALB von Rich Text nutzbar (Blog-Posts, Willkommen-Text, Beschreibungen) — nicht zu verwechseln mit den Layout-Blocks der Page.</div>
+
+  <div class="two-col">
+    <div>
+      <table>
+        <tr><th>Lexical Block</th><th>Slug</th><th>Felder</th></tr>
+        <tr><td><strong>Gallery</strong></td><td><span class="mono">lexical-gallery</span></td><td>images (array, 2-6), layout (grid|slider), caption (opt, i18n)</td></tr>
+        <tr><td><strong>Video Embed</strong></td><td><span class="mono">lexical-video</span></td><td>url (req, YouTube/Vimeo), caption (opt, i18n)</td></tr>
+        <tr><td><strong>CTA Banner</strong></td><td><span class="mono">lexical-cta</span></td><td>title (req, i18n), cta (SHARED), variant (subtle|prominent)</td></tr>
+        <tr><td><strong>Callout</strong></td><td><span class="mono">lexical-callout</span></td><td>text (req, i18n), attribution (opt), type (quote|info|tip)</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Editor-Profil</th><th>Features</th><th>Verwendet in</th></tr>
+        <tr><td><strong>minimalEditor()</strong></td><td>Bold, Italic, Linebreak</td><td>Hero-Titel</td></tr>
+        <tr><td><strong>fullEditor()</strong></td><td>H2-H4, Bold, Italic, Links, Lists, Checklist, Upload, Relationship, + 4 Custom Blocks</td><td>posts.body, welcome.body, rooms.description, feature.description, seoBlock.text</td></tr>
+      </table>
+      <div class="note" style="margin-top:0.8rem;">
+        <strong>Admin-Preview:</strong> Jeder Lexical Block kann via <span class="mono">admin.components.Block</span> eine eigene Preview-Komponente haben. z.B. Gallery rendert Thumbnail-Grid direkt im Editor.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. VIDEO -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-tag">2 · Video-Strategie — Nur Embeds</div>
+  <table>
+    <tr><th>Szenario</th><th>Lösung</th><th>Warum</th></tr>
+    <tr><td>Videos auf der Website</td><td><span class="b b-yes">EMBED</span> YouTube / Vimeo</td><td>Adaptives Streaming, CDN, gratis</td></tr>
+    <tr><td>Imagefilm, Brauprozess</td><td><span class="b b-yes">EMBED</span> Auf YouTube hochladen, einbetten</td><td>Kein Bandbreite-Problem</td></tr>
+    <tr><td>Selbst-gehostete Videos</td><td><span class="b b-no">NEIN</span> Nicht in Vercel Blob</td><td>Vercel empfiehlt explizit dagegen, 4.5MB Server-Limit</td></tr>
+  </table>
+  <div class="note warn" style="margin-top:0.8rem;">
+    <strong>2 Stellen für Videos:</strong><br>
+    1. <strong>Layout-Block</strong> <span class="mono">videoEmbed</span> — eigenständige Video-Sektion mit Titel, Beschreibung, Thumbnail, CTA<br>
+    2. <strong>Lexical Block</strong> <span class="mono">lexical-video</span> — Video inline im Fließtext (Blog, Beschreibung)
+  </div>
+</div>
+
+<!-- 3. MEDIA -->
+<div class="section">
+  <div class="section-tag">3 · Media Collection</div>
+  <div class="two-col">
+    <div>
+      <table>
+        <tr><th>Eigenschaft</th><th>Wert</th></tr>
+        <tr><td>mimeTypes</td><td><span class="mono">image/*</span>, <span class="mono">application/pdf</span></td></tr>
+        <tr><td>Keine Videos</td><td>Nur Embeds (siehe oben)</td></tr>
+        <tr><td>focalPoint</td><td><span class="b b-yes">JA</span> — Payload v3 Feature</td></tr>
+        <tr><td>alt (text)</td><td><span class="b b-yes">REQ</span> + <span class="b b-info">i18n</span></td></tr>
+        <tr><td>caption (text)</td><td>Optional + i18n</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Image Size</th><th>Breite</th><th>Höhe</th><th>Verwendung</th></tr>
+        <tr><td><span class="mono">hero</span></td><td>1920</td><td>1080</td><td>Hero-Bilder, Fullscreen</td></tr>
+        <tr><td><span class="mono">card</span></td><td>800</td><td>600</td><td>Karten, Teaser</td></tr>
+        <tr><td><span class="mono">thumb</span></td><td>400</td><td>300</td><td>Thumbnails, Admin</td></tr>
+        <tr><td><span class="mono">og</span></td><td>1200</td><td>630</td><td>Open Graph / Social</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 4. COOKIE CONSENT -->
+<div class="section" style="background:var(--cream);">
+  <div class="section-tag">4 · Cookie Consent — DSGVO</div>
+
+  <div class="two-col">
+    <div>
+      <table>
+        <tr><th>Kategorie</th><th>Cookies</th><th>Consent nötig?</th></tr>
+        <tr><td><strong>Essentiell</strong></td><td>Payload Auth, CSRF</td><td><span class="b b-no">NEIN</span> technisch notwendig</td></tr>
+        <tr><td><strong>Analyse</strong></td><td>Vercel Analytics</td><td><span class="b b-no">NEIN</span> first-party, anonymisiert</td></tr>
+        <tr><td><strong>Marketing</strong></td><td>Keine geplant</td><td>—</td></tr>
+        <tr><td><strong>Externe Medien</strong></td><td>YouTube / Vimeo Embeds</td><td><span class="b b-yes">JA</span> → 2-Klick</td></tr>
+      </table>
+
+      <div class="note" style="margin-top:0.8rem;">
+        <strong>Kein globaler Cookie-Banner nötig.</strong> Vercel Analytics ist first-party und DSGVO-konform ohne Consent. Einziger Consent-Punkt: YouTube Embeds → gelöst via 2-Klick-Pattern.
+      </div>
+
+      <div class="note idea" style="margin-top:0.5rem;">
+        <strong>Falls später Google Analytics etc. dazukommt:</strong> <span class="mono">orestbida/cookieconsent</span> (~10KB, React-kompatibel) als Upgrade-Pfad. Kein Lock-in.
+      </div>
+    </div>
+    <div>
+      <p style="font-size:0.7rem;font-weight:700;color:var(--green-dark);margin-bottom:0.5rem;">2-Klick Video Embed — Wireframe</p>
+      <div class="wire">
+        <div class="icon">▶</div>
+        <div>Durch Laden des Videos wird eine<br>Verbindung zu YouTube aufgebaut.</div>
+        <div style="margin-top:0.5rem;font-size:0.6rem;"><a href="#" style="color:var(--blue);text-decoration:underline;">Datenschutzerklärung</a></div>
+        <div class="btn">Video laden</div>
+        <div class="check">☐ Videos immer laden</div>
+      </div>
+      <p style="font-size:0.65rem;color:#999;margin-top:0.5rem;">Consent wird in localStorage gespeichert. Bei "immer laden" → alle YouTube-Embeds werden sofort geladen.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;">
+    <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin-bottom:0.8rem;">Rechtliche Pflichtseiten</h3>
+    <table>
+      <tr><th>Seite</th><th>Gesetz</th><th>Umsetzung in Payload</th></tr>
+      <tr><td><strong>Impressum</strong></td><td>§5 TMG</td><td>Page in Pages Collection, brand: shared, slug: "impressum"</td></tr>
+      <tr><td><strong>Datenschutzerklärung</strong></td><td>DSGVO Art. 13/14</td><td>Page in Pages Collection, brand: shared, slug: "datenschutz". Abschnitte: Hosting (Vercel), Analytics, Cookies, Kontaktformular, E-Mail (Resend)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="section" style="background:var(--green-dark);color:var(--cream);">
+  <div class="section-tag" style="color:var(--gold);">Gesamtstatus — Bereit zum Scaffolding</div>
+
+  <div class="two-col" style="gap:2rem;">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--white);margin-bottom:0.8rem;">Planungs-Dokumente</h3>
+      <table style="background:transparent;color:var(--cream-dark);">
+        <tr style="border-color:rgba(255,255,255,0.1);"><td>architektur.md</td><td>Tech Stack, SOLID, Ordnerstruktur, Plugins, Tooling</td></tr>
+        <tr style="border-color:rgba(255,255,255,0.1);"><td>content-modellierung-v2.md</td><td>Generische Feld-Analyse, Multi-Brand, linkGroups</td></tr>
+        <tr style="border-color:rgba(255,255,255,0.1);"><td>offene-punkte-final.md</td><td>Lexical Blocks, Videos, Media, Cookie Consent</td></tr>
+        <tr style="border-color:rgba(255,255,255,0.1);"><td>payload-blocks.html</td><td>Originale Block-Spezifikation (35 Komponenten)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--white);margin-bottom:0.8rem;">Nächste Schritte</h3>
+      <ol style="font-size:0.75rem;line-height:2.2;color:var(--cream-dark);padding-left:1.2rem;">
+        <li><span style="color:var(--gold);">/plugin install</span> Payload Claude Skill</li>
+        <li><span style="color:var(--gold);">npx create-payload-app</span> Vercel-Website Template</li>
+        <li><span style="color:var(--gold);">vercel link</span> → Neon + Blob + Resend</li>
+        <li>CLAUDE.md erstellen</li>
+        <li>Design-System → Tailwind</li>
+        <li>Shared Fields + erste 3 Blocks</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Finale Entscheidungen — Hotel CMS Template · Stand: März 2026
+</div>
+
+</body>
+</html>

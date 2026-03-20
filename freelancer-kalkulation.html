@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer-Kalkulation & Vertrag — Erl-Bräu Projekt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+  --red: #c44; --blue: #2563eb;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.doc-header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 3rem 4rem; }
+.doc-header .tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+.doc-header .tag::after { content: ''; flex: 1; height: 1px; background: var(--gold); opacity: 0.3; }
+.doc-header h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--white); margin-bottom: 0.5rem; }
+.doc-header p { font-family: 'EB Garamond', serif; font-size: 1.05rem; color: rgba(255,255,255,0.6); max-width: 650px; line-height: 1.7; }
+.doc-header .meta { display: flex; gap: 2rem; margin-top: 1.2rem; font-size: 0.7rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+.doc-content { max-width: 900px; margin: 0 auto; padding: 3rem 4rem; }
+
+.section-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem; margin-top: 3rem; display: flex; align-items: center; gap: 0.8rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; max-width: 80px; }
+
+h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green-dark); margin-bottom: 1rem; font-weight: 700; line-height: 1.2; }
+h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-dark); margin-bottom: 0.6rem; font-weight: 700; margin-top: 1.5rem; }
+p, li { font-family: 'EB Garamond', serif; font-size: 1.02rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 0.8rem; }
+ul { list-style: none; margin-bottom: 1rem; }
+ul li { padding-left: 1.5rem; position: relative; }
+ul li::before { content: ''; position: absolute; left: 0; top: 0.6rem; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: 'Lato', sans-serif; }
+th { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); text-align: left; padding: 0.8rem 1rem; border-bottom: 2px solid var(--green); background: var(--cream); }
+td { font-size: 0.82rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--cream-dark); color: #3a2e1e; }
+tr:hover td { background: var(--cream); }
+.right { text-align: right; }
+.bold { font-weight: 700; }
+.green { color: var(--green); font-weight: 700; }
+.gold { color: var(--gold); font-weight: 700; }
+.red { color: var(--red); }
+.muted { color: #999; font-size: 0.78rem; }
+.total-row td { border-top: 2px solid var(--green); font-weight: 700; background: rgba(2,107,48,0.04); }
+.subtotal-row td { border-top: 1px solid var(--gold); font-weight: 700; }
+
+.highlight-box { background: var(--cream); border-left: 3px solid var(--gold); padding: 1.5rem 2rem; margin: 1.5rem 0; }
+.highlight-box h3 { margin-top: 0; }
+
+.dark-box { background: var(--green-dark); color: var(--cream); padding: 2rem 2.5rem; margin: 2rem 0; border-left: 3px solid var(--gold); }
+.dark-box h3 { color: var(--gold); margin-top: 0; }
+.dark-box p, .dark-box li { color: rgba(255,255,255,0.75); }
+.dark-box ul li::before { background: var(--gold); }
+.dark-box .big-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); font-weight: 900; line-height: 1; }
+.dark-box .big-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+.quote-band { background: var(--green); color: var(--cream); text-align: center; padding: 2rem 3rem; margin: 2rem 0; }
+.quote-band blockquote { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--cream); line-height: 1.5; margin-bottom: 0.5rem; }
+.quote-band cite { font-family: 'Lato', sans-serif; font-size: 0.65rem; font-style: normal; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); }
+
+.contract-section { background: var(--cream); padding: 2rem 2.5rem; margin: 1.5rem 0; border: 1px solid var(--cream-dark); }
+.contract-section h3 { margin-top: 0; font-size: 1rem; }
+.contract-section p { font-size: 0.92rem; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.5rem 0; }
+.col-box { padding: 1.5rem; border: 1px solid var(--cream-dark); background: var(--cream); }
+.col-box h3 { margin-top: 0; }
+
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 1.5rem 0; }
+.phase { padding: 2rem 1.5rem; border-right: 1px solid var(--cream-dark); background: var(--cream); text-align: center; }
+.phase:last-child { border-right: none; }
+.phase-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 900; line-height: 1; }
+.phase-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin: 0.3rem 0 0.8rem; }
+
+@media (max-width: 900px) {
+  .doc-header, .doc-content { padding: 2rem 1.5rem; }
+  .two-col, .phases { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="tag">Interne Projektdokumentation · Vertraulich</div>
+  <h1>Freelancer-Kalkulation, Vertrag & Fahrplan</h1>
+  <p>Preiskalkulation, Vertragsstruktur, Account-Setup und Schritt-fuer-Schritt-Plan fuer das Erl-Braeu Kundenprojekt.</p>
+  <div class="meta">
+    <span>Stand: 20. Maerz 2026</span>
+    <span>Projekt: Brauereigasthof Erl-Braeu & Geiselhoeringer Hof</span>
+    <span>Status: Vorbereitung</span>
+  </div>
+</div>
+
+<div class="doc-content">
+
+  <!-- ══════ PREISKALKULATION ══════ -->
+  <div class="section-label">Preiskalkulation</div>
+  <h2>Was kostet das Projekt — fuer beide Seiten?</h2>
+
+  <h3>Angebot an den Kunden</h3>
+  <table>
+    <thead><tr><th>Posten</th><th>Beschreibung</th><th class="right">Preis</th></tr></thead>
+    <tbody>
+      <tr><td>Design & Prototyp</td><td>17 Seiten, 2 Marken (Gasthof + Hof), responsive, Figma</td><td class="right">600 EUR</td></tr>
+      <tr><td>CMS-Entwicklung</td><td>Payload v3, alle Seiten editierbar, Bilderverwaltung</td><td class="right">800 EUR</td></tr>
+      <tr><td>Formulare & Email</td><td>Kontakt, Reservierung, Shop-Anfrage, Bestaetigungs-Emails</td><td class="right">200 EUR</td></tr>
+      <tr><td>Setup & Go-Live</td><td>Hosting (Vercel), Domain-Anbindung, DNS, CMS-Einweisung</td><td class="right">200 EUR</td></tr>
+      <tr class="total-row"><td colspan="2"><strong>Gesamtpreis netto</strong></td><td class="right"><strong>1.800 EUR</strong></td></tr>
+      <tr><td colspan="2" class="muted">+ 19% MwSt</td><td class="right muted">342 EUR</td></tr>
+      <tr class="subtotal-row"><td colspan="2"><strong>Brutto-Rechnung</strong></td><td class="right"><strong>2.142 EUR</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Optionale Extras (separate Beauftragung)</h3>
+  <table>
+    <thead><tr><th>Posten</th><th>Beschreibung</th><th class="right">Preis</th></tr></thead>
+    <tbody>
+      <tr><td>Onlineshop Phase 2</td><td>n8n-Workflow, Google Sheets, Team-Benachrichtigung</td><td class="right">300 EUR</td></tr>
+      <tr><td>Stripe Gutscheine</td><td>Payment Links fuer Restaurantgutscheine (25/50/100 EUR)</td><td class="right">200 EUR</td></tr>
+      <tr><td>Wartungsvertrag</td><td>Updates, Fixes, Support (bis 2h/Monat), monatlich kuendbar</td><td class="right">40 EUR/Monat</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════ KUNDENKOSTEN ══════ -->
+  <div class="section-label">Kundenperspektive</div>
+  <h2>Was kostet es den Gasthof tatsaechlich?</h2>
+  <p>Der Gasthof kann die Webseite als <strong>Betriebsausgabe</strong> vollstaendig absetzen. Die MwSt wird ueber den Vorsteuerabzug erstattet.</p>
+
+  <table>
+    <thead><tr><th>Steuersatz Gasthof</th><th class="right">Steuerersparnis</th><th class="right">Effektive Kosten</th></tr></thead>
+    <tbody>
+      <tr><td>30% (niedriger Gewinn)</td><td class="right green">540 EUR</td><td class="right bold">1.260 EUR</td></tr>
+      <tr><td>35% (mittlerer Gewinn)</td><td class="right green">630 EUR</td><td class="right bold">1.170 EUR</td></tr>
+      <tr><td>42% (hoeherer Gewinn)</td><td class="right green">756 EUR</td><td class="right bold">1.044 EUR</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box">
+    <h3>Verkaufsargument</h3>
+    <p>„Die 1.800 Euro koennen Sie komplett als Betriebsausgabe absetzen. Die MwSt bekommen Sie zurueck. Effektiv kostet Sie die Webseite nach Steuern ca. 1.100 — 1.300 Euro — und die haelt Ihnen die naechsten 3-5 Jahre. Eine Agentur wuerde Ihnen dafuer 5.000+ berechnen."</p>
+  </div>
+
+  <!-- ══════ EIGENE KALKULATION ══════ -->
+  <div class="section-label">Eigene Kalkulation</div>
+  <h2>Was bleibt bei mir haengen?</h2>
+
+  <h3>Monatliche Business-Kosten (absetzbar)</h3>
+  <table>
+    <thead><tr><th>Tool / Service</th><th class="right">Pro Monat</th><th class="right">Pro Jahr</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Pro / Max</td><td class="right">18 EUR</td><td class="right">216 EUR</td></tr>
+      <tr><td>Cursor Pro</td><td class="right">18 EUR</td><td class="right">216 EUR</td></tr>
+      <tr><td>Wispr Flow</td><td class="right">10 EUR</td><td class="right">120 EUR</td></tr>
+      <tr><td>Vercel Pro</td><td class="right">18 EUR</td><td class="right">216 EUR</td></tr>
+      <tr><td>Figma (Free/Starter)</td><td class="right">0-12 EUR</td><td class="right">0-144 EUR</td></tr>
+      <tr><td>Domain tobihintzsche.de</td><td class="right">0,50 EUR</td><td class="right">5 EUR</td></tr>
+      <tr><td>Internet (anteilig 30%)</td><td class="right">12 EUR</td><td class="right">144 EUR</td></tr>
+      <tr><td>Laptop (Abschreibung, anteilig)</td><td class="right">50 EUR</td><td class="right">600 EUR</td></tr>
+      <tr class="total-row"><td><strong>Gesamt</strong></td><td class="right"><strong>~140 EUR</strong></td><td class="right"><strong>~1.660 EUR</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Projekt-Ergebnis (bei ~6 Wochen Laufzeit)</h3>
+  <table>
+    <thead><tr><th>Position</th><th class="right">Betrag</th></tr></thead>
+    <tbody>
+      <tr><td>Einnahme netto</td><td class="right bold">2.000 EUR</td></tr>
+      <tr><td class="red">Tool-Kosten anteilig (1,5 Monate)</td><td class="right red">-210 EUR</td></tr>
+      <tr class="subtotal-row"><td><strong>Gewinn vor Steuern</strong></td><td class="right"><strong>1.790 EUR</strong></td></tr>
+      <tr><td class="red">Einkommensteuer + Soli (~27%)</td><td class="right red">-483 EUR</td></tr>
+      <tr><td class="red">Krankenversicherung (~15%)</td><td class="right red">-269 EUR</td></tr>
+      <tr class="total-row"><td><strong>Netto in der Tasche</strong></td><td class="right green"><strong>~1.040 EUR</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="dark-box">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;text-align:center;">
+      <div><div class="big-num">~35h</div><div class="big-label">Geschaetzter Aufwand</div></div>
+      <div><div class="big-num">~30€</div><div class="big-label">Netto-Stundenlohn</div></div>
+      <div><div class="big-num">480€</div><div class="big-label">Wartung / Jahr</div></div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>Warum sich das trotzdem lohnt</h3>
+    <ul>
+      <li><strong>Portfolio-Stueck Nr. 2</strong> — zeigst du dem naechsten Kunden</li>
+      <li><strong>Wiederverwendbarer Stack</strong> — naechstes Projekt geht in der halben Zeit (50+ EUR/h)</li>
+      <li><strong>Wartungsvertrag</strong> — 480 EUR/Jahr bei ~6h Aufwand = passives Einkommen</li>
+      <li><strong>Weiterempfehlung</strong> — ein zufriedener Gasthof-Betreiber kennt andere</li>
+      <li><strong>Beim 3. Kunden</strong> nimmst du 3.500 EUR und hast Referenz + Erfahrung</li>
+    </ul>
+  </div>
+
+  <!-- ══════ VERCEL & INFRASTRUKTUR ══════ -->
+  <div class="section-label">Infrastruktur</div>
+  <h2>Vercel Account-Struktur & Daten-Ownership</h2>
+
+  <div class="two-col">
+    <div class="col-box">
+      <h3><i class="ph-thin ph-user-circle" style="color:var(--green);margin-right:0.4rem;"></i> Dein Vercel Team</h3>
+      <p>Ein Vercel Pro Account unter deinem Namen. Alle Kundenprojekte laufen hier als separate Projekte.</p>
+      <ul>
+        <li>Ein Dashboard, alle Kunden</li>
+        <li>Eine Rechnung fuer Vercel</li>
+        <li>Volle Kontrolle ueber Deployments</li>
+        <li>Du legst Hosting-Kosten auf Kunden um</li>
+      </ul>
+    </div>
+    <div class="col-box">
+      <h3><i class="ph-thin ph-buildings" style="color:var(--green);margin-right:0.4rem;"></i> Kunden-Perspektive</h3>
+      <p>Kunde braucht keinen eigenen Vercel-Account. Er nutzt nur das Payload CMS.</p>
+      <ul>
+        <li>Payload CMS Login — Texte/Bilder aendern</li>
+        <li>Domain bleibt Eigentum des Kunden</li>
+        <li>Bei Trennung: Projekt transferierbar</li>
+        <li>Kein Vendor-Lock-in</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Wo liegen die Daten?</h3>
+  <table>
+    <thead><tr><th>Service</th><th>Laeuft unter</th><th>Daten-Eigentum</th><th>Bei Trennung</th></tr></thead>
+    <tbody>
+      <tr><td>Vercel (Hosting)</td><td>Dein Team-Account</td><td>Kunde (vertraglich)</td><td>Projekt transferieren</td></tr>
+      <tr><td>Neon (Datenbank)</td><td>Vercel Marketplace</td><td>Kunde (vertraglich)</td><td>DB-Export, Migration</td></tr>
+      <tr><td>Resend (Email)</td><td>Dein Account</td><td>Keine persistenten Daten</td><td>Neuen Account einrichten</td></tr>
+      <tr><td>GitHub (Code)</td><td>Dein Account</td><td>Kunde nach Bezahlung</td><td>Repo transferieren</td></tr>
+      <tr><td>Domain</td><td>Kunden-Account</td><td>Kunde</td><td>Nichts zu tun</td></tr>
+      <tr><td>Bilder/Media</td><td>Vercel Blob</td><td>Kunde (vertraglich)</td><td>Export moeglich</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════ VERTRAG ══════ -->
+  <div class="section-label">Werkvertrag</div>
+  <h2>Vertragsstruktur</h2>
+
+  <div class="contract-section">
+    <h3>§1 Vertragsgegenstand</h3>
+    <p>Erstellung einer responsiven Webseite fuer den Brauereigasthof Erl-Braeu und den Geiselhoeringer Hof. Umfang: 17 Seiten (9 Gasthof, 7 Hof, 1 Startseite), Content-Management-System (Payload CMS), Kontakt- und Reservierungsformulare, E-Mail-Benachrichtigungen, Hosting-Einrichtung auf Vercel.</p>
+  </div>
+
+  <div class="contract-section">
+    <h3>§2 Verguetung & Zahlung</h3>
+    <p>Gesamtpreis: 1.800 EUR netto zzgl. 19% MwSt (= 2.142 EUR brutto).</p>
+    <ul>
+      <li><strong>50% Anzahlung</strong> (900 EUR netto) bei Auftragserteilung</li>
+      <li><strong>50% Restzahlung</strong> (900 EUR netto) nach Abnahme und Go-Live</li>
+      <li>Zahlungsziel: 14 Tage nach Rechnungsstellung</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§3 Zeitplan</h3>
+    <p>Voraussichtliche Fertigstellung: 6 Wochen nach Auftragserteilung. Voraussetzung: Zeitnahe Zulieferung von Inhalten (Texte, Bilder, Logo) durch den Auftraggeber.</p>
+  </div>
+
+  <div class="contract-section">
+    <h3>§4 Mitwirkungspflichten des Auftraggebers</h3>
+    <ul>
+      <li>Bereitstellung von Texten, Bildern und Logo in druckfaehiger Qualitaet</li>
+      <li>Rueckmeldung auf Entwuerfe innerhalb von 5 Werktagen</li>
+      <li>Zugangsdaten fuer Domain-Registrar und Social-Media-Profile (falls noetig)</li>
+      <li>Benennung eines festen Ansprechpartners</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§5 Abnahme</h3>
+    <ul>
+      <li>Nach Fertigstellung erhaelt der Auftraggeber eine Preview-URL zur Pruefung</li>
+      <li>2 Korrekturschleifen sind im Preis enthalten</li>
+      <li>Abnahme gilt als erteilt, wenn der Auftraggeber nicht innerhalb von 10 Werktagen schriftlich widerspricht</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§6 Kuendigung durch den Auftraggeber</h3>
+    <ul>
+      <li><strong>Vor Entwicklungsbeginn:</strong> Anzahlung wird erstattet abzueglich 200 EUR Aufwandspauschale fuer Planung und Prototyping</li>
+      <li><strong>Waehrend der Entwicklung:</strong> Bereits geleistete Arbeit wird anteilig nach Fertigstellungsgrad berechnet</li>
+      <li>Der Auftraggeber erhaelt alle bis dahin erstellten Dateien und Zugaenge</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§7 Kuendigung durch den Auftragnehmer</h3>
+    <ul>
+      <li>Der Auftragnehmer liefert den bis dahin erstellten Code, Designs und alle Zugaenge</li>
+      <li>Bereits gezahlte Betraege werden anteilig fuer nicht erbrachte Leistungen erstattet</li>
+      <li>Kuendigung nur aus wichtigem Grund oder mit 4 Wochen Vorankuendigung</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§8 Nutzungsrechte</h3>
+    <ul>
+      <li>Nach vollstaendiger Bezahlung gehen alle Nutzungsrechte an Code, Design und Inhalten an den Auftraggeber ueber</li>
+      <li>Der Auftragnehmer darf das Projekt als Referenz und Portfolio-Stueck verwenden (mit Name, Screenshots, Beschreibung)</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§9 Gewaehrleistung</h3>
+    <ul>
+      <li>3 Monate nach Go-Live: Kostenlose Behebung von Maengeln, die von der vereinbarten Leistungsbeschreibung abweichen</li>
+      <li>Keine Gewaehrleistung fuer: Aenderungswuensche, neue Features, Probleme durch Drittanbieter-Ausfaelle (Vercel, Neon), vom Auftraggeber verursachte Probleme</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§10 Haftung</h3>
+    <ul>
+      <li>Haftung beschraenkt auf die Hoehe des Auftragsvolumens</li>
+      <li>Keine Haftung fuer Ausfaelle von Drittanbieter-Services</li>
+      <li>Keine Haftung fuer entgangenen Gewinn oder mittelbare Schaeden</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§11 Laufende Kosten</h3>
+    <ul>
+      <li><strong>Hosting (Vercel Pro, anteilig):</strong> ca. 20 EUR/Monat — wird monatlich in Rechnung gestellt</li>
+      <li><strong>Domain:</strong> Bestandsdomain des Auftraggebers (keine zusaetzlichen Kosten)</li>
+      <li><strong>Datenbank (Neon):</strong> Im Free-Tier enthalten, bei Bedarf Upgrade (ab 19 EUR/Monat)</li>
+    </ul>
+  </div>
+
+  <div class="contract-section">
+    <h3>§12 Wartungsvertrag (optional, separat)</h3>
+    <ul>
+      <li>Monatliche Pauschale: 40 EUR netto</li>
+      <li>Inklusive: Kleinere Aenderungen und Fixes (bis 2h/Monat), Security-Updates, technischer Ansprechpartner</li>
+      <li>Reaktionszeit: 24h an Werktagen</li>
+      <li>Kuendbar mit 4 Wochen zum Monatsende</li>
+      <li>Aufwand ueber 2h/Monat: Nach Absprache zum Stundensatz von 80 EUR/h netto</li>
+    </ul>
+  </div>
+
+  <!-- ══════ PROBLEMFAELLE ══════ -->
+  <div class="section-label">Was wenn...</div>
+  <h2>Problemszenarien und Loesungen</h2>
+
+  <table>
+    <thead><tr><th>Szenario</th><th>Loesung</th><th>Wer zahlt?</th></tr></thead>
+    <tbody>
+      <tr><td>Bug / Fehler nach Go-Live</td><td>3 Monate Gewaehrleistung, dann Wartungsvertrag</td><td>Du (Gewaehrleistung) oder Wartung</td></tr>
+      <tr><td>Vercel / Neon Ausfall</td><td>Managed Services mit 99.99% SLA — nicht dein Problem</td><td>Niemand (Drittanbieter)</td></tr>
+      <tr><td>Kunde will neue Features</td><td>Neuer Auftrag, neues Angebot</td><td>Kunde</td></tr>
+      <tr><td>Kunde will kleine Textaenderung</td><td>Macht er selbst im Payload CMS</td><td>Niemand</td></tr>
+      <tr><td>Du bist im Urlaub</td><td>Seite laeuft ohne dich (Managed Stack)</td><td>Niemand</td></tr>
+      <tr><td>Zusammenarbeit endet</td><td>Alle Daten/Code gehoeren dem Kunden, Transfer moeglich</td><td>Ggf. Aufwand fuer Transfer</td></tr>
+      <tr><td>Kunde zahlt nicht</td><td>Anzahlung deckt Mindest-Aufwand, Arbeit pausieren bis Zahlung</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════ FAHRPLAN ══════ -->
+  <div class="section-label">Fahrplan</div>
+  <h2>Naechste Schritte</h2>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-num">1</div>
+      <div class="phase-label">Diese Woche</div>
+      <h3>Business-Setup</h3>
+      <p style="font-size:0.88rem;">Domain tobihintzsche.de kaufen (Cloudflare), Email-Routing einrichten, Vertrag finalisieren</p>
+    </div>
+    <div class="phase">
+      <div class="phase-num">2</div>
+      <div class="phase-label">Kundengespraech</div>
+      <h3>Angebot & Demo</h3>
+      <p style="font-size:0.88rem;">Prototypen + Figma zeigen, Preis praesentieren, Vertrag unterschreiben, Anzahlung</p>
+    </div>
+    <div class="phase">
+      <div class="phase-num">3</div>
+      <div class="phase-label">Nach Unterschrift</div>
+      <h3>Projekt starten</h3>
+      <p style="font-size:0.88rem;">Neues Repo, Payload + Next.js, Vercel + Neon, HTML-Prototypen in CMS-Blocks umwandeln</p>
+    </div>
+  </div>
+
+  <h3>Detaillierter technischer Fahrplan</h3>
+  <table>
+    <thead><tr><th>Schritt</th><th>Was</th><th>Aufwand</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">1</td><td>Neues Projekt: <code>npx create-payload-app</code>, Vercel + Neon provisionieren, Git-Repo</td><td>2h</td></tr>
+      <tr><td class="bold">2</td><td>Design System uebertragen: Tailwind Config, Fonts, CSS Variables, Basis-Komponenten</td><td>4h</td></tr>
+      <tr><td class="bold">3</td><td>Payload Collections: pages, rooms, events, products, testimonials, media + Globals</td><td>6h</td></tr>
+      <tr><td class="bold">4</td><td>Payload Blocks: heroSplit, heroCinematic, welcome, pillars, menu, zimmer, contact, gallery</td><td>8h</td></tr>
+      <tr><td class="bold">5</td><td>Seiten bauen: Content aus HTML-Prototypen uebernehmen, Bilder hochladen</td><td>6h</td></tr>
+      <tr><td class="bold">6</td><td>Formulare + Email: Server Actions, Resend-Integration, n8n-Webhook</td><td>4h</td></tr>
+      <tr><td class="bold">7</td><td>Preview & Feedback: Deploy, Kunde testet, 2 Korrekturschleifen</td><td>3h</td></tr>
+      <tr><td class="bold">8</td><td>Go-Live: Domain verbinden, DNS umstellen, finale Checks</td><td>2h</td></tr>
+      <tr class="total-row"><td colspan="2"><strong>Geschaetzter Gesamtaufwand</strong></td><td><strong>~35h</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-band">
+    <blockquote>„Der eigentliche Wert liegt nicht in den 1.040 Euro netto — sondern im wiederverwendbaren Stack, der Referenz und dem Wartungsvertrag. Beim dritten Kunden nimmst du 3.500 Euro."</blockquote>
+    <cite>Langfristige Strategie</cite>
+  </div>
+
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Freelancer-Kalkulation & Vertrag — Interne Projektdokumentation — Stand Maerz 2026 — Vertraulich
+</div>
+
+</body>
+</html>

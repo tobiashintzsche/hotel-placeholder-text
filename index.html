@@ -32,29 +32,82 @@
     overflow-x: hidden;
   }
 
-  /* ——— TOP NAV ——— */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: var(--green-dark);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 3rem; height: 60px;
-    border-bottom: 2px solid var(--gold);
-  }
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem; font-weight: 700; color: var(--cream);
-    letter-spacing: 0.05em;
-  }
-  .nav-logo span { color: var(--gold); }
-  .nav-links {
-    display: flex; gap: 2rem; list-style: none;
-  }
-  .nav-links a {
-    color: var(--cream); text-decoration: none;
-    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
-    opacity: 0.85; transition: opacity 0.2s, color 0.2s;
-  }
-  .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+  /* ——— NAV VARIANTE D ——— */
+.nav-d {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+}
+.nav-d-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.05em; text-decoration: none;
+}
+.nav-d-logo span { color: var(--gold); }
+.nav-d-center { display: flex; gap: 2rem; list-style: none; }
+.nav-d-center a {
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.nav-d-center a:hover { opacity: 1; color: var(--gold-light); }
+.nav-d-right { display: flex; align-items: center; gap: 1rem; }
+.nav-d-cta {
+  display: inline-block; padding: 0.45rem 1.2rem;
+  background: var(--gold); color: var(--text-dark);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none; transition: background 0.2s;
+}
+.nav-d-cta:hover { background: var(--gold-light); }
+.nav-d-burger {
+  width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; cursor: pointer; transition: border-color 0.2s;
+}
+.nav-d-burger:hover { border-color: var(--gold); }
+.nav-d-burger span { width: 18px; height: 1.5px; background: var(--cream); transition: background 0.2s; }
+.nav-d-burger:hover span { background: var(--gold); }
+
+/* Hamburger Overlay — Cream */
+.nav-d-overlay {
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+  display: none; grid-template-columns: 1fr 1fr;
+  background: var(--cream); padding: 3rem 4rem; gap: 3rem;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+}
+.nav-d-overlay.open { display: grid; }
+.nav-d-overlay-col h4 {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-d-overlay-col h4::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; max-width: 40px; }
+.nav-d-overlay-col a {
+  display: block; padding: 0.5rem 0; color: #3a2e1e;
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; text-decoration: none;
+  transition: color 0.15s; border-bottom: 1px solid rgba(2,107,48,0.06);
+}
+.nav-d-overlay-col a:hover { color: var(--green); }
+.nav-d-overlay-contact {
+  grid-column: span 2; display: flex; gap: 2rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(2,107,48,0.1);
+}
+.nav-d-overlay-contact a {
+  display: flex; align-items: center; gap: 0.4rem;
+  color: #5a4e3e; font-size: 0.75rem; text-decoration: none;
+}
+.nav-d-overlay-contact a:hover { color: var(--green); }
+.nav-d-overlay-contact i { font-size: 1rem; color: var(--green); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .nav-d { padding: 0 1.5rem; }
+  .nav-d-center { display: none; }
+  .nav-d-overlay { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 1.5rem; }
+  .nav-d-overlay-contact { grid-column: span 1; flex-direction: column; gap: 0.8rem; }
+}
+
+
 
   /* ——— SPLIT HERO ——— */
   .hero {
@@ -326,6 +379,45 @@
     opacity: 0.4;
   }
 
+  /* ——— TESTIMONIALS / TRUST ——— */
+  .testimonials {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  }
+  .testimonial {
+    padding: 2.5rem; border-right: 1px solid var(--cream-dark);
+    background: var(--cream);
+  }
+  .testimonial:last-child { border-right: none; }
+  .testimonial-stars {
+    color: var(--gold); font-size: 0.9rem;
+    margin-bottom: 1rem; letter-spacing: 0.15rem;
+  }
+  .testimonial-text {
+    font-family: 'EB Garamond', serif; font-size: 1rem;
+    font-style: italic; line-height: 1.7;
+    color: #3a2e1e; margin-bottom: 1.2rem;
+  }
+  .testimonial-author {
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--green-dark); letter-spacing: 0.05em;
+  }
+  .testimonial-source {
+    font-size: 0.62rem; color: #aaa; margin-top: 0.15rem;
+  }
+  .testimonials-heading {
+    background: var(--cream); text-align: center;
+    padding: 3rem 2rem 0;
+  }
+  .testimonials-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--green-dark);
+    font-weight: 700; margin-bottom: 0.4rem;
+  }
+  .testimonials-heading p {
+    font-family: 'EB Garamond', serif; font-style: italic;
+    font-size: 0.95rem; color: #5a4e3e;
+  }
+
   /* ——— ANIMATIONS ——— */
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(24px); }
@@ -366,16 +458,52 @@
 <body>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">Erl-Bräu &amp; <span>Geiselhöringer Hof</span></div>
-  <ul class="nav-links">
-    <li><a href="#">Brauereigasthof</a></li>
-    <li><a href="#">Geiselhöringer Hof</a></li>
-    <li><a href="#">Reservierung</a></li>
-    <li><a href="#">Onlineshop</a></li>
-    <li><a href="#">Kontakt</a></li>
+<!-- NAV — Variante D: Kompakt + Hamburger -->
+<nav class="nav-d">
+  <a href="index.html" class="nav-d-logo">Erl-Bräu & <span>Geiselhöringer Hof</span></a>
+  <ul class="nav-d-center">
+    <li><a href="gasthof-restaurant.html">Restaurant</a></li>
+    <li><a href="gasthof-hotel.html">Hotel</a></li>
+    <li><a href="hof-willkommen.html">Geiselhöringer Hof</a></li>
+    <li><a href="gasthof-kontakt.html">Kontakt</a></li>
   </ul>
+  <div class="nav-d-right">
+    <a href="gasthof-kontakt.html" class="nav-d-cta">Reservierung</a>
+    <div class="nav-d-burger" onclick="document.querySelector('.nav-d-overlay').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
 </nav>
+
+<!-- NAV OVERLAY -->
+<div class="nav-d-overlay">
+  <div class="nav-d-overlay-col">
+    <h4>Brauereigasthof Erl-Bräu</h4>
+    <a href="gasthof-willkommen.html">Willkommen & Über uns</a>
+    <a href="gasthof-restaurant.html">Restaurant & Speisekarte</a>
+    <a href="gasthof-hotel.html">Hotel & Zimmer</a>
+    <a href="gasthof-tagungen.html">Tagungen & Seminare</a>
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+    <a href="gasthof-360tour.html">360° Rundgang</a>
+  </div>
+  <div class="nav-d-overlay-col">
+    <h4>Geiselhöringer Hof</h4>
+    <a href="hof-willkommen.html">Willkommen</a>
+    <a href="hof-hochzeiten.html">Hochzeiten</a>
+    <a href="hof-geburtstag.html">Geburtstage</a>
+    <a href="hof-konzerte.html">Konzerte</a>
+    <a href="hof-galerie.html">Galerie</a>
+    <a href="hof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="nav-d-overlay-contact">
+    <a href="gasthof-kontakt.html"><i class="ph-thin ph-map-pin"></i> Stadtplatz 17, Geiselhöring</a>
+    <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="mailto:brauereigasthof-erl@t-online.de"><i class="ph-thin ph-envelope-simple"></i> E-Mail</a>
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i> Instagram</a>
+  </div>
+</div>
 
 <!-- SPLIT HERO -->
 <section class="hero">
@@ -424,15 +552,15 @@
     <h2 class="section-heading">Bayerische Schmankerl &amp; hausgebrautes Bier</h2>
     <p class="section-text">Seit mehr als 80 Jahren in Familienbesitz — Küchenchef Christopher Erl und sein Team kochen echte bayerische Wirtshaus-Schmankerl ohne künstliche Zusatzstoffe. Dazu das preisgekrönte Erlkönig-Bier direkt vom Fass.</p>
     <ul class="nav-menu-list">
-      <li><a href="#">Willkommen &amp; Über uns <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Restaurant &amp; Reservierung <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Hotel &amp; Zimmer <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Tagungen <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Veranstaltungen <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Onlineshop <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Geschichte <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">360° Rundgang <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Kontakt / Impressum <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-willkommen.html">Willkommen &amp; Über uns <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-restaurant.html">Restaurant &amp; Reservierung <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-hotel.html">Hotel &amp; Zimmer <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-tagungen.html">Tagungen <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-veranstaltungen.html">Veranstaltungen <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-onlineshop.html">Onlineshop <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-geschichte.html">Geschichte <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-360tour.html">360° Rundgang <span class="menu-arrow">→</span></a></li>
+      <li><a href="gasthof-kontakt.html">Kontakt / Impressum <span class="menu-arrow">→</span></a></li>
     </ul>
   </div>
 
@@ -442,13 +570,13 @@
     <h2 class="section-heading">Ihr historischer Festsaal für große Anlässe</h2>
     <p class="section-text">Der Geiselhöringer Hof bietet Raum für Hochzeiten, Geburtstagsfeste und Konzerte mit Gruppen ab 100 Personen. Historisches Ambiente trifft auf professionellen Service und hausgebrautes Bier.</p>
     <ul class="nav-menu-list">
-      <li><a href="#">Willkommen <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Hochzeiten <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Geburtstage <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Konzerte <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Geschichte <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Galerie <span class="menu-arrow">→</span></a></li>
-      <li><a href="#">Kontakt / Impressum <span class="menu-arrow">→</span></a></li>
+      <li><a href="hof-willkommen.html">Willkommen <span class="menu-arrow">→</span></a></li>
+      <li><a href="hof-hochzeiten.html">Hochzeiten <span class="menu-arrow">→</span></a></li>
+      <li><a href="hof-geburtstag.html">Geburtstage <span class="menu-arrow">→</span></a></li>
+      <li><a href="hof-konzerte.html">Konzerte <span class="menu-arrow">→</span></a></li>
+      <li><a href="hof-geschichte.html">Geschichte <span class="menu-arrow">→</span></a></li>
+      <li><a href="hof-galerie.html">Galerie <span class="menu-arrow">→</span></a></li>
+      <li><a href="hof-kontakt.html">Kontakt / Impressum <span class="menu-arrow">→</span></a></li>
     </ul>
   </div>
 </div>
@@ -470,6 +598,32 @@
   <div class="highlight-item">
     <span class="highlight-num">100+</span>
     <span class="highlight-label">Personen Festsaal</span>
+  </div>
+</div>
+
+<!-- TESTIMONIALS / TRUST -->
+<div class="testimonials-heading">
+  <h2>Das sagen unsere Gäste</h2>
+  <p>Echte Bewertungen von zufriedenen Besuchern</p>
+</div>
+<div class="testimonials">
+  <div class="testimonial">
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-text">„Seit Jahren unser Lieblingslokal. Die Schweinshaxn ist die beste weit und breit — und das Erlkönig Hell dazu ein Traum."</div>
+    <div class="testimonial-author">Maria & Hans K.</div>
+    <div class="testimonial-source">Google Reviews</div>
+  </div>
+  <div class="testimonial">
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-text">„Endlich mal ein Wirtshaus, das noch ehrlich kocht. Keine Tüten, keine Tricks — hier schmeckt man die Liebe zum Handwerk."</div>
+    <div class="testimonial-author">Stefan R.</div>
+    <div class="testimonial-source">TripAdvisor</div>
+  </div>
+  <div class="testimonial">
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-text">„Übernachtet für eine Firmentagung. Zimmer top, Frühstück hervorragend, und abends dann die bayerische Küche. Perfekt."</div>
+    <div class="testimonial-author">Claudia M.</div>
+    <div class="testimonial-source">Booking.com</div>
   </div>
 </div>
 
@@ -505,9 +659,9 @@
   <div class="footer-divider"></div>
   <div class="footer-links">
     <a href="#">Instagram</a><br>
-    <a href="#">Impressum</a><br>
+    <a href="gasthof-kontakt.html">Kontakt / Impressum</a><br>
     <a href="#">Datenschutz</a><br>
-    <a href="#">Reservierung anfragen</a>
+    <a href="gasthof-kontakt.html">Reservierung anfragen</a>
   </div>
   <div class="footer-copy">© 2025 Brauereigasthof Erl-Bräu &amp; Geiselhöringer Hof · Geiselhöring · Alle Rechte vorbehalten</div>
 </footer>

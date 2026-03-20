@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payload CMS Editing-Experience — Erl-Bräu Projektdokumentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+.doc-header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 3rem 4rem; }
+.doc-header .tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.doc-header h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--white); margin-bottom: 0.5rem; }
+.doc-header p { font-family: 'EB Garamond', serif; font-size: 1.05rem; color: rgba(255,255,255,0.6); max-width: 650px; line-height: 1.7; }
+.doc-header .meta { display: flex; gap: 2rem; margin-top: 1.2rem; font-size: 0.7rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+.doc-content { max-width: 900px; margin: 0 auto; padding: 3rem 4rem; }
+.section-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem; margin-top: 3rem; display: flex; align-items: center; gap: 0.8rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; max-width: 80px; }
+h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green-dark); margin-bottom: 1rem; font-weight: 700; }
+h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-dark); margin-bottom: 0.6rem; font-weight: 700; margin-top: 1.5rem; }
+p, li { font-family: 'EB Garamond', serif; font-size: 1.02rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 0.8rem; }
+ul { list-style: none; margin-bottom: 1rem; }
+ul li { padding-left: 1.5rem; position: relative; }
+ul li::before { content: ''; position: absolute; left: 0; top: 0.6rem; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: 'Lato', sans-serif; }
+th { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); text-align: left; padding: 0.8rem 1rem; border-bottom: 2px solid var(--green); background: var(--cream); }
+td { font-size: 0.82rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--cream-dark); color: #3a2e1e; }
+.green { color: var(--green); font-weight: 700; }
+.red { color: #c44; }
+.muted { color: #999; }
+.bold { font-weight: 700; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 1.5rem 0; }
+.feature-card { padding: 2rem 1.5rem; border: 1px solid var(--cream-dark); background: var(--cream); text-align: center; }
+.feature-icon { width: 60px; height: 60px; border-radius: 50%; background: var(--green-dark); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.feature-icon i { font-size: 1.5rem; color: var(--gold); }
+.feature-card h3 { margin-top: 0; text-align: center; font-size: 1rem; }
+.feature-card p { font-size: 0.88rem; }
+
+.dark-box { background: var(--green-dark); color: var(--cream); padding: 2rem 2.5rem; margin: 2rem 0; border-left: 3px solid var(--gold); }
+.dark-box h3 { color: var(--gold); margin-top: 0; }
+.dark-box p { color: rgba(255,255,255,0.75); }
+
+.task-card { display: grid; grid-template-columns: 48px 1fr; gap: 1rem; padding: 1.5rem; border: 1px solid var(--cream-dark); background: var(--cream); margin-bottom: 0.8rem; align-items: start; }
+.task-num { width: 36px; height: 36px; border-radius: 50%; background: var(--green-dark); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--gold); font-weight: 700; }
+.task-card h3 { margin-top: 0; margin-bottom: 0.3rem; font-size: 0.95rem; }
+.task-card p { font-size: 0.85rem; margin-bottom: 0; }
+
+.quote-band { background: var(--green); color: var(--cream); text-align: center; padding: 2rem 3rem; margin: 2rem 0; }
+.quote-band blockquote { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.5; margin-bottom: 0.5rem; }
+.quote-band cite { font-family: 'Lato', sans-serif; font-size: 0.65rem; font-style: normal; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); }
+
+.block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 1.5rem 0; }
+.block-item { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 1rem; border: 1px solid var(--cream-dark); }
+.block-item i { font-size: 1.2rem; color: var(--green); width: 24px; text-align: center; flex-shrink: 0; }
+.block-name { font-size: 0.82rem; font-weight: 700; color: var(--green-dark); }
+.block-label { font-size: 0.7rem; color: #999; }
+
+.video-list { display: grid; gap: 0; margin: 1.5rem 0; }
+.video-item { display: grid; grid-template-columns: 48px 1fr auto; gap: 1rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--cream-dark); align-items: center; }
+.video-num { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.75rem; color: var(--gold); font-weight: 700; }
+.video-title { font-size: 0.85rem; font-weight: 700; color: var(--green-dark); }
+.video-desc { font-size: 0.75rem; color: #999; }
+.video-dur { font-size: 0.68rem; font-weight: 700; color: var(--green); letter-spacing: 0.08em; }
+
+@media (max-width: 900px) {
+  .doc-header, .doc-content { padding: 2rem 1.5rem; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .block-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="tag">Projektdokumentation · Content-Editing</div>
+  <h1>Payload CMS — Editing-Experience</h1>
+  <p>Wie wir dem Gasthof-Betreiber das bestmoegliche Content-Erlebnis geben. Alle Features kostenlos, kein Enterprise noetig.</p>
+  <div class="meta">
+    <span>Stand: 20. Maerz 2026</span>
+    <span>Payload CMS v3 (Open Source)</span>
+    <span>Kosten: 0 EUR</span>
+  </div>
+</div>
+
+<div class="doc-content">
+
+  <!-- FEATURES -->
+  <div class="section-label">Kostenlose Features</div>
+  <h2>Was Payload v3 out-of-the-box bietet</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ph-thin ph-eye"></i></div>
+      <h3>Live Preview</h3>
+      <p>Aenderungen erscheinen sofort in einer Vorschau der echten Webseite. Kein Speichern noetig.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ph-thin ph-file-text"></i></div>
+      <h3>Draft / Publish</h3>
+      <p>Entwuerfe speichern ohne zu veroeffentlichen. Erst "Publish" macht Aenderungen live.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ph-thin ph-clock-counter-clockwise"></i></div>
+      <h3>Versionshistorie</h3>
+      <p>Jede Aenderung wird gespeichert. Ein-Klick-Rollback auf jede fruehere Version.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ph-thin ph-floppy-disk"></i></div>
+      <h3>Autosave</h3>
+      <p>Aenderungen werden automatisch als Entwurf gespeichert. Kein Datenverlust.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ph-thin ph-image"></i></div>
+      <h3>Bild-Management</h3>
+      <p>Focal Point, Zuschneiden, automatische Groessen fuer Desktop/Tablet/Mobile.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ph-thin ph-user-circle"></i></div>
+      <h3>Editor-Rolle</h3>
+      <p>Eingeschraenkte Rechte: Nur Inhalte bearbeiten, keine Einstellungen aendern.</p>
+    </div>
+  </div>
+
+  <!-- FREE vs ENTERPRISE -->
+  <div class="section-label">Free vs. Enterprise</div>
+  <h2>Warum wir kein Enterprise brauchen</h2>
+
+  <table>
+    <thead><tr><th>Feature</th><th>Free (Open Source)</th><th>Enterprise (~500+ USD/Monat)</th></tr></thead>
+    <tbody>
+      <tr><td>Live Preview</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>Draft / Publish</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>Versionen + Rollback</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>Autosave</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>Access Control / Rollen</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>Bild-Crop + Focal Point</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>Rich Text (Lexical)</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>Block-basierte Seiten</td><td class="green">Ja</td><td class="green">Ja</td></tr>
+      <tr><td>SSO (SAML/OIDC)</td><td class="red">Nein</td><td class="green">Ja</td></tr>
+      <tr><td>Visual Editor (Inline auf der Seite)</td><td class="red">Nein</td><td class="green">Ja</td></tr>
+      <tr><td>Content Link (Edit-Button auf Webseite)</td><td class="red">Nein</td><td class="green">Ja</td></tr>
+      <tr><td>Scheduled Publishing</td><td class="red">Nein</td><td class="green">Ja</td></tr>
+      <tr><td>AI Features</td><td class="red">Nein</td><td class="green">Ja</td></tr>
+      <tr><td>Dedicated Support</td><td class="red">Nein</td><td class="green">Ja</td></tr>
+    </tbody>
+  </table>
+
+  <div class="dark-box">
+    <h3>Fazit</h3>
+    <p>Enterprise ist fuer Unternehmen mit 50+ Editoren und SSO-Anforderungen (Microsoft, ASICS, Blue Origin). Fuer einen Gasthof mit 1-3 Editoren hat die kostenlose Version alles was noetig ist. Die Editing-Experience ist identisch — der Unterschied liegt bei Infrastruktur-Features die wir nicht brauchen.</p>
+  </div>
+
+  <!-- BLOCK-VORSCHAU 3 STUFEN -->
+  <div class="section-label">Block-Vorschau</div>
+  <h2>3-Stufen-System: Immer wissen was man auswaehlt</h2>
+  <p>Damit der Editor immer versteht was er gerade zusammenklickt, setzen wir ein dreistufiges Vorschau-System um. Alle drei Stufen werden implementiert:</p>
+
+  <div class="feature-grid" style="margin-bottom:2rem;">
+    <div class="feature-card" style="border:2px solid var(--green);position:relative;">
+      <div style="position:absolute;top:-0.5rem;left:1rem;background:var(--green);color:var(--white);font-size:0.5rem;font-weight:700;letter-spacing:0.1em;padding:0.15rem 0.5rem;">STUFE 1</div>
+      <div class="feature-icon"><i class="ph-thin ph-text-aa"></i></div>
+      <h3>Labels + Beschreibungen</h3>
+      <p>Jeder Block bekommt einen deutschen Namen und eine Erklaerung. "Grosses Titelbild" statt "heroCinematic".</p>
+    </div>
+    <div class="feature-card" style="border:2px solid var(--gold);position:relative;">
+      <div style="position:absolute;top:-0.5rem;left:1rem;background:var(--gold);color:var(--text-dark);font-size:0.5rem;font-weight:700;letter-spacing:0.1em;padding:0.15rem 0.5rem;">STUFE 2</div>
+      <div class="feature-icon"><i class="ph-thin ph-image-square"></i></div>
+      <h3>Thumbnail-Bilder</h3>
+      <p>Neben jedem Block-Namen erscheint ein Vorschaubild. Exportiert aus den Figma-Designs (300x180px).</p>
+    </div>
+    <div class="feature-card" style="border:2px solid var(--green);position:relative;">
+      <div style="position:absolute;top:-0.5rem;left:1rem;background:var(--green);color:var(--white);font-size:0.5rem;font-weight:700;letter-spacing:0.1em;padding:0.15rem 0.5rem;">STUFE 3</div>
+      <div class="feature-icon"><i class="ph-thin ph-eye"></i></div>
+      <h3>Live Preview</h3>
+      <p>Nach dem Einfuegen zeigt die Live Preview sofort wie der Block auf der echten Seite aussieht.</p>
+    </div>
+  </div>
+
+  <div class="dark-box">
+    <h3>Zusammenspiel der 3 Stufen</h3>
+    <div style="display:grid;gap:0.5rem;margin-top:1rem;">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.75rem;color:var(--gold);font-weight:700;flex-shrink:0;">1</div>
+        <p style="margin:0;font-size:0.88rem;">Editor oeffnet Block-Selector → sieht <strong style="color:var(--gold);">deutsche Namen + Beschreibungen</strong></p>
+      </div>
+      <div style="text-align:center;color:var(--gold);font-size:0.7rem;padding-left:14px;">|</div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.75rem;color:var(--gold);font-weight:700;flex-shrink:0;">2</div>
+        <p style="margin:0;font-size:0.88rem;">Neben jedem Namen erscheint ein <strong style="color:var(--gold);">Thumbnail-Bild aus Figma</strong> — visuell waehlen</p>
+      </div>
+      <div style="text-align:center;color:var(--gold);font-size:0.7rem;padding-left:14px;">|</div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.75rem;color:var(--gold);font-weight:700;flex-shrink:0;">3</div>
+        <p style="margin:0;font-size:0.88rem;">Block eingefuegt → <strong style="color:var(--gold);">Live Preview</strong> zeigt sofort das Ergebnis auf der echten Seite</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Thumbnail-Quellen</h3>
+  <p>Die Vorschaubilder fuer Stufe 2 kommen aus den bestehenden Figma-Designs — die haben wir bereits alle. Export als 300x180px JPG nach <code>/public/block-previews/</code>. Der Custom Block-Selector Component laedt diese Bilder im Admin-Panel.</p>
+
+  <!-- BLOCK-TYPEN -->
+  <div class="section-label">Block-Typen</div>
+  <h2>16 Bloecke mit deutschen Labels</h2>
+  <p>Jeder Block-Typ bekommt einen verstaendlichen Namen, eine Beschreibung und ein Thumbnail-Bild:</p>
+
+  <div class="block-grid">
+    <div class="block-item"><i class="ph-thin ph-image"></i><div><div class="block-name">Grosses Titelbild</div><div class="block-label">heroCinematic</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-columns"></i><div><div class="block-name">Geteiltes Titelbild</div><div class="block-label">heroSplit</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-text-align-center"></i><div><div class="block-name">Kompaktes Titelbild</div><div class="block-label">heroCompact</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-hand-waving"></i><div><div class="block-name">Willkommenstext</div><div class="block-label">welcomeBlock</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-columns"></i><div><div class="block-name">Drei Saeulen</div><div class="block-label">pillars</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-fork-knife"></i><div><div class="block-name">Speisekarte</div><div class="block-label">menuSection</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-calendar-blank"></i><div><div class="block-name">Wochenkarte</div><div class="block-label">weeklyMenu</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-bed"></i><div><div class="block-name">Zimmerkarten</div><div class="block-label">roomCards</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-images"></i><div><div class="block-name">Bildergalerie</div><div class="block-label">gallery</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-calendar-blank"></i><div><div class="block-name">Veranstaltungen</div><div class="block-label">eventTimeline</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-envelope-simple"></i><div><div class="block-name">Kontaktformular</div><div class="block-label">contactForm</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-star"></i><div><div class="block-name">Gaestestimmen</div><div class="block-label">testimonials</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-users"></i><div><div class="block-name">Team / Familie</div><div class="block-label">teamBlock</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-hash"></i><div><div class="block-name">Kennzahlen-Leiste</div><div class="block-label">statsBar</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-tree"></i><div><div class="block-name">Biergarten</div><div class="block-label">beerGarden</div></div></div>
+    <div class="block-item"><i class="ph-thin ph-beer-stein"></i><div><div class="block-name">Getraenkekarte</div><div class="block-label">drinkMenu</div></div></div>
+  </div>
+
+  <!-- BENUTZER-ROLLEN -->
+  <div class="section-label">Benutzer-Rollen</div>
+  <h2>Wer darf was?</h2>
+
+  <table>
+    <thead><tr><th>Rolle</th><th>Wer</th><th>Darf</th><th>Darf nicht</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Admin</td><td>Du (Entwickler)</td><td>Alles</td><td>—</td></tr>
+      <tr><td class="bold">Gasthof-Editor</td><td>Familie Erl</td><td>Seiten, Events, Speisekarte, Zimmer, Bilder bearbeiten</td><td>Navigation, Footer, Users, Settings</td></tr>
+      <tr><td class="bold">Hof-Editor</td><td>Mitarbeiter (optional)</td><td>Nur Hof-Seiten und Hof-Events</td><td>Alles andere</td></tr>
+    </tbody>
+  </table>
+
+  <!-- TYPISCHE AUFGABEN -->
+  <div class="section-label">Typische Aufgaben</div>
+  <h2>So arbeitet der Editor im Alltag</h2>
+
+  <div class="task-card">
+    <div class="task-num">1</div>
+    <div><h3>Speisekarte aendern</h3><p>Admin-Panel → Speisekarte → Gericht waehlen → Name/Preis aendern → Live Preview pruefen → Publish</p></div>
+  </div>
+  <div class="task-card">
+    <div class="task-num">2</div>
+    <div><h3>Neues Event anlegen</h3><p>Admin-Panel → Veranstaltungen → Neu → Datum, Titel, Beschreibung, Ort eingeben → Bild hochladen → Publish</p></div>
+  </div>
+  <div class="task-card">
+    <div class="task-num">3</div>
+    <div><h3>Bild auf der Startseite tauschen</h3><p>Admin-Panel → Seiten → Startseite → Block mit Bild finden → Neues Bild hochladen → Focal Point setzen → Publish</p></div>
+  </div>
+  <div class="task-card">
+    <div class="task-num">4</div>
+    <div><h3>Fehler rueckgaengig machen</h3><p>Admin-Panel → Betroffene Seite → Versionen-Tab → Fruehere Version waehlen → Wiederherstellen → Fertig</p></div>
+  </div>
+
+  <div class="quote-band">
+    <blockquote>„Ich will nur Texte und Bilder aendern koennen — und wenn ich was kaputt mache, will ich es rueckgaengig machen."</blockquote>
+    <cite>Genau dafuer bauen wir das System</cite>
+  </div>
+
+  <!-- VIDEO-ANLEITUNG -->
+  <div class="section-label">Video-Anleitung</div>
+  <h2>Geplante Screencasts fuer den Editor</h2>
+
+  <div class="video-list">
+    <div class="video-item"><div class="video-num">1</div><div><div class="video-title">Einloggen & Ueberblick</div><div class="video-desc">Admin-Panel oeffnen, Navigation erklaeren, Dashboard verstehen</div></div><div class="video-dur">2 Min</div></div>
+    <div class="video-item"><div class="video-num">2</div><div><div class="video-title">Seite bearbeiten</div><div class="video-desc">Text und Bilder auf einer bestehenden Seite aendern</div></div><div class="video-dur">3 Min</div></div>
+    <div class="video-item"><div class="video-num">3</div><div><div class="video-title">Speisekarte aendern</div><div class="video-desc">Gerichte hinzufuegen, Preise aendern, Gerichte loeschen</div></div><div class="video-dur">3 Min</div></div>
+    <div class="video-item"><div class="video-num">4</div><div><div class="video-title">Event anlegen</div><div class="video-desc">Neues Event mit Datum, Beschreibung und Bild erstellen</div></div><div class="video-dur">2 Min</div></div>
+    <div class="video-item"><div class="video-num">5</div><div><div class="video-title">Bilder hochladen</div><div class="video-desc">Upload, Focal Point setzen, Alt-Text eingeben</div></div><div class="video-dur">3 Min</div></div>
+    <div class="video-item"><div class="video-num">6</div><div><div class="video-title">Entwurf & Veroeffentlichen</div><div class="video-desc">Draft speichern, Live Preview nutzen, Publish klicken</div></div><div class="video-dur">2 Min</div></div>
+    <div class="video-item"><div class="video-num">7</div><div><div class="video-title">Fehler rueckgaengig machen</div><div class="video-desc">Versionen anschauen, Diff sehen, alte Version wiederherstellen</div></div><div class="video-dur">2 Min</div></div>
+  </div>
+
+</div>
+
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Payload CMS Editing-Experience — Erl-Bräu Projektdokumentation — Stand Maerz 2026
+</div>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onlineshop-Strategie — Erl-Bräu Projektdokumentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+  --red: #c44; --blue: #2563eb;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+/* ——— HEADER ——— */
+.doc-header {
+  background: var(--green-dark); border-bottom: 3px solid var(--gold);
+  padding: 3rem 4rem;
+}
+.doc-header .tag {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.doc-header .tag::after { content: ''; flex: 1; height: 1px; background: var(--gold); opacity: 0.3; }
+.doc-header h1 {
+  font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900;
+  color: var(--white); margin-bottom: 0.5rem;
+}
+.doc-header p {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; color: rgba(255,255,255,0.6);
+  max-width: 600px; line-height: 1.7;
+}
+.doc-header .meta {
+  display: flex; gap: 2rem; margin-top: 1.2rem;
+  font-size: 0.7rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em;
+}
+
+/* ——— CONTENT ——— */
+.doc-content { max-width: 900px; margin: 0 auto; padding: 3rem 4rem; }
+
+.section-label {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem; margin-top: 3rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; max-width: 80px; }
+
+h2 {
+  font-family: 'Playfair Display', serif; font-size: 1.6rem;
+  color: var(--green-dark); margin-bottom: 1rem; font-weight: 700; line-height: 1.2;
+}
+h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem;
+  color: var(--green-dark); margin-bottom: 0.6rem; font-weight: 700; margin-top: 1.5rem;
+}
+p, li {
+  font-family: 'EB Garamond', serif; font-size: 1.02rem; line-height: 1.8;
+  color: #3a2e1e; margin-bottom: 0.8rem;
+}
+ul { list-style: none; margin-bottom: 1rem; }
+ul li { padding-left: 1.5rem; position: relative; }
+ul li::before { content: ''; position: absolute; left: 0; top: 0.6rem; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+/* ——— DECISION CARDS ——— */
+.decisions { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+.decision {
+  padding: 1.8rem; border: 1px solid var(--cream-dark); background: var(--cream);
+  position: relative;
+}
+.decision.chosen { border: 2px solid var(--green); background: rgba(2,107,48,0.04); }
+.decision.chosen::after {
+  content: 'EMPFOHLEN'; position: absolute; top: -0.5rem; right: 1rem;
+  background: var(--green); color: var(--white); font-size: 0.55rem; font-weight: 700;
+  letter-spacing: 0.12em; padding: 0.15rem 0.6rem;
+}
+.decision.rejected { opacity: 0.6; }
+.decision.rejected::after {
+  content: 'VERWORFEN'; position: absolute; top: -0.5rem; right: 1rem;
+  background: var(--red); color: var(--white); font-size: 0.55rem; font-weight: 700;
+  letter-spacing: 0.12em; padding: 0.15rem 0.6rem;
+}
+.decision h3 { margin-top: 0; display: flex; align-items: center; gap: 0.6rem; }
+.decision h3 i { font-size: 1.3rem; color: var(--green); }
+.decision .cost {
+  display: inline-block; font-family: 'Lato', sans-serif; font-size: 0.65rem;
+  font-weight: 700; letter-spacing: 0.08em; color: var(--gold);
+  background: rgba(201,168,76,0.15); padding: 0.2rem 0.5rem; margin-top: 0.5rem;
+}
+
+/* ——— FLOW DIAGRAM ——— */
+.flow {
+  background: var(--green-dark); color: var(--cream); padding: 2.5rem;
+  margin: 2rem 0; border-left: 3px solid var(--gold);
+}
+.flow h3 { color: var(--gold); margin-top: 0; }
+.flow-steps { display: grid; gap: 0; margin-top: 1rem; }
+.flow-step {
+  display: grid; grid-template-columns: 32px 1fr; gap: 1rem; align-items: start;
+  padding: 0.8rem 0;
+}
+.flow-num {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 0.8rem; color: var(--gold); font-weight: 700;
+}
+.flow-step .label {
+  font-family: 'Lato', sans-serif; font-size: 0.78rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.15rem;
+}
+.flow-step .desc {
+  font-family: 'EB Garamond', serif; font-size: 0.88rem;
+  color: rgba(255,255,255,0.6); line-height: 1.5;
+}
+.flow-arrow {
+  text-align: center; color: var(--gold); font-size: 0.7rem;
+  padding: 0.2rem 0; opacity: 0.5;
+}
+
+/* ——— COMPARISON TABLE ——— */
+.comp-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: 'Lato', sans-serif; }
+.comp-table th {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--green-dark); text-align: left; padding: 0.8rem 1rem;
+  border-bottom: 2px solid var(--green); background: var(--cream);
+}
+.comp-table td {
+  font-size: 0.82rem; padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--cream-dark); color: #3a2e1e;
+}
+.comp-table tr:hover td { background: var(--cream); }
+.badge-yes { color: var(--green); font-weight: 700; }
+.badge-no { color: #aaa; }
+.badge-later { color: var(--gold); font-weight: 700; }
+
+/* ——— PRODUCT OVERVIEW ——— */
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 1.5rem 0; }
+.product-item {
+  padding: 1.2rem 1.5rem; border: 1px solid var(--cream-dark);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.product-name { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: var(--text-dark); }
+.product-type {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+}
+.type-form { background: var(--cream); color: var(--green-dark); }
+.type-stripe { background: rgba(37,99,235,0.1); color: var(--blue); }
+
+/* ——— QUOTE ——— */
+.quote-band {
+  background: var(--green); color: var(--cream); text-align: center; padding: 2.5rem 3rem;
+  margin: 2rem 0;
+}
+.quote-band blockquote {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.3rem;
+  color: var(--cream); line-height: 1.5; margin-bottom: 0.5rem;
+}
+.quote-band cite {
+  font-family: 'Lato', sans-serif; font-size: 0.68rem; font-style: normal;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light);
+}
+
+/* ——— PHASES ——— */
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 1.5rem 0; }
+.phase {
+  padding: 2rem 1.5rem; border-right: 1px solid var(--cream-dark);
+  background: var(--cream); text-align: center;
+}
+.phase:last-child { border-right: none; }
+.phase-num {
+  font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold);
+  font-weight: 900; line-height: 1;
+}
+.phase-label {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--green); margin: 0.3rem 0 0.8rem;
+}
+.phase h3 { text-align: center; margin-top: 0; }
+.phase p { font-size: 0.88rem; }
+
+/* ——— RESPONSIVE ——— */
+@media (max-width: 900px) {
+  .doc-header, .doc-content { padding: 2rem 1.5rem; }
+  .products-grid { grid-template-columns: 1fr; }
+  .phases { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="tag">Projektdokumentation · Architektur-Entscheidung</div>
+  <h1>Onlineshop-Strategie</h1>
+  <p>Warum wir keinen klassischen Webshop bauen — und was wir stattdessen tun. Entscheidungsgrundlage fuer den Erl-Braeu Onlineshop.</p>
+  <div class="meta">
+    <span>Stand: 20. Maerz 2026</span>
+    <span>Status: Entschieden</span>
+    <span>Projekt: Erl-Braeu & Geiselhoeringer Hof</span>
+  </div>
+</div>
+
+<div class="doc-content">
+
+  <!-- KONTEXT -->
+  <div class="section-label">Kontext</div>
+  <h2>Was soll verkauft werden?</h2>
+  <p>Der Brauereigasthof Erl-Braeu moechte neben dem bestehenden Getraenkemarkt vor Ort (Drive-in, Straubinger Str. 8) und dem B2B-Lieferservice auch Endkunden online erreichen. Das Sortiment ist bewusst klein und persoenlich:</p>
+
+  <div class="products-grid">
+    <div class="product-item">
+      <div><div class="product-name">Erlkoenig Hell (6er Traeger)</div></div>
+      <div class="product-type type-form">Formular</div>
+    </div>
+    <div class="product-item">
+      <div><div class="product-name">Erlkoenig Festbier (6er Traeger)</div></div>
+      <div class="product-type type-form">Formular</div>
+    </div>
+    <div class="product-item">
+      <div><div class="product-name">Erlkoenig Buegel Weisse (6er)</div></div>
+      <div class="product-type type-form">Formular</div>
+    </div>
+    <div class="product-item">
+      <div><div class="product-name">Bratensauce "Hausmacher Art"</div></div>
+      <div class="product-type type-form">Formular</div>
+    </div>
+    <div class="product-item">
+      <div><div class="product-name">Jus vom Schweinebraten</div></div>
+      <div class="product-type type-form">Formular</div>
+    </div>
+    <div class="product-item">
+      <div><div class="product-name">Kochbuch (wenn verfuegbar)</div></div>
+      <div class="product-type type-form">Formular</div>
+    </div>
+    <div class="product-item">
+      <div><div class="product-name">Restaurantgutschein 25 / 50 / 100 EUR</div></div>
+      <div class="product-type type-stripe">Stripe</div>
+    </div>
+    <div class="product-item">
+      <div><div class="product-name">Werbeartikel (saisonal)</div></div>
+      <div class="product-type type-form">Formular</div>
+    </div>
+  </div>
+
+  <p><strong>Kernbeobachtung:</strong> ~10 Produkte, keine Varianten (Groesse/Farbe), erwartetes Bestellvolumen 5-15 Bestellungen/Woche. Die Zielgruppe sind Stammgaeste und Leute aus der Region — Menschen, die persoenlichen Kontakt schaetzen.</p>
+
+  <!-- AKTUELLE SITUATION -->
+  <div class="section-label">Ist-Zustand</div>
+  <h2>Was gibt es heute schon?</h2>
+  <p>Die bestehende Webseite (erl-braeu.de) hat bereits zwei relevante Seiten:</p>
+  <ul>
+    <li><strong>/bestellung/</strong> — Kontaktformular fuer B2B-Grosskundenbestellungen (Gastronomie-Lieferservice, werktags). Kein Endkunden-Shop.</li>
+    <li><strong>/brauereiverkauf/</strong> — Info-Seite ueber den physischen Getraenkemarkt mit Drive-in. Keine Online-Bestellmoeglichkeit.</li>
+  </ul>
+  <p>Die Familie kennt und nutzt den Formular-basierten Bestellweg bereits. Der Prozess funktioniert: Email kommt rein, Bestellung wird kommissioniert, Lieferung erfolgt.</p>
+
+  <!-- OPTIONEN -->
+  <div class="section-label">Bewertete Optionen</div>
+  <h2>Drei Wege zum Onlineshop</h2>
+
+  <div class="decisions">
+    <div class="decision chosen">
+      <h3><i class="ph-thin ph-envelope-simple"></i> Option A: Bestellformular + n8n</h3>
+      <p>Produkte als schoene Karten darstellen, Bestellung per Formular (Name, Email, Produkt-Checkboxen, Menge, Nachricht). Bestellungen laufen ueber n8n-Workflow in Google Sheets, Benachrichtigung ans Team per WhatsApp/Telegram, Bestaetigungsmail an Kunden per Resend. Gutscheine optional ueber Stripe Payment Links.</p>
+      <div class="cost">Aufwand: 1-2 Tage &middot; Kosten: 0 EUR/Monat (n8n self-hosted) oder 20 EUR/Monat (n8n Cloud)</div>
+      <ul>
+        <li>Passt zum bestehenden Workflow der Familie</li>
+        <li>Null Komplexitaet: kein Payment-Provider noetig (ausser fuer Gutscheine)</li>
+        <li>Persoenlicher Kontakt bleibt erhalten — passt zum Markenversprechen</li>
+        <li>Spaeter jederzeit auf Stripe Checkout erweiterbar</li>
+      </ul>
+    </div>
+
+    <div class="decision rejected">
+      <h3><i class="ph-thin ph-credit-card"></i> Option B: Stripe Checkout fuer alles</h3>
+      <p>Jedes Produkt bekommt einen "Jetzt kaufen"-Button, der direkt zu Stripe Checkout weiterleitet. Stripe handled Zahlung, Rechnung, Steuern. Webhook-Benachrichtigung bei Bestellung.</p>
+      <div class="cost">Aufwand: 1 Tag &middot; Kosten: 1.4% + 0.25 EUR pro Transaktion</div>
+      <ul>
+        <li>Gut fuer spontane Kaeufe (v.a. Gutscheine)</li>
+        <li>Aber: Fuer 6er-Traeger Bier ist Vorkasse/Rechnung ueblicher als Kreditkarte</li>
+        <li>Verworfen als Standard, aber fuer Gutscheine als Ergaenzung zu Option A empfohlen</li>
+      </ul>
+    </div>
+
+    <div class="decision rejected">
+      <h3><i class="ph-thin ph-storefront"></i> Option C: Shopify / Payload E-Commerce Plugin</h3>
+      <p>Vollstaendiges Shopsystem mit Warenkorb, Versandberechnung, Lagerverwaltung, Kundenkonten. Entweder Shopify (extern) oder das Payload E-Commerce Plugin (integriert).</p>
+      <div class="cost">Aufwand: 3-5 Tage &middot; Kosten: ab 36 EUR/Monat (Shopify) oder 0 EUR (Payload Plugin)</div>
+      <ul>
+        <li>Lohnt sich ab 50+ Produkte und regelmaessig hohem Bestellvolumen</li>
+        <li>Payload E-Commerce Plugin bringt Cart-State, Stripe Sync, Kundenkonten — alles Overkill fuer 10 Produkte</li>
+        <li>Shopify ist ein separates System neben der Webseite — Bruch im Erlebnis</li>
+        <li>Verworfen: Aufwand und Komplexitaet stehen in keinem Verhaeltnis zum Nutzen</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- VERGLEICH -->
+  <div class="section-label">Vergleich</div>
+  <h2>Feature-Matrix</h2>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>A: Formular + n8n</th>
+        <th>B: Stripe Checkout</th>
+        <th>C: Shopify / Payload</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Produktdarstellung</td><td class="badge-yes">Ja</td><td class="badge-yes">Ja</td><td class="badge-yes">Ja</td></tr>
+      <tr><td>Online-Bezahlung</td><td class="badge-later">Nur Gutscheine</td><td class="badge-yes">Ja</td><td class="badge-yes">Ja</td></tr>
+      <tr><td>Warenkorb</td><td class="badge-no">Nein</td><td class="badge-no">Nein</td><td class="badge-yes">Ja</td></tr>
+      <tr><td>Kundenkonten</td><td class="badge-no">Nein</td><td class="badge-no">Nein</td><td class="badge-yes">Ja</td></tr>
+      <tr><td>Versandberechnung</td><td class="badge-no">Manuell</td><td class="badge-no">Manuell</td><td class="badge-yes">Automatisch</td></tr>
+      <tr><td>Bestelluebersicht</td><td class="badge-yes">Google Sheets</td><td class="badge-yes">Stripe Dashboard</td><td class="badge-yes">Integriert</td></tr>
+      <tr><td>Automatisierung</td><td class="badge-yes">n8n Workflows</td><td class="badge-later">Webhooks</td><td class="badge-yes">Integriert</td></tr>
+      <tr><td>Persoenlicher Kontakt</td><td class="badge-yes">Hoch</td><td class="badge-no">Gering</td><td class="badge-no">Gering</td></tr>
+      <tr><td>Setup-Aufwand</td><td class="badge-yes">1-2 Tage</td><td class="badge-yes">1 Tag</td><td class="badge-no">3-5 Tage</td></tr>
+      <tr><td>Laufende Kosten</td><td class="badge-yes">0-20 EUR/Monat</td><td class="badge-later">1.4% + 0.25 EUR/Tx</td><td class="badge-no">36+ EUR/Monat</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ENTSCHEIDUNG -->
+  <div class="quote-band">
+    <blockquote>„Fuer 10 Produkte eines Brauereigasthofs ist ein Warenkorb mit Checkout-Flow schlicht ueberengineered. Ein Bestellformular mit persoenlicher Antwort passt besser zur Marke."</blockquote>
+    <cite>Architektur-Entscheidung &middot; Maerz 2026</cite>
+  </div>
+
+  <!-- TECHNISCHER FLOW -->
+  <div class="section-label">Technischer Ablauf</div>
+  <h2>Bestell-Flow: Formular + n8n</h2>
+
+  <div class="flow">
+    <h3>Bestellprozess</h3>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div><div class="label">Kunde fuellt Bestellformular aus</div><div class="desc">Produkte waehlen (Checkboxen), Menge, Name, Adresse, Nachricht</div></div>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div><div class="label">Next.js Server Action</div><div class="desc">Validierung, Bestellung als JSON aufbereiten</div></div>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div><div class="label">Resend: Bestaetigungsmail an Kunden</div><div class="desc">"Vielen Dank fuer Ihre Bestellung — wir melden uns kurzfristig!"</div></div>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div><div class="label">n8n Webhook empfaengt Bestellung</div><div class="desc">JSON mit allen Bestelldaten wird an n8n gesendet</div></div>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div><div class="label">n8n: Google Sheet aktualisieren</div><div class="desc">Neue Zeile mit Bestellnummer, Datum, Produkte, Kunde, Status</div></div>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <div><div class="label">n8n: Team-Benachrichtigung</div><div class="desc">WhatsApp/Telegram an Familie Erl: "Neue Bestellung von Max M. — 2x Hell, 1x Bratensauce"</div></div>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <div class="flow-num">7</div>
+        <div><div class="label">Familie Erl bearbeitet Bestellung</div><div class="desc">Ware kommissionieren, DHL-Label manuell erstellen, versenden</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Gutschein-Flow (Stripe)</h3>
+  <p>Fuer Restaurantgutscheine wird Stripe Payment Links eingesetzt. Der Kunde klickt "Gutschein kaufen" und wird direkt zu Stripe weitergeleitet. Nach Bezahlung:</p>
+  <ul>
+    <li>Stripe sendet automatisch Rechnung/Bestaetigung</li>
+    <li>Webhook an n8n: Gutschein-PDF generieren und per Email senden</li>
+    <li>Team-Benachrichtigung: "Gutschein 50 EUR verkauft an Maria K."</li>
+  </ul>
+
+  <!-- PHASEN -->
+  <div class="section-label">Umsetzungsplan</div>
+  <h2>Drei Phasen</h2>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-num">1</div>
+      <div class="phase-label">Launch</div>
+      <h3>Formular + Email</h3>
+      <p>Produkt-Karten auf der Onlineshop-Seite, Bestellformular, Bestaetigungsmail per Resend. Gutscheine ueber Stripe Payment Links.</p>
+      <p style="color:var(--green);font-weight:700;font-family:'Lato',sans-serif;font-size:0.75rem;">1-2 TAGE AUFWAND</p>
+    </div>
+    <div class="phase">
+      <div class="phase-num">2</div>
+      <div class="phase-label">Automatisierung</div>
+      <h3>n8n Integration</h3>
+      <p>n8n-Workflow fuer Bestelluebersicht (Google Sheets), Team-Benachrichtigung (WhatsApp/Telegram), Packlisten-PDF.</p>
+      <p style="color:var(--green);font-weight:700;font-family:'Lato',sans-serif;font-size:0.75rem;">1 TAG AUFWAND</p>
+    </div>
+    <div class="phase">
+      <div class="phase-num">3</div>
+      <div class="phase-label">Bei Bedarf</div>
+      <h3>Stripe fuer alle</h3>
+      <p>Wenn Bestellvolumen steigt: Stripe Checkout fuer alle Produkte. Gleiche Produktkarten, nur Button aendert sich von "Anfragen" zu "Kaufen".</p>
+      <p style="color:var(--gold);font-weight:700;font-family:'Lato',sans-serif;font-size:0.75rem;">NUR BEI BEDARF</p>
+    </div>
+  </div>
+
+  <!-- PAYLOAD CMS -->
+  <div class="section-label">Payload CMS</div>
+  <h2>Collection: products</h2>
+  <p>In Payload v3 wird eine einfache <code>products</code> Collection angelegt:</p>
+
+  <table class="comp-table">
+    <thead>
+      <tr><th>Feld</th><th>Typ</th><th>Beschreibung</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>name</td><td>text</td><td>Produktname</td></tr>
+      <tr><td>description</td><td>richText</td><td>Kurzbeschreibung</td></tr>
+      <tr><td>price</td><td>number</td><td>Preis in EUR</td></tr>
+      <tr><td>image</td><td>upload (media)</td><td>Produktbild</td></tr>
+      <tr><td>category</td><td>select</td><td>Bier / Lebensmittel / Gutschein / Buch / Werbeartikel</td></tr>
+      <tr><td>orderType</td><td>select</td><td>"inquiry" (Formular) oder "stripe" (Payment Link)</td></tr>
+      <tr><td>stripePaymentLink</td><td>text (optional)</td><td>Stripe Payment Link URL (nur bei orderType = stripe)</td></tr>
+      <tr><td>available</td><td>checkbox</td><td>Aktuell verfuegbar?</td></tr>
+      <tr><td>sortOrder</td><td>number</td><td>Reihenfolge auf der Seite</td></tr>
+    </tbody>
+  </table>
+
+  <!-- DHL -->
+  <div class="section-label">Versand</div>
+  <h2>DHL-Labels: Manuell starten, spaeter automatisieren</h2>
+  <p>Bei 5-15 Bestellungen pro Woche lohnt sich keine DHL-API-Integration. Der aktuelle Plan:</p>
+  <ul>
+    <li><strong>Phase 1-2:</strong> DHL Online Frankierung manuell im Browser (2 Min. pro Label)</li>
+    <li><strong>Spaeter (bei Bedarf):</strong> n8n + Sendcloud API (einfacher als direkte DHL API), ab ca. 0.50 EUR/Label</li>
+    <li><strong>Hinweis auf Brauereiverkauf:</strong> "Oder besuchen Sie unseren Getraenkemarkt vor Ort" — reduziert Versandaufwand</li>
+  </ul>
+
+  <!-- ZUSAMMENFASSUNG -->
+  <div class="section-label">Zusammenfassung</div>
+  <h2>Warum diese Entscheidung?</h2>
+  <ul>
+    <li><strong>Passt zur Marke:</strong> "Neues kommt — Gutes bleibt." Persoenlicher Kontakt statt anonymer Checkout.</li>
+    <li><strong>Bewaehrter Workflow:</strong> Familie Erl arbeitet bereits mit Formular-Bestellungen (B2B). Kein neuer Prozess noetig.</li>
+    <li><strong>Minimaler Aufwand:</strong> 2-3 Tage fuer Phase 1+2 statt 5+ Tage fuer ein Shopsystem.</li>
+    <li><strong>Erweiterbar:</strong> Stripe Checkout kann jederzeit nachgeruestet werden — gleiche UI, nur anderer Button.</li>
+    <li><strong>Kein Lock-in:</strong> Kein Shopify-Abo, kein separates System. Alles in Payload + Next.js + n8n.</li>
+  </ul>
+
+</div>
+
+<!-- FOOTER -->
+<div style="background:var(--text-dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.7rem;letter-spacing:0.1em;">
+  Onlineshop-Strategie — Erl-Braeu Projektdokumentation — Stand Maerz 2026
+</div>
+
+</body>
+</html>

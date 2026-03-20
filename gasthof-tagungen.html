@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tagungen & Seminare — Brauereigasthof Erl-Bräu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #026b30; --green-dark: #014d22; --green-light: #038040;
+  --cream: #f5f0e8; --cream-dark: #e8e0d0;
+  --gold: #c9a84c; --gold-light: #e8c97a;
+  --white: #ffffff; --text-dark: #1a1208;
+}
+body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text-dark); }
+
+/* ——— NAV VARIANTE D ——— */
+.nav-d {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+}
+.nav-d-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.05em; text-decoration: none;
+}
+.nav-d-logo span { color: var(--gold); }
+.nav-d-center { display: flex; gap: 2rem; list-style: none; }
+.nav-d-center a {
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.nav-d-center a:hover { opacity: 1; color: var(--gold-light); }
+.nav-d-right { display: flex; align-items: center; gap: 1rem; }
+.nav-d-cta {
+  display: inline-block; padding: 0.45rem 1.2rem;
+  background: var(--gold); color: var(--text-dark);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none; transition: background 0.2s;
+}
+.nav-d-cta:hover { background: var(--gold-light); }
+.nav-d-burger {
+  width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; cursor: pointer; transition: border-color 0.2s;
+}
+.nav-d-burger:hover { border-color: var(--gold); }
+.nav-d-burger span { width: 18px; height: 1.5px; background: var(--cream); transition: background 0.2s; }
+.nav-d-burger:hover span { background: var(--gold); }
+
+/* Hamburger Overlay — Cream */
+.nav-d-overlay {
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+  display: none; grid-template-columns: 1fr 1fr;
+  background: var(--cream); padding: 3rem 4rem; gap: 3rem;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+}
+.nav-d-overlay.open { display: grid; }
+.nav-d-overlay-col h4 {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-d-overlay-col h4::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; max-width: 40px; }
+.nav-d-overlay-col a {
+  display: block; padding: 0.5rem 0; color: #3a2e1e;
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; text-decoration: none;
+  transition: color 0.15s; border-bottom: 1px solid rgba(2,107,48,0.06);
+}
+.nav-d-overlay-col a:hover { color: var(--green); }
+.nav-d-overlay-contact {
+  grid-column: span 2; display: flex; gap: 2rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(2,107,48,0.1);
+}
+.nav-d-overlay-contact a {
+  display: flex; align-items: center; gap: 0.4rem;
+  color: #5a4e3e; font-size: 0.75rem; text-decoration: none;
+}
+.nav-d-overlay-contact a:hover { color: var(--green); }
+.nav-d-overlay-contact i { font-size: 1rem; color: var(--green); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .nav-d { padding: 0 1.5rem; }
+  .nav-d-center { display: none; }
+  .nav-d-overlay { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 1.5rem; }
+  .nav-d-overlay-contact { grid-column: span 1; flex-direction: column; gap: 0.8rem; }
+}
+
+
+
+/* ── BUTTONS ── */
+.btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: var(--gold); color: var(--text-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-green { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.8rem; background: var(--green); color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; }
+.btn-outline-w { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; background: transparent; color: var(--white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; text-decoration: none; }
+
+/* ── HERO B2 — SPLIT SOLID ── */
+.hero-b2 { display: grid; grid-template-columns: 1fr 1.15fr; min-height: 500px; margin-top: 60px; }
+.hero-b2-text {
+  padding: 4rem; background: var(--green-dark); color: var(--cream);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.hero-b2-text::after {
+  content: ''; position: absolute; right: -30px; top: 0; bottom: 0; width: 60px;
+  background: linear-gradient(90deg, var(--green-dark), transparent);
+  z-index: 3;
+}
+.hero-b2-text .breadcrumb {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-b2-text .breadcrumb span { opacity: 0.4; }
+.hero-b2-text h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900; line-height: 1.1; color: var(--white); margin-bottom: 1.2rem;
+}
+.hero-b2-text p {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.8;
+  color: rgba(255,255,255,0.75); max-width: 420px; margin-bottom: 2rem;
+}
+.hero-b2-text .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-b2-img { position: relative; overflow: hidden; }
+.hero-b2-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-b2-infobox {
+  position: absolute; bottom: 0; right: 0;
+  background: rgba(26,18,8,0.9); backdrop-filter: blur(6px);
+  padding: 1.5rem 1.8rem; max-width: 280px;
+  border-top: 2px solid var(--gold);
+}
+.hero-b2-infobox .label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.hero-b2-infobox table { width: 100%; border-collapse: collapse; }
+.hero-b2-infobox td { padding: 0.4rem 0; font-size: 0.8rem; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.hero-b2-infobox td:first-child { color: var(--gold-light); font-weight: 700; width: 45%; }
+.hero-b2-accent {
+  position: absolute; left: 0; top: 3rem; bottom: 3rem; width: 3px;
+  background: var(--gold); opacity: 0.4;
+}
+
+/* ── CONTENT SECTIONS ── */
+.section { padding: 4rem; }
+.section-label {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.2; }
+
+/* ── TWO-COLUMN INFO ── */
+.info-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+.info-text h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--green-dark); margin-bottom: 1.2rem; font-weight: 700; line-height: 1.2; }
+.info-text p { font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.8; color: #3a2e1e; margin-bottom: 1rem; }
+.features-list { list-style: none; }
+.features-list li {
+  display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.8rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; color: #3a2e1e; line-height: 1.6;
+}
+.features-list li i { font-size: 1.1rem; color: var(--green); margin-top: 0.15rem; flex-shrink: 0; }
+
+/* ── KAPAZITAETEN STATS ── */
+.kapazitaet-block { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--text-dark); }
+.kap-item { padding: 2.5rem 1.5rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); }
+.kap-item:last-child { border-right: none; }
+.kap-item i { font-size: 2rem; color: var(--gold); margin-bottom: 0.8rem; display: block; }
+.kap-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); line-height: 1; margin-bottom: 0.3rem; }
+.kap-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+/* ── CONTACT SPLIT ── */
+.contact-split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0; }
+.contact-info { padding: 3rem; background: var(--green-dark); color: var(--cream); }
+.contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 1.5rem; }
+.contact-row { display: flex; gap: 0.8rem; align-items: flex-start; margin-bottom: 1.2rem; }
+.contact-row i { font-size: 1.2rem; color: var(--gold); margin-top: 0.15rem; }
+.contact-row div { font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.75); }
+.contact-row strong { color: var(--white); display: block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+.contact-form { padding: 3rem; background: var(--cream-dark); }
+.contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { margin-bottom: 0; }
+.form-group label { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 0.3rem; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.7rem 0.9rem; background: var(--white); border: 1px solid rgba(2,107,48,0.2); font-family: 'Lato', sans-serif; font-size: 0.85rem; color: var(--text-dark); }
+.form-group textarea { height: 100px; resize: vertical; }
+.form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23026b30' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.5rem; }
+.form-full { margin-bottom: 1rem; }
+
+/* ── FOOTER B ── */
+.footer-b-cta {
+  background: var(--green); padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-b-cta-text h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.3rem; }
+.footer-b-cta-text p { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+.footer-b-cta-actions { display: flex; gap: 1rem; align-items: center; }
+.footer-b-cta-actions a {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.8rem; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: none;
+}
+.footer-b-cta-actions .btn-gold { background: var(--gold); color: var(--text-dark); }
+.footer-b-cta-actions .btn-w { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4); }
+.footer-b {
+  background: var(--text-dark); color: rgba(255,255,255,0.5);
+  padding: 2.5rem 4rem;
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: 3rem; align-items: center;
+}
+.footer-b-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+.footer-b-address { font-size: 0.78rem; line-height: 1.7; margin-top: 0.3rem; }
+.footer-b-links { display: flex; flex-direction: column; gap: 0.4rem; }
+.footer-b-links a { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-b-links a:hover { color: var(--gold-light); }
+.footer-b-social { display: flex; gap: 0.8rem; }
+.footer-b-social a { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.footer-b-social a i { font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+.footer-b-social a:hover { border-color: var(--gold); }
+.footer-b-social a:hover i { color: var(--gold); }
+.footer-b-bottom {
+  background: var(--text-dark); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 1.2rem 4rem; text-align: center;
+  font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.25);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .hero-b2 { grid-template-columns: 1fr; }
+  .hero-b2-text { padding: 2.5rem 2rem; }
+  .hero-b2-text::after { display: none; }
+  .hero-b2-img { min-height: 300px; }
+  .section { padding: 2.5rem 1.5rem; }
+  .info-split { grid-template-columns: 1fr; gap: 2rem; }
+  .kapazitaet-block { grid-template-columns: 1fr 1fr; }
+  .contact-split { grid-template-columns: 1fr; }
+  .contact-info, .contact-form { padding: 2rem 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-b-cta { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .footer-b { grid-template-columns: 1fr; text-align: center; }
+}
+</style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<!-- NAV — Variante D: Kompakt + Hamburger -->
+<nav class="nav-d">
+  <a href="index.html" class="nav-d-logo">Erl-Bräu & <span>Geiselhöringer Hof</span></a>
+  <ul class="nav-d-center">
+    <li><a href="gasthof-restaurant.html">Restaurant</a></li>
+    <li><a href="gasthof-hotel.html">Hotel</a></li>
+    <li><a href="hof-willkommen.html">Geiselhöringer Hof</a></li>
+    <li><a href="gasthof-kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="nav-d-right">
+    <a href="gasthof-kontakt.html" class="nav-d-cta">Reservierung</a>
+    <div class="nav-d-burger" onclick="document.querySelector('.nav-d-overlay').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- NAV OVERLAY -->
+<div class="nav-d-overlay">
+  <div class="nav-d-overlay-col">
+    <h4>Brauereigasthof Erl-Bräu</h4>
+    <a href="gasthof-willkommen.html">Willkommen & Über uns</a>
+    <a href="gasthof-restaurant.html">Restaurant & Speisekarte</a>
+    <a href="gasthof-hotel.html">Hotel & Zimmer</a>
+    <a href="gasthof-tagungen.html">Tagungen & Seminare</a>
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+    <a href="gasthof-360tour.html">360° Rundgang</a>
+  </div>
+  <div class="nav-d-overlay-col">
+    <h4>Geiselhöringer Hof</h4>
+    <a href="hof-willkommen.html">Willkommen</a>
+    <a href="hof-hochzeiten.html">Hochzeiten</a>
+    <a href="hof-geburtstag.html">Geburtstage</a>
+    <a href="hof-konzerte.html">Konzerte</a>
+    <a href="hof-galerie.html">Galerie</a>
+    <a href="hof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="nav-d-overlay-contact">
+    <a href="gasthof-kontakt.html"><i class="ph-thin ph-map-pin"></i> Stadtplatz 17, Geiselhöring</a>
+    <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="mailto:brauereigasthof-erl@t-online.de"><i class="ph-thin ph-envelope-simple"></i> E-Mail</a>
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i> Instagram</a>
+  </div>
+</div>
+
+<!-- ══════ HERO B2 — SPLIT SOLID ══════ -->
+<section class="hero-b2">
+  <div class="hero-b2-text">
+    <div class="hero-b2-accent"></div>
+    <div class="breadcrumb">Brauereigasthof <span>›</span> Tagungen</div>
+    <h1>Tagungen &<br>Seminare</h1>
+    <p>Zwei Tagungsräume mit historischem Ambiente und moderner Präsentationstechnik — Catering mit bayerischen Schmankerln.</p>
+    <div class="hero-actions">
+      <a href="#anfrage" class="btn-gold"><i class="ph-thin ph-envelope-simple"></i> Tagung anfragen</a>
+    </div>
+  </div>
+  <div class="hero-b2-img">
+    <img src="gasthof-erl-braeu/06-gastraum-restaurant/gastraum-festlich-gedeckt.jpg" alt="Festlich gedeckter Gastraum">
+    <div class="hero-b2-infobox">
+      <div class="label">Auf einen Blick</div>
+      <table>
+        <tr><td>Raum I</td><td>bis 14 Pers.</td></tr>
+        <tr><td>Raum II</td><td>bis 25 Pers.</td></tr>
+        <tr><td>Technik</td><td>Beamer, WLAN</td></tr>
+        <tr><td>Catering</td><td>inkl. möglich</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TWO-COLUMN INFO ══════ -->
+<div class="section">
+  <div class="section-label">Ihre Tagung bei uns</div>
+  <div class="info-split">
+    <div class="info-text">
+      <h2>Konzentriert arbeiten in historischem Ambiente</h2>
+      <p>Unsere beiden Tagungsräume im Brauereigasthof bieten den idealen Rahmen für Seminare, Workshops und Besprechungen. Die Räume sind flexibel bestuhlt — ob U-Form, Klassenraum oder Blocktisch — und verfügen über Tageslicht sowie moderne Präsentationstechnik.</p>
+      <p>Für das leibliche Wohl sorgt unser Küchenteam: Von der Kaffeepause mit hausgemachtem Kuchen über ein bayerisches Mittagsmenü bis zum Ganztages-Catering mit regionalen Schmankerln. Alle Speisen werden frisch und ohne künstliche Zusatzstoffe zubereitet.</p>
+      <p>Die ruhige Lage am Stadtplatz von Geiselhöring, kostenfreie Parkplätze direkt am Haus und die gute Erreichbarkeit über die A92 machen den Brauereigasthof zum perfekten Tagungsort in Niederbayern.</p>
+    </div>
+    <div>
+      <ul class="features-list">
+        <li><i class="ph-thin ph-check-circle"></i> Flexible Bestuhlungen: U-Form, Klassenraum, Blocktisch</li>
+        <li><i class="ph-thin ph-check-circle"></i> Tageslicht in beiden Räumen</li>
+        <li><i class="ph-thin ph-check-circle"></i> Beamer, Leinwand und Flipchart</li>
+        <li><i class="ph-thin ph-check-circle"></i> Kostenfreies Highspeed-WLAN</li>
+        <li><i class="ph-thin ph-check-circle"></i> Moderationskoffer und Pinnwand</li>
+        <li><i class="ph-thin ph-check-circle"></i> Ganztages-Catering mit bayerischen Spezialitäten</li>
+        <li><i class="ph-thin ph-check-circle"></i> Kaffeepausen mit hausgemachtem Kuchen</li>
+        <li><i class="ph-thin ph-check-circle"></i> Kostenfreie Parkplätze am Haus</li>
+        <li><i class="ph-thin ph-check-circle"></i> Übernachtung im Haus möglich</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ KAPAZITAETEN STATS ══════ -->
+<div class="kapazitaet-block">
+  <div class="kap-item">
+    <i class="ph-thin ph-door"></i>
+    <div class="kap-num">2</div>
+    <div class="kap-label">Räume</div>
+  </div>
+  <div class="kap-item">
+    <i class="ph-thin ph-users"></i>
+    <div class="kap-num">25</div>
+    <div class="kap-label">Personen max.</div>
+  </div>
+  <div class="kap-item">
+    <i class="ph-thin ph-projector-screen"></i>
+    <div class="kap-num">HD</div>
+    <div class="kap-label">Beamer & WLAN</div>
+  </div>
+  <div class="kap-item">
+    <i class="ph-thin ph-cooking-pot"></i>
+    <div class="kap-num">8h</div>
+    <div class="kap-label">Ganztages-Catering</div>
+  </div>
+</div>
+
+<!-- ══════ CONTACT SPLIT / ANFRAGE ══════ -->
+<div id="anfrage" class="contact-split">
+  <div class="contact-info">
+    <h3>Tagungsanfrage</h3>
+    <div class="contact-row">
+      <i class="ph-thin ph-map-pin"></i>
+      <div><strong>Adresse</strong>Stadtplatz 17<br>94333 Geiselhöring</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-phone"></i>
+      <div><strong>Telefon</strong>09423 - 902 087</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-envelope-simple"></i>
+      <div><strong>E-Mail</strong>info@erl-braeu.de</div>
+    </div>
+    <div class="contact-row">
+      <i class="ph-thin ph-clock"></i>
+      <div><strong>Erreichbar</strong>Mo–Fr 9:00 – 17:00 Uhr<br>und nach Vereinbarung</div>
+    </div>
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+      <p style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 0.92rem; color: rgba(255,255,255,0.5); line-height: 1.7;">Gerne erstellen wir Ihnen ein individuelles Angebot mit Raum, Technik und Catering — abgestimmt auf Ihre Anforderungen.</p>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3>Anfrage für Ihre Tagung</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Firmenname</label>
+        <input type="text" placeholder="Ihre Firma">
+      </div>
+      <div class="form-group">
+        <label>Ansprechpartner</label>
+        <input type="text" placeholder="Vor- und Nachname">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>E-Mail</label>
+        <input type="email" placeholder="ihre@email.de">
+      </div>
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" placeholder="Ihre Telefonnummer">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Wunschdatum</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Anzahl Personen</label>
+        <input type="number" placeholder="z.B. 12" min="1" max="25">
+      </div>
+    </div>
+    <div class="form-full">
+      <div class="form-group">
+        <label>Raumkonfiguration</label>
+        <select>
+          <option value="">Bitte wählen...</option>
+          <option>U-Form</option>
+          <option>Klassenraum</option>
+          <option>Blocktisch</option>
+          <option>Kreis / Workshop</option>
+          <option>Noch unsicher — bitte beraten</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-full">
+      <div class="form-group">
+        <label>Ihre Nachricht</label>
+        <textarea placeholder="Besondere Wünsche, Zeitrahmen, Catering-Vorstellungen..."></textarea>
+      </div>
+    </div>
+    <button class="btn-green" style="margin-top: 0.5rem;"><i class="ph-thin ph-paper-plane-tilt"></i> Anfrage senden</button>
+  </div>
+</div>
+
+<!-- ══════ FOOTER B ══════ -->
+<div class="footer-b-cta">
+  <div class="footer-b-cta-text">
+    <h3>Tisch reservieren oder Anfrage stellen?</h3>
+    <p>Wir freuen uns auf Ihren Anruf oder Ihre Nachricht.</p>
+  </div>
+  <div class="footer-b-cta-actions">
+    <a href="tel:+499423902087" class="btn-w"><i class="ph-thin ph-phone"></i> 09423 - 902 087</a>
+    <a href="gasthof-kontakt.html" class="btn-gold">Online anfragen</a>
+  </div>
+</div>
+<footer class="footer-b">
+  <div>
+    <div class="footer-b-brand">Erl-Bräu & Geiselhöringer Hof</div>
+    <div class="footer-b-address">Stadtplatz 17 · 94333 Geiselhöring<br>Tel. 09423 - 902 087</div>
+  </div>
+  <div class="footer-b-links">
+    <a href="gasthof-restaurant.html">Restaurant</a>
+    <a href="gasthof-hotel.html">Hotel</a>
+    <a href="gasthof-tagungen.html">Tagungen</a>
+  </div>
+  <div class="footer-b-links">
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="footer-b-links">
+    <a href="gasthof-kontakt.html">Kontakt / Impressum</a>
+    <a href="#">Instagram</a>
+    <a href="#">Datenschutz</a>
+  </div>
+  <div class="footer-b-social">
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i></a>
+    <a href="#"><i class="ph-thin ph-facebook-logo"></i></a>
+  </div>
+</footer>
+<div class="footer-b-bottom">&copy; 2026 Brauereigasthof Erl-Bräu · Alle Rechte vorbehalten</div>
+
+</body>
+</html>

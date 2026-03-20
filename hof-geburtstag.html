@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geburtstagsfeiern im Geiselhöringer Hof</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+  :root {
+    --green: #026b30;
+    --green-dark: #014d22;
+    --green-light: #038040;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --white: #ffffff;
+    --text-dark: #1a1208;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; color: var(--text-dark); background: var(--cream); }
+  a { text-decoration: none; color: inherit; }
+
+  /* ——— NAV VARIANTE D ——— */
+.nav-d {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  background: var(--green-dark); border-bottom: 2px solid var(--gold);
+}
+.nav-d-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.05em; text-decoration: none;
+}
+.nav-d-logo span { color: var(--gold); }
+.nav-d-center { display: flex; gap: 2rem; list-style: none; }
+.nav-d-center a {
+  color: var(--cream); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.nav-d-center a:hover { opacity: 1; color: var(--gold-light); }
+.nav-d-right { display: flex; align-items: center; gap: 1rem; }
+.nav-d-cta {
+  display: inline-block; padding: 0.45rem 1.2rem;
+  background: var(--gold); color: var(--text-dark);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none; transition: background 0.2s;
+}
+.nav-d-cta:hover { background: var(--gold-light); }
+.nav-d-burger {
+  width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; cursor: pointer; transition: border-color 0.2s;
+}
+.nav-d-burger:hover { border-color: var(--gold); }
+.nav-d-burger span { width: 18px; height: 1.5px; background: var(--cream); transition: background 0.2s; }
+.nav-d-burger:hover span { background: var(--gold); }
+
+/* Hamburger Overlay — Cream */
+.nav-d-overlay {
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+  display: none; grid-template-columns: 1fr 1fr;
+  background: var(--cream); padding: 3rem 4rem; gap: 3rem;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+}
+.nav-d-overlay.open { display: grid; }
+.nav-d-overlay-col h4 {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-d-overlay-col h4::after { content: ''; flex: 1; height: 1px; background: var(--green); opacity: 0.15; max-width: 40px; }
+.nav-d-overlay-col a {
+  display: block; padding: 0.5rem 0; color: #3a2e1e;
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; text-decoration: none;
+  transition: color 0.15s; border-bottom: 1px solid rgba(2,107,48,0.06);
+}
+.nav-d-overlay-col a:hover { color: var(--green); }
+.nav-d-overlay-contact {
+  grid-column: span 2; display: flex; gap: 2rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(2,107,48,0.1);
+}
+.nav-d-overlay-contact a {
+  display: flex; align-items: center; gap: 0.4rem;
+  color: #5a4e3e; font-size: 0.75rem; text-decoration: none;
+}
+.nav-d-overlay-contact a:hover { color: var(--green); }
+.nav-d-overlay-contact i { font-size: 1rem; color: var(--green); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .nav-d { padding: 0 1.5rem; }
+  .nav-d-center { display: none; }
+  .nav-d-overlay { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 1.5rem; }
+  .nav-d-overlay-contact { grid-column: span 1; flex-direction: column; gap: 0.8rem; }
+}
+
+
+
+  /* HERO */
+  .hero {
+    position: relative; width: 100%; min-height: 85vh; margin-top: 60px;
+    display: flex; align-items: center;
+    background: url('gasthof-erl-braeu/09-saal-veranstaltungen/saal-konzert-publikum-von-hinten.jpg') center/cover no-repeat;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(1,77,34,0.85) 0%, rgba(1,77,34,0.5) 50%, rgba(0,0,0,0.2) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 650px; padding: 60px; color: var(--white); }
+  .breadcrumb { font-size: 0.8rem; color: var(--cream-dark); margin-bottom: 16px; letter-spacing: 0.5px; }
+  .breadcrumb span { color: var(--gold); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+  .hero p.subtitle { font-family: 'EB Garamond', serif; font-size: 1.25rem; line-height: 1.6; margin-bottom: 32px; color: var(--cream); }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .btn-gold {
+    display: inline-block; padding: 14px 32px; background: var(--gold); color: var(--text-dark);
+    font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.5px;
+    border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .meta-chips { display: flex; gap: 24px; flex-wrap: wrap; }
+  .meta-chip { display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.3); border-radius: 6px; padding: 12px 20px; min-width: 100px; }
+  .meta-chip .number { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.6rem; color: var(--gold); }
+  .meta-chip .label { font-size: 0.7rem; color: var(--cream); letter-spacing: 0.5px; margin-top: 4px; text-align: center; }
+
+  /* SECTIONS */
+  .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 12px; color: var(--green-dark); }
+  .section-subtitle { font-family: 'EB Garamond', serif; font-size: 1.1rem; text-align: center; color: #666; margin-bottom: 48px; }
+
+  /* TEXT CONTENT */
+  .text-content { font-family: 'EB Garamond', serif; font-size: 1.1rem; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; }
+  .text-content p { margin-bottom: 16px; }
+  .drop-cap::first-letter {
+    font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900;
+    float: left; line-height: 0.8; margin-right: 8px; margin-top: 6px; color: var(--green-dark);
+  }
+
+  /* INCLUDED LIST */
+  .included-section { background: var(--white); border-radius: 12px; padding: 48px 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); max-width: 700px; margin: 0 auto; }
+  .included-section h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--green-dark); margin-bottom: 28px; text-align: center; }
+  .included-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--cream); }
+  .included-item:last-child { border-bottom: none; }
+  .included-item i { font-size: 1.5rem; color: var(--gold); width: 36px; text-align: center; flex-shrink: 0; }
+  .included-item .included-text h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+  .included-item .included-text p { font-size: 0.9rem; color: #666; line-height: 1.5; }
+
+  /* FORM SECTION */
+  .form-section { background: var(--cream-dark); padding: 80px 40px; }
+  .form-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .form-info h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--green-dark); margin-bottom: 16px; }
+  .form-info p { font-family: 'EB Garamond', serif; font-size: 1.05rem; line-height: 1.7; color: #444; margin-bottom: 24px; }
+  .form-contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 0.95rem; }
+  .form-contact-item i { color: var(--gold); font-size: 1.2rem; }
+
+  .form-fields { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-fields label { font-size: 0.8rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.5px; margin-bottom: 4px; display: block; }
+  .form-fields input, .form-fields textarea, .form-fields select {
+    width: 100%; padding: 12px 16px; border: 1px solid var(--cream-dark); border-radius: 4px;
+    font-family: 'Lato', sans-serif; font-size: 0.9rem; background: var(--white);
+    transition: border-color 0.3s;
+  }
+  .form-fields input:focus, .form-fields textarea:focus, .form-fields select:focus {
+    outline: none; border-color: var(--gold);
+  }
+  .form-fields textarea { min-height: 120px; resize: vertical; }
+
+  /* FOOTER */
+  .footer-cta {
+    background: var(--green); padding: 48px 40px; text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap;
+  }
+  .footer-cta h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); }
+  .footer-cta .phone { font-family: 'EB Garamond', serif; font-size: 1.2rem; color: var(--cream); }
+  .footer-cta .phone i { margin-right: 6px; color: var(--gold); }
+  .footer-dark {
+    background: var(--green-dark); padding: 24px 40px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+  .footer-dark p { font-size: 0.8rem; color: var(--cream-dark); }
+  .footer-dark a { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .hero { min-height: 70vh; }
+    .hero-content { padding: 40px 24px; }
+    .hero h1 { font-size: 2.2rem; }
+    .form-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-cta { flex-direction: column; gap: 16px; }
+    .footer-dark { flex-direction: column; text-align: center; gap: 8px; }
+    .meta-chips { gap: 12px; }
+  }
+</style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+
+<!-- NAV -->
+<!-- NAV — Variante D: Kompakt + Hamburger -->
+<nav class="nav-d">
+  <a href="index.html" class="nav-d-logo">Erl-Bräu & <span>Geiselhöringer Hof</span></a>
+  <ul class="nav-d-center">
+    <li><a href="gasthof-restaurant.html">Restaurant</a></li>
+    <li><a href="gasthof-hotel.html">Hotel</a></li>
+    <li><a href="hof-willkommen.html">Geiselhöringer Hof</a></li>
+    <li><a href="gasthof-kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="nav-d-right">
+    <a href="gasthof-kontakt.html" class="nav-d-cta">Reservierung</a>
+    <div class="nav-d-burger" onclick="document.querySelector('.nav-d-overlay').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- NAV OVERLAY -->
+<div class="nav-d-overlay">
+  <div class="nav-d-overlay-col">
+    <h4>Brauereigasthof Erl-Bräu</h4>
+    <a href="gasthof-willkommen.html">Willkommen & Über uns</a>
+    <a href="gasthof-restaurant.html">Restaurant & Speisekarte</a>
+    <a href="gasthof-hotel.html">Hotel & Zimmer</a>
+    <a href="gasthof-tagungen.html">Tagungen & Seminare</a>
+    <a href="gasthof-veranstaltungen.html">Veranstaltungen</a>
+    <a href="gasthof-onlineshop.html">Onlineshop</a>
+    <a href="gasthof-geschichte.html">Geschichte</a>
+    <a href="gasthof-360tour.html">360° Rundgang</a>
+  </div>
+  <div class="nav-d-overlay-col">
+    <h4>Geiselhöringer Hof</h4>
+    <a href="hof-willkommen.html">Willkommen</a>
+    <a href="hof-hochzeiten.html">Hochzeiten</a>
+    <a href="hof-geburtstag.html">Geburtstage</a>
+    <a href="hof-konzerte.html">Konzerte</a>
+    <a href="hof-galerie.html">Galerie</a>
+    <a href="hof-geschichte.html">Geschichte</a>
+  </div>
+  <div class="nav-d-overlay-contact">
+    <a href="gasthof-kontakt.html"><i class="ph-thin ph-map-pin"></i> Stadtplatz 17, Geiselhöring</a>
+    <a href="tel:09423-902087"><i class="ph-thin ph-phone"></i> 09423-902087</a>
+    <a href="mailto:brauereigasthof-erl@t-online.de"><i class="ph-thin ph-envelope-simple"></i> E-Mail</a>
+    <a href="#"><i class="ph-thin ph-instagram-logo"></i> Instagram</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="breadcrumb">Geiselhöringer Hof <span>&rsaquo;</span> Geburtstag</div>
+    <h1>Geburtstagsfeiern im großen Stil</h1>
+    <p class="subtitle">Feiern Sie Ihren besonderen Tag in historischem Ambiente — für Gruppen ab 100 Personen.</p>
+    <div class="hero-ctas">
+      <a href="#anfrage" class="btn-gold">Geburtstag anfragen</a>
+    </div>
+    <div class="meta-chips">
+      <div class="meta-chip">
+        <span class="number">450</span>
+        <span class="label">Personen max.</span>
+      </div>
+      <div class="meta-chip">
+        <span class="number">280</span>
+        <span class="label">Mit Tanzfläche</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEXT SECTION -->
+<section class="section">
+  <h2 class="section-title">Meilensteine gebührend feiern</h2>
+  <p class="section-subtitle">Der perfekte Rahmen für runde Geburtstage ab 100 Gästen</p>
+  <div class="text-content">
+    <p class="drop-cap">Manche Geburtstage verdienen mehr als ein gemütliches Beisammensein — sie verdienen eine richtige Feier. Der Geiselhöringer Hof bietet den idealen Rahmen für runde Geburtstage, die Ihren Gästen lange in Erinnerung bleiben. Ob 50., 60., 70. oder 80. Geburtstag: Unser historischer Festsaal fasst bis zu 450 Personen und bietet genug Platz für ein rauschendes Fest.</p>
+    <p>Familie Erl kümmert sich persönlich um die kulinarische Bewirtung Ihrer Geburtstagsfeier. Von der bayerischen Brotzeit über das klassische Buffet bis zum mehrgängigen Festmenü — wir stellen Ihr Wunschmenü individuell zusammen. Natürlich fließt dabei unser hauseigenes Erlkönig-Bier frisch vom Fass, dazu eine Auswahl an Weinen und Getränken.</p>
+    <p>Die professionelle Bühne bietet Raum für Livemusik, Blaskapelle oder DJ. Die großzügige Tanzfläche lädt zum Tanzen ein, und von der Empore aus genießen Ihre Gäste einen wunderbaren Blick über das Festgeschehen. Die Bestuhlung und Tischordnung passen wir flexibel an Ihre Wünsche an — ob festliche Tafel, gemütliche Runden oder Stehtische für den Aperitif.</p>
+  </div>
+</section>
+
+<!-- INCLUDED LIST -->
+<section class="section" style="padding-top: 0;">
+  <div class="included-section">
+    <h3>Das ist bei uns inklusive</h3>
+    <div class="included-item">
+      <i class="ph ph-building"></i>
+      <div class="included-text">
+        <h4>Historischer Festsaal</h4>
+        <p>Einzigartiges Ambiente im denkmalgeschützten Saal — für bis zu 450 Gäste mit flexibler Bestuhlung.</p>
+      </div>
+    </div>
+    <div class="included-item">
+      <i class="ph ph-cooking-pot"></i>
+      <div class="included-text">
+        <h4>Professionelle Küche</h4>
+        <p>Individuell zusammengestellte Menüs und Buffets — von der bayerischen Brotzeit bis zum Festmenü.</p>
+      </div>
+    </div>
+    <div class="included-item">
+      <i class="ph ph-beer-stein"></i>
+      <div class="included-text">
+        <h4>Erlkönig Bier vom Fass</h4>
+        <p>Unser hauseigenes Brauerei-Bier, frisch gezapft — ein echtes Highlight für Ihre Gäste.</p>
+      </div>
+    </div>
+    <div class="included-item">
+      <i class="ph ph-car"></i>
+      <div class="included-text">
+        <h4>Ausreichend Parkplätze</h4>
+        <p>Kostenlose Parkplätze direkt am Veranstaltungsort — bequem und unkompliziert für alle Gäste.</p>
+      </div>
+    </div>
+    <div class="included-item">
+      <i class="ph ph-note-pencil"></i>
+      <div class="included-text">
+        <h4>Individuelle Planung</h4>
+        <p>Persönliche Beratung durch Familie Erl — von der Menüauswahl bis zur Raumgestaltung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="anfrage">
+  <div class="form-inner">
+    <div class="form-info">
+      <h2>Geburtstagsanfrage</h2>
+      <p>Erzählen Sie uns von Ihrer geplanten Feier — wir erstellen Ihnen ein individuelles Angebot und beraten Sie persönlich.</p>
+      <div class="form-contact-item"><i class="ph ph-phone"></i> +49 9423 1234</div>
+      <div class="form-contact-item"><i class="ph ph-envelope"></i> info@geiselhoeringer-hof.de</div>
+      <div class="form-contact-item"><i class="ph ph-map-pin"></i> Geiselhöringer Hof, 94333 Geiselhöring</div>
+      <div class="form-contact-item"><i class="ph ph-clock"></i> Antwort innerhalb von 24 Stunden</div>
+    </div>
+    <form class="form-fields" onsubmit="event.preventDefault();">
+      <div class="form-row">
+        <div>
+          <label for="vorname">Vorname *</label>
+          <input type="text" id="vorname" placeholder="Ihr Vorname" required>
+        </div>
+        <div>
+          <label for="nachname">Nachname *</label>
+          <input type="text" id="nachname" placeholder="Ihr Nachname" required>
+        </div>
+      </div>
+      <div>
+        <label for="email">E-Mail *</label>
+        <input type="email" id="email" placeholder="ihre@email.de" required>
+      </div>
+      <div>
+        <label for="telefon">Telefon</label>
+        <input type="tel" id="telefon" placeholder="+49 ...">
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="datum">Veranstaltungsdatum</label>
+          <input type="date" id="datum">
+        </div>
+        <div>
+          <label for="gaeste">Gästeanzahl (ca.)</label>
+          <input type="number" id="gaeste" placeholder="z.B. 150" min="50" max="450">
+        </div>
+      </div>
+      <div>
+        <label for="budget">Budgetvorstellung / Besondere Wünsche</label>
+        <input type="text" id="budget" placeholder="z.B. Buffet gewünscht, ca. 50-70 EUR pro Person">
+      </div>
+      <div>
+        <label for="nachricht">Ihre Nachricht</label>
+        <textarea id="nachricht" placeholder="Erzählen Sie uns von Ihren Vorstellungen — Anlass, gewünschte Musik, besondere Wünsche..."></textarea>
+      </div>
+      <button type="submit" class="btn-gold" style="align-self: flex-start; margin-top: 8px;">Geburtstagsanfrage senden</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-cta">
+  <h3>Veranstaltung anfragen?</h3>
+  <span class="phone"><i class="ph ph-phone"></i> +49 9423 1234</span>
+  <a href="#anfrage" class="btn-gold">Online anfragen</a>
+</div>
+<footer class="footer-dark">
+  <p>&copy; 2026 Geiselhöringer Hof — Familie Erl. Alle Rechte vorbehalten.</p>
+  <p>
+    <a href="hof-hochzeiten.html">Hochzeiten</a> &middot;
+    <a href="hof-geburtstag.html">Geburtstage</a> &middot;
+    <a href="hof-konzerte.html">Konzerte</a> &middot;
+    <a href="hof-galerie.html">Galerie</a>
+  </p>
+  <p><a href="hof-kontakt.html">Kontakt / Impressum</a> &middot; <a href="#">Instagram</a> &middot; <a href="#">Datenschutz</a></p>
+</footer>
+
+</body>
+</html>
